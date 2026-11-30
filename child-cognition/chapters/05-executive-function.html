@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="《幼儿认知与学习》第五章。比较抑制控制、工作记忆与认知灵活性，阅读日夜任务、延迟满足和心理理论，并分析幼儿园里的支持方法。">
+  <meta name="description" content="《幼儿认知与学习》第五章。执行功能的章节复习与拓展阅读。系统理解抑制控制、工作记忆、认知灵活性、学前发展、社会认知和教育支持。">
   <link rel="canonical" href="https://shnu-wei.github.io/child-cognition/chapters/05-executive-function.html">
   <title>第五章 执行功能｜幼儿认知与学习</title>
   <style>:root {
@@ -181,6 +181,33 @@ details summary:hover { background: var(--ground); }
   .ink-demo { border: 1px solid var(--line); }
   .rule-demo { display: none; }
 }
+
+.chapter-intro { margin-top: 17px; }
+.study-start { margin: 22px 0 0; padding: 15px 18px; border-left: 3px solid var(--purple); background: var(--lavender); }
+.study-start h2 { font: 730 19px/1.45 var(--sans); margin: 0 0 7px; }
+.study-start ul { margin: 0; padding-left: 1.25em; }
+.study-start li + li { margin-top: 4px; }
+.reading h4 { color: var(--deep); font-size: 16px; line-height: 1.5; margin: 23px 0 7px; }
+.reading h3[id], .reading h4[id] { scroll-margin-top: 22px; }
+.reading ul { padding-left: 1.23em; }
+.reading li + li { margin-top: .38em; }
+.review-case { margin-block: 19px; padding: 4px 14px 1px; border: 1px solid var(--line); border-radius: 5px; }
+.review-case h3 { margin-top: 10px; }
+.terms, .paths { margin: 21px 0 25px; }
+.terms > div, .paths > div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.terms > div:first-child, .paths > div:first-child { border-top: 1px solid var(--line); }
+.terms dt, .paths dt { color: var(--deep); font-weight: 720; }
+.terms dt small { color: var(--muted); font-weight: 520; margin-left: .35em; }
+.terms dd, .paths dd { margin: 4px 0 0; }
+.chapter-table.distinctions th:first-child { width: 25%; }
+.chapter-table.distinctions th:nth-child(2) { width: 75%; }
+.reference-list li + li { margin-top: 0; }
+.reference-list li .reference-use { margin-top: 3px; }
+#references h3 { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+#references .reference-list { margin-top: 0; }
+#references .reference-list li:first-child { border-top: 0; }
+@media (max-width: 480px) { .study-start { padding: 11px 12px; } .terms dt small { display: block; margin-left: 0; } }
+@media print { .study-start { background: none; } .terms > div, .paths > div, .reference-list li { break-inside: avoid; } }
   </style>
 </head>
 <body id="top">
@@ -195,7 +222,7 @@ details summary:hover { background: var(--ground); }
       <div>
         <h1>执行功能</h1>
         <p class="hero-question">明明知道规则，为什么做的时候还会出错？</p>
-        <p>从《谁是卧底》、日夜任务和幼儿园游戏出发，看人在完成一个目标时怎样记住信息、应对干扰和调整做法。</p>
+        <p>用课堂任务理解三个核心成分，再看它们怎样发展、怎样参与社会认知，以及我们能从幼儿的行为中判断什么。</p>
       </div>
       <figure class="hero-figure">
         <div class="ink-demo" aria-hidden="true"><span>红</span><span>黄</span><span>蓝</span></div>
@@ -207,39 +234,68 @@ details summary:hover { background: var(--ground); }
       <aside class="contents">
         <nav aria-label="本篇目录">
           <p class="contents-title">本篇目录</p>
-          <a href="#opening-game">一条线索怎样改变判断</a>
-          <a href="#three-processes">三类任务需要做什么</a>
-          <a href="#hot-and-cool">情境怎样改变表现</a>
-          <a href="#social-cognition">从偷看到否认</a>
-          <a href="#classroom-support">怎样观察与支持幼儿</a>
+          <a href="#model">概念与基本框架</a>
+          <a href="#three-processes">三种成分与经典任务</a>
+          <a href="#development">发展与情境</a>
+          <a href="#social-cognition">执行功能与社会认知</a>
+          <a href="#classroom-support">幼儿园观察与支持</a>
           <a href="#review">读后自查</a>
+          <a href="#reading-paths">拓展阅读路线</a>
           <a href="#references">参考文献</a>
         </nav>
       </aside>
 
       <article id="reading" class="reading" tabindex="-1">
-        <p class="opening">孩子能说出“听到木头人就停”，轮到自己时却多走了一步。先把他能说出的规则和刚发生的动作分开记录，就能进一步问：他做的时候要记住什么？什么反应容易先发生？活动要求他在什么时候换一种做法？</p>
-
-        <section aria-labelledby="opening-game">
-          <h2 id="opening-game">一条线索怎样改变判断</h2>
-          <p>玩《谁是卧底》时，试着回想一次自己改票的经过。你得留住前几个人的描述，把新线索与它们比较。有时你原本想说一个很贴切的词，想到它可能泄露信息，便换个说法。如果新线索动摇了你对某个人的判断，你还得重新比较可能的人选。</p>
-          <p><strong>执行功能</strong>是一组服务于当前目标的认知控制过程。常用的三个核心成分是工作记忆、抑制控制和认知灵活性。分析时可以用具体动作说明三者怎样配合。记住前面的线索与凭新线索修改判断，往往发生在同一个回合里。<span class="citations">（<a class="cite" href="#r-diamond13">Diamond, 2013</a>）</span></p>
+        <p class="opening">孩子能说出“听到木头人就停”，轮到自己时却多走了一步。要解释这一步，需要知道信号在哪里、孩子正做什么，以及他当时怎样理解目标。读完本章，你应能把行为、任务条件与可能的解释分开，并提出下一次可以观察什么。</p>
+        <div class="study-start">
+          <h2>怎样用这页复习</h2>
+          <ul>
+            <li>先读<a href="#model">概念与框架</a>，再用<a href="#three-processes">经典任务</a>比较三种成分。试着自己解释一次课堂上的错误。</li>
+            <li>如果正在准备见习，先读<a href="#classroom-support">幼儿园观察与支持</a>，完成<a href="#review">读后自查</a>中与记录有关的题。</li>
+            <li>想继续查证时，从<a href="#reading-paths">拓展阅读路线</a>选一个问题。文献表标出了每篇最值得先读的部分。</li>
+          </ul>
+        </div>
+<section aria-labelledby="model">
+          <h2 id="model">什么是执行功能</h2>
+          <p>想象一个孩子正用积木搭桥。她原来一直用长积木，发现长积木用完了。她要记住桥面需要跨过多远，暂时停下继续找长积木的做法，再试两块短积木中间加一个桥墩。这些行动都服务于同一个目标。<strong>执行功能</strong>（executive functions）指人在需要主动调整做法时，用来维持目标、控制反应并灵活行动的一组认知过程。熟悉的做法发生冲突、手头有几步要同时照顾，或规则突然改变时，尤其容易看见它们在起作用。<span class="citations">（<a class="cite" href="#r-core-diamond">Diamond, 2013</a>）</span></p>
+          <dl class="terms">
+            <div><dt>工作记忆 <small>working memory</small></dt><dd>暂时保持当前任务需要的信息，同时使用或加工它。搭桥时用刚量过的距离选出合适的积木，就涉及工作记忆。</dd></div>
+            <div><dt>抑制控制 <small>inhibitory control</small></dt><dd>按目标控制容易先发生的动作、回答或注意方向。听见邻桌开始收拾，还要继续完成自己的拼图，其中可能有抗干扰的要求。</dd></div>
+            <div><dt>认知灵活性 <small>cognitive flexibility</small></dt><dd>在规则、目标或视角改变时调整做法。有时转换只发生一次，有时要在两套规则间反复切换。</dd></div>
+          </dl>
+          <h3>三个成分有联系，也有各自的要求</h3>
+          <p>《谁是卧底》里，记住同伴的描述、压住一句可能暴露身份的话、听到新线索后改票，可以用三个不同词来解释。但如果没记住前面的线索，也就很难有根据地改票。Miyake 等人让 137 名大学生完成一系列任务，用统计模型区分规则转换、信息更新和抑制。三者彼此关联，也有可区分的部分。这项经典研究提供了一种分析思路。它的样本是成年人，要理解学前儿童的表现，还要读儿童研究，并考察任务复杂度如何随年龄改变。“更新”是工作记忆中的一种操作，工作记忆还涉及保持和使用信息。<span class="citations">（<a class="cite" href="#r-core-miyake">Miyake et al., 2000</a>；<a class="cite" href="#r-core-garon">Garon et al., 2008</a>）</span></p>
+          <h3>它跟注意、记忆和自我调节有什么关系</h3>
+          <table class="chapter-table distinctions">
+            <caption>同一段行为可以从不同问题看</caption>
+            <thead><tr><th scope="col">关注什么</th><th scope="col">以从搭建转向收拾为例</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">注意</th><td>孩子听到了哪一句信号？目光一直落在作品上，还是能转向收纳图？当要主动挑出有用线索时，注意与执行控制相互联系。</td></tr>
+              <tr><th scope="row">记忆</th><td>孩子以前学过每种积木放哪儿。走到柜子旁时，还要把刚听到的两个步骤留在心里并照着做。两者涉及不同的信息保持和使用要求。</td></tr>
+              <tr><th scope="row">自我调节</th><td>孩子舍不得拆作品，他可以表达失望、找成人商量、拍照后再开始收拾。执行功能参与这一过程，自我调节还涉及情绪、动机和可利用的支持。</td></tr>
+            </tbody>
+          </table>
+          <p>发展研究还有一个重要追问。孩子为什么愿意把控制用在这个目标上？他对规则的了解、对同伴的信任以及他觉得这件事值不值得做，都会影响表现。课堂上用三成分分析<strong>做这件事需要什么</strong>，再用具体情境解释<strong>这个孩子当时为什么这样做</strong>。<span class="citations">（<a class="cite" href="#r-core-doebel">Doebel, 2020</a>）</span></p>
+          <details class="activity">
+            <summary>能背会规则，已经说明会用规则了吗？</summary>
+            <div class="detail-body"><p>复述说明孩子在提问时可以说出规则。真正执行还要看他能否在信号出现时用上规则，以及之前的动作会不会干扰。这时可以继续观察动作发生在信号前还是信号后、同样的错误出现了几次、提醒后有没有改变。</p></div>
+          </details>
         </section>
 
         <section aria-labelledby="three-processes">
-          <h2 id="three-processes">三类任务需要做什么</h2>
-          <p>日夜反说和数字倒背都可以叫“反过来”。把规则摆在一起，会发现两者对作答过程的要求不同。</p>
+          <h2 id="three-processes">三种成分与经典任务</h2>
+          <p>比较两个条件时，先找出它们共有的要求，再看改动给作答增加了哪一步。三种任务都可能答错，出错的位置可以给出更多信息。</p>
           <table class="chapter-table">
-            <caption>三项课堂任务的规则对照</caption>
-            <thead><tr><th scope="col">原来的做法</th><th scope="col">改了哪条规则</th><th scope="col">新要求在哪里</th></tr></thead>
+            <caption>从原来的规则到有额外要求的规则</caption>
+            <thead><tr><th scope="col">基础条件</th><th scope="col">改变后的条件</th><th scope="col">比较什么</th></tr></thead>
             <tbody>
-              <tr><th scope="row">给日月图按通常的方式命名</th><td>看到太阳说“黑夜”，看到月亮说“白天”</td><td><strong>抑制控制</strong>。熟悉的名称容易先冒出来，答题时要压住它，同时保持两条对应规则。</td></tr>
-              <tr><th scope="row">听完数字，按原序复述</th><td>用同样长的一串数字，听完后倒序复述</td><td><strong>工作记忆</strong>。既要保持这些数字，也要重新排列再说出来。累加时要把刚得到的小计更新成下一个结果。</td></tr>
-              <tr><th scope="row">先连完数字，再连字母</th><td>用同一组点，按 1、A、2、B 的顺序交替连</td><td><strong>认知灵活性</strong>。每连完一步就要换类别，还要记住两个序列已经走到哪里。</td></tr>
+              <tr><th scope="row">按日月图的常见含义命名</th><td>看到太阳说“黑夜”，看到月亮说“白天”</td><td>看到单张图时，要压住哪一个熟悉答案？</td></tr>
+              <tr><th scope="row">按听到的次序复述数字</th><td>保持同样长度，听完整串再倒序复述</td><td>要同时留住哪些信息，怎样重排次序？</td></tr>
+              <tr><th scope="row">用同一组点，先连数字，再连字母</th><td>按 1、A、2、B 交替连线</td><td>每走一步，怎样知道接下来该找哪一类、哪个点？</td></tr>
             </tbody>
           </table>
-          <p>小鱼任务也会制造干扰。要报中间那条鱼的方向时，两边小鱼的朝向与它相反，就更容易把注意引到别处。连线与 UNO 也可以对照。连线的两类点固定交替，UNO 遇到换色牌时，则要根据当前牌面更新出牌条件。</p>
-
+          <h3 id="inhibition">抑制控制：抵抗干扰和停住动作</h3>
+          <p>抑制可以发生在不同环节。<strong>反应抑制</strong>涉及暂时按住容易先做出的动作或回答，例如“木头人”信号发出时及时停步。<strong>干扰控制</strong>涉及在竞争信息中选取与目标有关的部分。字色任务要说墨色，读字的倾向会抢先。小鱼任务要报告中间鱼的方向，旁边鱼朝向相反时可能提供竞争线索。实验通常比较两侧一致与不一致时的正确率或反应时间。儿童版还要考虑是否理解刺激、会不会使用指定的按键。<span class="citations">（<a class="cite" href="#r-core-diamond">Diamond, 2013</a>；<a class="cite" href="#r-core-flanker">McDermott et al., 2007</a>）</span></p>
           <div class="rule-demo" id="day-night-demo" hidden role="group" aria-labelledby="demo-title">
             <h3 id="demo-title">试一试日夜任务</h3>
             <label for="demo-rule">作答规则</label>
@@ -254,73 +310,209 @@ details summary:hover { background: var(--ground); }
             <p class="demo-feedback" id="demo-feedback" role="status" aria-live="polite"></p>
           </div>
           <noscript><p>可以用口头方式试一遍。请同伴轮流说“太阳”或“月亮”，你分别按通常命名和反着说的两套规则回答。</p></noscript>
-
+          <h4>日夜任务研究怎样区分规则负荷与熟悉反应</h4>
+          <p>Gerstadt 等人的研究中，日夜版要求用相反的名称作答，控制版把日夜图换成两种抽象图形，仍然要记住两条对应规则。较小的儿童在抽象图形条件下做得更好。Diamond 等人随后保留太阳和月亮两张图，把要求说出的词换成不直接相关的“狗／猪”。两条规则和原先图形都在，孩子在这个条件下表现改善。两项对照把注意力引向图片原有含义与正确答案之间的冲突。<span class="citations">（<a class="cite" href="#r-core-gerstadt">Gerstadt et al., 1994</a>；<a class="cite" href="#r-core-diamond02">Diamond et al., 2002</a>）</span></p>
+          <h3 id="working-memory">工作记忆：保持、加工与更新</h3>
+          <p>听到“4、2、9、6”后照原序复述，重点是暂时保持项目和次序。倒背要保留这些项目，再重新组织顺序。课堂的累加题体现的是更新。从 5 开始加 1 得到 6，听到下一步“加 2”时，要把 6 留住并计算为 8。下一轮要使用的是 8，原来的 6 可以退出当前任务。儿童按示意图装积木时，同样可能要同时保持次序、核对已完成的步骤。<span class="citations">（<a class="cite" href="#r-core-baddeley">Baddeley, 2012</a>）</span></p>
+          <p>Baddeley 的多成分模型区分对言语信息的保持、对视觉与空间信息的保持、对不同来源信息的整合，以及协调这些过程的控制。这个模型能帮我们追问一个孩子究竟要记住名称、位置，还是做事的顺序。具体测验还会受数字熟悉度、语言理解和注意影响，正背或倒背都很难只反映单一过程。比较同一幼儿在不同任务或提示条件下的表现，往往比给一次表现贴上“记性不好”的标签更有信息。<span class="citations">（<a class="cite" href="#r-core-baddeley">Baddeley, 2012</a>；<a class="cite" href="#r-core-miller">Miller-Cotto &amp; Gordon, 2025</a>）</span></p>
           <details class="activity">
-            <summary>如果太阳说“狗”、月亮说“猪”，会更容易吗？</summary>
-            <div class="detail-body">
-              <p>先想想两种做法各要记几条规则，太阳和月亮分别会让你先想到哪些词。Diamond 等人让 96 名约 4 至 4 岁半的儿童做日夜任务的不同版本。“狗／猪”条件保留两条对应规则，却减小了正确答案与日夜图原有含义的语义冲突。儿童在这一条件下表现更好。两条规则的记忆负担只能解释一部分困难。<span class="citations">（<a class="cite" href="#r-gerstadt">Gerstadt et al., 1994</a>；<a class="cite" href="#r-diamond02">Diamond et al., 2002</a>）</span></p>
-            </div>
+            <summary>把累加的上一步结果写出来，改变了哪项要求？</summary>
+            <div class="detail-body"><p>用纸面保留小计，减轻了在头脑中维持上一轮结果的要求。孩子仍需理解“加几”、完成计算并得到新小计。如果给出的数字本身不熟悉，还需要核查数概念和运算熟练度。</p></div>
           </details>
+          <h3 id="flexibility">认知灵活性：什么时候需要换做法</h3>
+          <p>日夜任务可以从头到尾执行同一套反说规则。数字字母连线则要不停在两类点之间切换，找出数字、字母各自的下一项。UNO 里，牌面变化后要重新确定现在按什么条件出牌。两种活动都能用来讨论转换，但一项按照固定结构反复交替，另一项依赖不断变化的外部信息。</p>
+          <p>学前研究里常见的是<strong>维度转换卡片分类任务</strong>（DCCS）。用左边蓝兔、右边红船做盒子标记，给儿童红兔和蓝船，让他先按颜色分，再用同一组材料改按形状分。红兔在两轮应该进不同的盒子。标准任务中，一些较小的儿童能回答关于新规则的提问，实际分卡仍沿用原规则。要理解这类表现，还可以观察儿童是否认得形状和颜色、记不记得当前规则，以及不同卡片是否真的让新旧规则发生冲突。<span class="citations">（<a class="cite" href="#r-core-zelazo">Zelazo, 2006</a>）</span></p>
+          <aside class="note"><p><strong>读任务的三个步骤。</strong>先描述外显行为，再指出几项可能的任务要求，最后想一个能排除部分解释的对照。一项任务得分往往混合了目标能力、理解、熟悉度和动作反应等要求。文献有时称这种现象为“任务不纯”。<span class="citations">（<a class="cite" href="#r-core-miyake">Miyake et al., 2000</a>；<a class="cite" href="#r-core-miller">Miller-Cotto &amp; Gordon, 2025</a>）</span></p></aside>
         </section>
 
-        <section aria-labelledby="hot-and-cool">
-          <h2 id="hot-and-cool">情境怎样改变表现</h2>
-          <p>做日夜任务时，要处理图像和词语的冲突。收到一份自己不喜欢的生日礼物时，失望和送礼者的反应也会进入判断。研究常用“冷”和“热”描述情境中情绪、动机和奖赏的分量。相同的调节过程可以参与两种情境。<span class="citations">（<a class="cite" href="#r-diamond13">Diamond, 2013</a>；<a class="cite" href="#r-doebel">Doebel, 2020</a>）</span></p>
-          <p>延迟满足任务也可以这样分析。Kidd 等人在让儿童等待点心之前，先让他们遇到一位兑现或未兑现承诺的成人。在这项小样本实验里，遇到可靠成人的儿童平均等得更久。另一项对棉花糖实验的概念复现显示，纳入家庭背景、早期认知和家庭环境后，等待时长与后来学业表现的关系明显减弱。记录孩子等了多久时，也要问他对接下来会发生什么有怎样的预期。<span class="citations">（<a class="cite" href="#r-kidd">Kidd et al., 2013</a>；<a class="cite" href="#r-watts">Watts et al., 2018</a>）</span></p>
-        </section>
+<section aria-labelledby="development">
+  <h2 id="development">执行功能怎样发展，为什么表现随情境变化？</h2>
 
-        <section aria-labelledby="social-cognition">
-          <h2 id="social-cognition">从偷看到否认</h2>
-          <p>实验者让孩子先别偷看身后的玩具。转回身后问：“刚才你有看吗？”一个偷看过的孩子回答“没有”。再追问“那你猜是什么”，孩子可能说出玩具的名字，让刚才的说法难以维持。研究把偷看、首次否认以及后续能否维持说法分开记录。<span class="citations">（<a class="cite" href="#r-evans">Evans &amp; Lee, 2013</a>）</span></p>
-          <p><strong>心理理论</strong>涉及理解别人可能拥有与自己不同的知识、意图或信念，并据此预测其行动。孩子知道玩具是什么，成人可能还以为孩子没看见。决定下一句怎么说时，孩子既可能要记住自己之前说过什么、压住直接说出答案的反应，也要估计对方掌握了哪些信息。</p>
-          <aside class="note">
-            <p>解释错误信念题的答案时，也要看儿童听懂了哪一句提问。执行功能与错误信念任务表现的关联随题型而变。在一项普通话儿童研究中，加入语言能力后，执行功能对一阶错误信念任务的独立预测未达显著。遇到幼儿作答出错，可以继续核对他知道谁见过什么，以及他把提问理解成了什么。<span class="citations">（<a class="cite" href="#r-devine">Devine &amp; Hughes, 2014</a>；<a class="cite" href="#r-li">Li &amp; Leung, 2024</a>）</span></p>
-          </aside>
-        </section>
+  <h3>从能用一条规则，到能协调几项要求</h3>
+  <p>学前儿童逐渐能保持较多的任务信息，按规则行动，并在条件变化时调整反应。看变化时，可以把活动拆开。例如收玩具时，孩子先能在成人逐步提醒下把积木归位，后来能记住“先收积木，再把小人放回篮子”，也能发现篮子换了位置，改用新的办法。前后两次活动的要求不同。要观察儿童的变化，可以在相近的条件下多看几次，记录他在什么提示下启动，能独立进行到哪一步。</p>
+  <p>一项英国研究从2岁半到6岁半追踪了139名儿童，多次用同一套测验观察执行功能。测验总分整体随年龄上升，个体在不同年龄的得分也有一定的稳定性。这两点可以同时成立。一个孩子比过去做得更好，在同龄人中的相对位置仍可能相近。阅读课件的发展曲线时，可先问纵轴记的是哪种任务的表现，再看样本从什么年龄追踪到什么年龄。<span class="citations">（<a class="cite" href="#r-dev-johns">Johns et al., 2026</a>）</span></p>
 
-        <section aria-labelledby="classroom-support">
+  <h3>“冷”和“热”指怎样的调节情境？</h3>
+  <p>日夜任务要按指定规则说出与图意相反的词，主要困难来自习惯反应与当前要求冲突。生日时收到一件不喜欢的礼物，也可能需要控制脱口而出的反应。这时，孩子还有失望感，可能很在意送礼者怎么看待自己的回答。研究者把前一类情境称为相对“冷”的执行功能情境，把奖励、情绪或动机分量较大的情境称为相对“热”的情境。<span class="citations">（<a class="cite" href="#r-dev-zelazo">Zelazo &amp; Carlson, 2012</a>）</span></p>
+  <p>试着给同一个游戏换一个后果。孩子平时玩接龙可以等到自己再发言。如果最后一轮的答案关系到本组能不能获胜，等待可能变难。规则原样保留，规则对应的目标和后果变了。也可能有孩子更专注，因为他现在更愿意记住前面的回答。分析表现时可以问，孩子此刻想达成什么目标，他掌握的知识和对情境的理解怎样影响选择。<span class="citations">（<a class="cite" href="#r-core-doebel">Doebel, 2020</a>）</span></p>
+
+  <h3>等了多久，也和“值不值得等”有关</h3>
+  <p>在延迟满足任务里，儿童可以现在得到一份奖励，或等待后得到两份。Kidd 等先让28名儿童经历成人兑现或没有兑现承诺，然后给两组同样的等待选择。在15分钟上限内，经历兑现的一组平均等约12分钟，另一组约3分钟。在这个小样本实验里，成人先前的行为改变了儿童当下的选择。看一个孩子提前拿点心，可以接着问他理解的等待规则，以及他预期成人回来以后会发生什么。<span class="citations">（<a class="cite" href="#r-dev-kidd">Kidd et al., 2013</a>）</span></p>
+  <p>等待时间还能预测以后的表现吗？Watts 等追踪分析发现，考虑家庭背景、早期认知能力和家庭环境后，学前等待时长与后来学业表现的关联明显缩小。前一个实验回答的是改变当前条件会怎样，追踪研究回答的是早期与后期表现是否相关。要检验一种支持能否改变后来的发展，还要看该支持是否真正改变了后续表现。<span class="citations">（<a class="cite" href="#r-dev-watts">Watts et al., 2018</a>）</span></p>
+
+  <h3>同龄儿童的表现还会受什么影响？</h3>
+  <ul>
+    <li><strong>材料和指令。</strong>孩子是否听懂“倒着说”、认得分类图案、知道在哪个信号出现时换规则？可用简单的预试确认，再看正式任务的表现。</li>
+    <li><strong>当下目标和已有经验。</strong>比赛、奖励、同伴反应和对成人的信任，都可能改变孩子认为值得投入的努力。可以记录相同规则在不同情境中的表现，看看困难在哪些时候出现。</li>
+    <li><strong>同一任务在不同群体中的经验。</strong>一项研究中，北京样本在所用执行功能测验上的平均成绩高于所比较的美国样本。阅读这种群体比较，要一起看儿童从哪里招募、任务如何实施，以及结果覆盖哪些测验。要解释差异来自哪一种生活经验，需要直接观察或操纵相关条件。<span class="citations">（<a class="cite" href="#r-dev-sabbagh">Sabbagh et al., 2006</a>）</span></li>
+  </ul>
+
+  <details class="question">
+    <summary>一个孩子平时能等轮次，比赛时抢答。怎么继续判断？</summary>
+    <div class="detail-body">
+      <p>先确认孩子听懂两轮共用的发言规则，再保持题目和轮次安排大致相同，只改变是否计比赛分。记录他在什么回合抢答、提醒后怎样做。这样可以比较竞争情境有没有改变他的当场表现。间隔几天再观察，可看看这一变化是否重复出现。</p>
+    </div>
+  </details>
+</section>
+
+<section id="social-cognition" aria-labelledby="social-cognition-title">
+  <h2 id="social-cognition-title">执行功能与社会认知</h2>
+  <p>你打开一个 iPhone 盒，发现里面装的是袜子。小胡刚进来，只看到了盒子外面。你知道里面是什么，他会以为里面是什么？<strong>心理理论</strong>涉及理解自己和他人的愿望、意图、信念等心理状态，并据此解释或预测行为。<strong>错误信念</strong>是指一个人对情形的理解与事实不符。小胡只能依据外包装，可能以为里面是手机。</p>
+
+  <h3>同一个事件中，谁知道什么</h3>
+  <p>上例是<strong>意外内容任务</strong>。另一种常见设计是<strong>意外地点任务</strong>：小雨把球放进篮子后离开，小明把球挪进抽屉。小雨回来会先去哪里找？两种任务都利用信息差。一阶错误信念题问「小雨以为球在哪」，二阶题可以问「小明以为小雨认为球在哪」。假如小雨回来时看见了球被挪走，小明却没发现她在场，二阶题还要判断小明认为小雨看到了什么。</p>
+  <p>以找球题为例，幼儿要记住球的两处位置及谁目睹了转移（工作记忆），在预测小雨行动时暂时压住回答「抽屉」的倾向（抑制控制），也可能要随问题在现实位置和角色视角之间切换（认知灵活性）。如果幼儿答「抽屉」，可以接着了解他是否记得小雨离开、是否听懂「小雨先去哪里找」，并用另一则短故事观察他能否在条件较简单时作答。活动后记下具体提问、提示和幼儿的原话。</p>
+
+  <h3>改变任务条件，表现会变吗</h3>
+  <p><a href="#r-soc-setoh">Setoh 等（2016）</a>在意外地点故事里，让角色离开后苹果被拿到未交代的位置，并在正式问题前给两次指图练习。这减少了按苹果真实位置作答的冲突，也让幼儿熟悉回答方式。实验一中，约30和33月龄的幼儿合计有25/32人指向角色以为苹果所在的容器，其中33月龄组为12/16。实验四仍有两次练习，但苹果转移到另一容器，幼儿知道真实位置，33月龄组只有7/32人选择角色以为的位置。这组实验说明，评估错误信念时，任务的回答形式和真实位置是否显眼都值得考虑。这个结果对应研究所用的故事和提示条件。</p>
+
+  <details>
+    <summary>自查｜幼儿说「袜子」时，你能怎样进一步了解？</summary>
+    <p>先区分「幼儿知道盒内实际物品」「幼儿记得小胡有没有打开盒子」「幼儿能依据小胡掌握的信息作答」。可另用一个孩子熟悉的包装，改成简短提问「小胡还没看，他觉得里面是什么？」如果表现改变，记录是哪种条件下的变化。单次回答提供的是该任务中的线索。</p>
+  </details>
+
+  <h3>关联证据怎样读</h3>
+  <p><a href="#r-soc-devine">Devine 与 Hughes（2014）</a>汇总了102项研究，涵盖9,994名3–6岁儿童。执行功能与错误信念理解呈中等程度关联，大小随错误信念任务类型而变。纳入的纵向研究中，较早的执行功能个体差异可预测之后的错误信念表现，反向预测未得到相同支持。时间上的预测关系为发展过程提供线索，因果解释还需其他证据。</p>
+  <p><a href="#r-soc-li">Li 与 Leung（2024）</a>分析深圳一所公办幼儿园和一所公办小学159名50–90月龄儿童的数据。模型同时考虑年龄、语言与执行功能后，语言与一阶、二阶表现均有独立关联，执行功能的独立关联只在二阶题中达到统计显著。这个横断研究提示，分析幼儿的错误信念作答也要看语言理解和题目的复杂程度。</p>
+
+  <h3>偷看、否认和追问，是三个观察点</h3>
+  <p>在课件的偷看范式中，研究者让幼儿先别回头看玩具，之后问他看过没有，也可以再问玩具是什么。<a href="#r-soc-evans">Evans 与 Lee（2013）</a>研究65名2–3岁儿童，在偷看的幼儿中，年龄较大者更常否认偷看。<a href="#r-soc-talwar">Talwar 与 Lee（2008）</a>研究150名3–8岁儿童，123人偷看，其中79人否认；79名否认者中有57人在追问时答对了玩具是什么。分析时要分别观察幼儿能否忍住回头、会怎样回应成人，以及能否维持前后说法。追问时，幼儿可能还要协调真实经历、成人知道什么和自己刚说过什么。</p>
+
+  <details>
+    <summary>自查｜计算「偷看后有多少人否认」时，为什么分母是 123？</summary>
+    <p>这个问题以实际偷看的123人为分母，结果约64%。问「否认后有多少人在追问时说出玩具」时，分母是79人。研究记录的是这套程序中的行为，遇到生活中的一次否认，还要了解提问方式、孩子理解了什么和当时的互动。</p>
+  </details>
+</section>
+
+<section aria-labelledby="classroom-support">
           <h2 id="classroom-support">怎样观察与支持幼儿</h2>
-          <p>计划包括行动前排好步骤、行动中核对进度，以及遇到变化时调整办法。搬汉诺塔时，第一步有时要先把小圆盘移开，为后面搬大圆盘留出位置。幼儿园也有类似的安排。搭建活动结束，有孩子想保留作品，也要把积木归位。教师可以和孩子商量“先拍照，再按图归位”，观察他在哪一步需要提醒。隔几次再看，就能知道他怎样利用提示，以及何时可以自己安排。<span class="citations">（<a class="cite" href="#r-diamond13">Diamond, 2013</a>；<a class="cite" href="#r-doebel">Doebel, 2020</a>）</span></p>
+
+          <h3>从行动的先后顺序看计划</h3>
+          <p>计划把目标变成有先后关系的步骤。搬汉诺塔时，大圆盘上面压着小圆盘。要搬大盘，得先把小盘移到能腾出位置的柱子上，还要遵守大盘不能压在小盘上的规则。观察儿童怎样开始、做到一半怎样核对、遇到走不通时怎样改，比只记完成时间更能说明他怎样计划。会说出一套顺序，做起来还需要记住已经完成哪一步。</p>
+          <p>同样的观察可以放到幼儿园的搭建区。自由活动快结束时，孩子既想留下作品，也要把积木归位。教师可以问他「怎样让我们明天还记得这座桥怎么搭」，听他怎样安排拍照和收拾。若他每收完一筐就停住，可以让他选两张图贴成一个顺序，再看他会不会主动回看、接着做。</p>
+
+          <h3>在活动中改一个条件，留下可比较的记录</h3>
+          <p>玩《一二三木头人》时，一个孩子能说出「听到木头人就停」，却在两次听到口令后各多走了一步。可先确认他站的位置听得见，再保留原口令，加一个容易看见的停手势。下一轮记录谁发信号、有没有手势、孩子做了什么、是否跟着同伴停。每次比较只改一个条件，较容易看出表现怎样随提示变化。撤掉手势后再观察，能了解孩子在没有这项提示时怎样玩。</p>
           <details class="activity">
-            <summary>如果只改《一二三木头人》的一条规则，你会怎么改？</summary>
-            <div class="detail-body">
-              <p>先决定你希望孩子练习哪一步。再写清你会改什么，以及哪个动作能帮你判断幼儿有没有用上新规则。</p>
-              <p>一种改法是保留“走”和“停”的动作，先让幼儿根据鼓声停走，再换成看手势。观察换信号后，孩子是听到鼓声才停，还是看到手势就停。有了提示当场做得更好，可以描述为这个条件下的表现变化。要了解能否独立使用新规则，可以在之后逐步减少提示，换一个熟悉活动再观察。</p>
-            </div>
+            <summary>把「他控制不住自己」改成一条观察记录</summary>
+            <div class="detail-body"><p>可写「听到口令后多走一步。下一轮同时看到老师的停手势时，他在原地停住」。这条记录说明两次表现和提示条件。接下来可换一个时点，用原口令再观察，留意他是在听到口令后停下，还是看到同伴停下才跟着停。</p></div>
           </details>
-          <p>学前期是执行功能逐步发展的时期。游戏可以提供练习记住规则、等待和调整反应的机会。一项关于圈内规则游戏方案的证据评估发现，部分自我调节结果可能改善，语言、数学和读写结果仍不确定。评价一个活动时，可以先说清自己希望看到哪一种变化，再安排对应的观察。<span class="citations">（<a class="cite" href="#r-diamond13">Diamond, 2013</a>；<a class="cite" href="#r-wwc">What Works Clearinghouse, 2022</a>）</span></p>
+
+          <h3>分清当场帮助、练熟与迁移</h3>
+          <ul>
+            <li><strong>现场支持。</strong>有手势时更容易停，提供关于这个提示怎样帮助当场参与的线索。</li>
+            <li><strong>同一任务的熟练与保持。</strong>多玩几轮后少走一步，可以记录熟练程度。隔天在相同条件下再玩，看这种表现能否保持。</li>
+            <li><strong>近迁移。</strong>换成以前没玩过的鼓声游戏，仍要根据明确的信号走和停，看看儿童能不能在类似要求的新任务里用上同样的做法。</li>
+            <li><strong>跨任务效果。</strong>从游戏换到收拾材料、轮候或学业任务时，目标、规则和环境都有变化，需要单独观察或测量。比较前后表现时，还要考虑同期发生的其他变化。<span class="citations">（<a class="cite" href="#r-edu-diamondling">Diamond &amp; Ling, 2016</a>）</span></li>
+          </ul>
+
+          <h3>怎样读规则游戏、假装游戏与运动研究</h3>
+          <p>Tominey 与 McClelland 的「红灯、紫灯」早期试验纳入65名幼儿，活动组参加16次小组游戏。全样本的行为自我调节进步未检出组间差异，起点较低儿童的较大进步来自事后分析。美国 What Works Clearinghouse 随后综合符合标准的方案研究，将自我调节效果评为「可能有正向效果」，语言、数学与读写效果仍不确定。读这些结果时，可以先找出研究测了哪些任务，再决定结论能用于哪类表现。<span class="citations">（<a class="cite" href="#r-edu-tominey">Tominey &amp; McClelland, 2011</a>、<a class="cite" href="#r-edu-wwc">What Works Clearinghouse, 2022</a>）</span></p>
+          <p>假装游戏也有可观察的调节要求。例如在「救援站」，孩子要记住自己和同伴的角色，等对方说完，再根据新消息调整出发顺序。一项3–5岁幼儿研究发现，为期五周的特定幻想扮演活动之后，儿童在所测执行功能表现上有所改善。阅读结果应保留活动方式和测验条件。<span class="citations">（<a class="cite" href="#r-edu-thibodeau">Thibodeau 等, 2016</a>）</span></p>
+          <p>运动活动可以把动作和认知要求结合起来，例如听到不同鼓点就换一种走法。原课件的 <i>d</i> = 0.52 来自一项纳入6–35岁人群的综述，指单次运动后的总体效应。另一项幼儿园随机研究发现，身体与认知结合的活动组和静态认知活动组都在<strong>更新任务</strong>上有改善，抑制和转换的改善未检出显著组间差异。分析一个运动游戏时，可以具体问它是否要求幼儿更新信息、根据线索换动作或只是重复动作。<span class="citations">（<a class="cite" href="#r-edu-verburgh">Verburgh 等, 2014</a>、<a class="cite" href="#r-edu-schmidt">Schmidt 等, 2020</a>）</span></p>
         </section>
 
-        <section aria-labelledby="review">
+<section aria-labelledby="review">
           <h2 id="review">读后自查</h2>
+          <p>先遮住答案，用自己的话写出<strong>任务条件、实际行为、目前判断和还要观察什么</strong>。答完后打开参考解释，看看自己跳过了哪一步。</p>
           <details class="activity">
-            <summary>孩子每次都能复述新规则，为什么换规则后还会出错？</summary>
-            <div class="detail-body"><p>复述说明孩子在那一刻能说出规则。实际行动还要在恰当的时刻用上它，压住更熟悉的反应，并根据任务改换做法。先看看哪些题最容易出错，再改变一个条件，比较孩子做法有没有变化。</p></div>
+            <summary>1. 日夜反说和数字倒背，各多要求了哪一步？</summary>
+            <div class="detail-body"><p>反说时，每张日月图会引出一个熟悉的名称。要维持当前规则，并在这张图出现时按住熟悉答案。倒背时，要等一串项目说完，维持这些项目，再重新排顺序。两项都要记住作答要求，额外负担发生在不同的地方。</p></div>
           </details>
           <details class="activity">
-            <summary>小冬会先去红筐还是蓝筐找积木？</summary>
-            <div class="detail-body">
-              <p>小冬离开前看见老师把方积木放进红筐。老师后来把它移到蓝筐，小冬没看见。小茵看到了移动，却说小冬回来会先去蓝筐。你怎么判断？下一轮可以补问什么？</p>
-              <p>小冬可能先去红筐，因为他只知道原来的位置。可以分别问小茵“积木现在在哪里”和“小冬看见老师移动积木了吗”，再问她为什么预测小冬会先找蓝筐。她的回答能帮助你判断，自己已知的事实、记住谁在场、理解提问这几个环节里，接下来哪一个值得继续观察。</p>
-            </div>
+            <summary>2. 红兔和蓝兔，哪张能看出幼儿是否换了分类规则？</summary>
+            <div class="detail-body"><p>盒子还是左边蓝兔、右边红船。红兔按颜色应放右边，按形状应放左边。蓝兔两种分法都到左边。因此红兔在这个任务中能区分两种反应。若要了解是否持续使用新规则，还需看几张冲突卡，并核对孩子对规则的理解。</p></div>
+          </details>
+          <details class="activity">
+            <summary>3. 同一个孩子在两次等待任务里表现不同，你会补看什么？</summary>
+            <div class="detail-body"><p>先问两次等待的对象、规则和奖励是否相同。再观察孩子是否理解稍后能得到什么、成人以往是否兑现承诺，以及是否给了可以转移注意的材料。这样可以提出更具体的解释，再比较条件相近的几次表现。</p></div>
+          </details>
+          <div class="review-case">
+            <h3>4. 小冬会先去红筐还是蓝筐找积木？</h3>
+            <p>小冬看见老师把方积木放进红筐。老师后来把它移到蓝筐，小冬没看见。看到移动的小茵却预测他会先找蓝筐。先写下你的预测，再写一个可以问小茵的问题。</p>
+            <details class="activity">
+              <summary>查看找积木案例的参考解释</summary>
+              <div class="detail-body"><p>小冬可能先去红筐，因为他只见到原位置。</p><p>可以分别问小茵“积木现在在哪儿”“小冬看见移动了吗”“他回来会先去哪儿”。前两问能帮助判断她是否记住关键事件，最后一问才要求她依据信息差预测小冬的行动。</p></div>
+            </details>
+          </div>
+          <details class="activity">
+            <summary>5. 老师指一下图示，孩子马上改按新规则。这条记录能写到哪一步？</summary>
+            <div class="detail-body"><p>可以写“教师指向规则图示后，幼儿开始按新规则行动”。如果要判断他能否独立使用新规则，要在相近的活动中逐步减少提示再观察。要判断能否把做法用到另一活动，则要记录他在新材料或新情境中的表现。</p></div>
+          </details>
+          <details class="activity">
+            <summary>6. 用一条见习记录试试本章的方法</summary>
+            <div class="detail-body"><p>选一个幼儿知道要求、行动中仍有困难的片段。写下原话或动作，提出两种可能解释。只改一个条件，并说明出现什么结果会让你调整判断。</p><p>例：孩子说“鼓一停就站住”，实际鼓停后还走两步。可能没听清停止信号，也可能听到了却来不及按住正在走的动作。可以在同样的音乐和空间里，让孩子先判断鼓声是否停了，再观察走动时的表现。两次任务的差别有助于提出下一轮观察的问题。</p></div>
           </details>
         </section>
 
-        <section aria-labelledby="references">
-          <h2 id="references">参考文献</h2>
-          <ol class="reference-list">
-            <li id="r-devine">Devine, R. T., &amp; Hughes, C. (2014). Relations between false belief understanding and executive function in early childhood: A meta-analysis. <i>Child Development, 85</i>(5), 1777–1794. <a href="https://doi.org/10.1111/cdev.12237">https://doi.org/10.1111/cdev.12237</a></li>
-            <li id="r-diamond13">Diamond, A. (2013). Executive functions. <i>Annual Review of Psychology, 64</i>, 135–168. <a href="https://doi.org/10.1146/annurev-psych-113011-143750">https://doi.org/10.1146/annurev-psych-113011-143750</a></li>
-            <li id="r-diamond02">Diamond, A., Kirkham, N., &amp; Amso, D. (2002). Conditions under which young children can hold two rules in mind and inhibit a prepotent response. <i>Developmental Psychology, 38</i>(3), 352–362. <a href="https://doi.org/10.1037/0012-1649.38.3.352">https://doi.org/10.1037/0012-1649.38.3.352</a></li>
-            <li id="r-doebel">Doebel, S. (2020). Rethinking executive function and its development. <i>Perspectives on Psychological Science, 15</i>(4), 942–956. <a href="https://doi.org/10.1177/1745691620904771">https://doi.org/10.1177/1745691620904771</a></li>
-            <li id="r-evans">Evans, A. D., &amp; Lee, K. (2013). Emergence of lying in very young children. <i>Developmental Psychology, 49</i>(10), 1958–1963. <a href="https://doi.org/10.1037/a0031409">https://doi.org/10.1037/a0031409</a></li>
-            <li id="r-gerstadt">Gerstadt, C. L., Hong, Y. J., &amp; Diamond, A. (1994). The relationship between cognition and action: Performance of children 3½–7 years old on a Stroop-like day–night test. <i>Cognition, 53</i>(2), 129–153. <a href="https://doi.org/10.1016/0010-0277(94)90068-X">https://doi.org/10.1016/0010-0277(94)90068-X</a></li>
-            <li id="r-kidd">Kidd, C., Palmeri, H., &amp; Aslin, R. N. (2013). Rational snacking: Young children’s decision-making on the marshmallow task is moderated by beliefs about environmental reliability. <i>Cognition, 126</i>(1), 109–114. <a href="https://doi.org/10.1016/j.cognition.2012.08.004">https://doi.org/10.1016/j.cognition.2012.08.004</a></li>
-            <li id="r-li">Li, H., &amp; Leung, M.-T. (2024). The roles of language and executive function in Mandarin-speaking children’s theory of mind development. <i>Frontiers in Psychology, 15</i>, Article 1354207. <a href="https://doi.org/10.3389/fpsyg.2024.1354207">https://doi.org/10.3389/fpsyg.2024.1354207</a></li>
-            <li id="r-watts">Watts, T. W., Duncan, G. J., &amp; Quan, H. (2018). Revisiting the marshmallow test: A conceptual replication investigating links between early delay of gratification and later outcomes. <i>Psychological Science, 29</i>(7), 1159–1177. <a href="https://doi.org/10.1177/0956797618761661">https://doi.org/10.1177/0956797618761661</a></li>
-            <li id="r-wwc">What Works Clearinghouse. (2022). <i>Red Light, Purple Light (RLPL)</i>. Institute of Education Sciences, U.S. Department of Education. <a href="https://ies.ed.gov/ncee/wwc/Intervention/1860">研究证据摘要</a>。</li>
-          </ol>
+        <section aria-labelledby="reading-paths">
+          <h2 id="reading-paths">拓展阅读路线</h2>
+          <p>选一个你在课堂或见习里遇到的问题。读实证论文时，先看方法中的任务和比较条件，再看结果，最后用自己的话写出这条证据能回答什么。</p>
+          <dl class="paths">
+            <div><dt>为什么三个成分常一起出现？</dt><dd>先读<a href="#r-core-diamond">Diamond（2013）</a>的概念综述，再读<a href="#r-core-miyake">Miyake 等（2000）</a>如何用多种任务区分成分。对照<a href="#r-core-garon">Garon 等（2008）</a>对学前期的分析，列两点成年人与幼儿任务要求不同的地方。</dd></div>
+            <div><dt>儿童工作记忆怎么测？</dt><dd>用<a href="#r-core-baddeley">Baddeley（2012）</a>读懂模型的不同组成，再看<a href="#r-core-miller">Miller-Cotto 与 Gordon（2025）</a>讨论儿童研究时提出的测量问题。选一个数字或空间任务，标出可能受知识或语言影响的一步。</dd></div>
+            <div><dt>为什么规则只改一点，幼儿表现就变了？</dt><dd>比较<a href="#r-core-gerstadt">Gerstadt 等（1994）</a>和<a href="#r-core-diamond02">Diamond 等（2002）</a>的日夜对照，再用<a href="#r-core-zelazo">Zelazo（2006）</a>的卡片分类迁移练习。每篇都记下研究者改变了什么、保留了什么以及记录了哪些行为。</dd></div>
+            <div><dt>儿童为什么有时愿意等、有时马上行动？</dt><dd>先看<a href="#r-dev-zelazo">Zelazo 与 Carlson（2012）</a>对冷热情境的区分，再比较<a href="#r-dev-kidd">Kidd 等（2013）</a>改变情境的实验和<a href="#r-dev-watts">Watts 等（2018）</a>的追踪分析。两篇各回答了哪个问题？</dd></div>
+            <div><dt>错误信念作答还受哪些条件影响？</dt><dd>用<a href="#r-soc-devine">Devine 与 Hughes（2014）</a>把握已有发现，再从<a href="#r-soc-li">Li 与 Leung（2024）</a>找出同时纳入语言后发生变化的结果。试着写一条适合见习记录的判断。</dd></div>
+            <div><dt>怎样判断一个游戏方案有没有产生可以迁移的效果？</dt><dd>回读<a href="#classroom-support">幼儿园观察与支持</a>里的干预研究。挑两篇，比较它们的对照条件、前后测和结果指标，区分所练技能、相近任务和更远的课堂表现。</dd></div>
+          </dl>
         </section>
+
+<section aria-labelledby="references"><h2 id="references">参考文献</h2>
+<h3>概念、工作记忆与经典任务</h3>
+<ol class="reference-list">
+<li id="r-core-baddeley">Baddeley, A. (2012). Working memory: Theories, models, and controversies. <i>Annual Review of Psychology, 63</i>, 1–29. <a href="https://doi.org/10.1146/annurev-psych-120710-100422">原文入口</a><span class="reference-use">读多成分模型如何发展，对比保持言语信息、保持空间位置和协调加工的功能。</span></li>
+            <li id="r-core-diamond">Diamond, A. (2013). Executive functions. <i>Annual Review of Psychology, 64</i>, 135–168. <a href="https://doi.org/10.1146/annurev-psych-113011-143750">原文入口</a><span class="reference-use">入门综述。先读三成分的定义，再看工作记忆和抑制控制怎样相互支持。</span></li>
+            <li id="r-core-diamond02">Diamond, A., Kirkham, N., &amp; Amso, D. (2002). Conditions under which young children can hold two rules in mind and inhibit a prepotent response. <i>Developmental Psychology, 38</i>(3), 352–362. <a href="https://doi.org/10.1037/0012-1649.38.3.352">原文入口</a><span class="reference-use">读日夜任务的各个实验条件，想想为什么只换回答词也能改变表现。</span></li>
+            <li id="r-core-doebel">Doebel, S. (2020). Rethinking executive function and its development. <i>Perspectives on Psychological Science, 15</i>(4), 942–956. <a href="https://doi.org/10.1177/1745691620904771">原文入口</a><span class="reference-use">理论拓展。比较把执行功能视为成分与把执行控制放进具体目标情境中研究的区别。</span></li>
+            <li id="r-core-garon">Garon, N., Bryson, S. E., &amp; Smith, I. M. (2008). Executive function in preschoolers: A review using an integrative framework. <i>Psychological Bulletin, 134</i>(1), 31–60. <a href="https://doi.org/10.1037/0033-2909.134.1.31">原文入口</a><span class="reference-use">读学前儿童的简单任务与复杂任务有什么差别，以及相互配合的过程如何发展。</span></li>
+            <li id="r-core-gerstadt">Gerstadt, C. L., Hong, Y. J., &amp; Diamond, A. (1994). The relationship between cognition and action: Performance of children 3½–7 years old on a Stroop-like day–night test. <i>Cognition, 53</i>(2), 129–153. <a href="https://doi.org/10.1016/0010-0277(94)90068-X">原文入口</a><span class="reference-use">读日夜图与抽象图形之间的对照，再找作者记录的反应速度和正确率。</span></li>
+            <li id="r-core-flanker">McDermott, J. M., Pérez-Edgar, K., &amp; Fox, N. A. (2007). Variations of the flanker paradigm: Assessing selective attention in young children. <i>Behavior Research Methods, 39</i>(1), 62–70. <a href="https://doi.org/10.3758/BF03192844">原文入口</a><span class="reference-use">比较鱼、形状和颜色几个版本，理解为什么幼儿任务要考虑刺激呈现方式。</span></li>
+            <li id="r-core-miller">Miller-Cotto, D., &amp; Gordon, R. (2025). Revisiting working memory 50 years after Baddeley and Hitch: A review of field-specific conceptualisations, use and misuse, and paths forward for studying children. <i>Quarterly Journal of Experimental Psychology, 78</i>(2), 425–435. <a href="https://doi.org/10.1177/17470218241301701">原文入口</a><span class="reference-use">重点看作者为什么提醒研究者避免把儿童测验表现解释为纯粹的工作记忆差异。</span></li>
+            <li id="r-core-miyake">Miyake, A., Friedman, N. P., Emerson, M. J., Witzki, A. H., Howerter, A., &amp; Wager, T. D. (2000). The unity and diversity of executive functions and their contributions to complex “frontal lobe” tasks: A latent variable analysis. <i>Cognitive Psychology, 41</i>(1), 49–100. <a href="https://doi.org/10.1006/cogp.1999.0734">原文入口</a><span class="reference-use">看为什么每一成分使用多种任务测量，再读“有关联且可区分”的证据来自哪里。</span></li>
+            <li id="r-core-zelazo">Zelazo, P. D. (2006). The Dimensional Change Card Sort (DCCS): A method of assessing executive function in children. <i>Nature Protocols, 1</i>(1), 297–301. <a href="https://doi.org/10.1038/nprot.2006.46">原文入口</a><span class="reference-use">从图 1 核对目标卡和测试卡，再看规则切换后哪类卡最能观察幼儿是否转向新规则。</span></li>
+</ol>
+<h3>学前发展与冷热情境</h3>
+<ol class="reference-list">
+<li id="r-dev-johns">Johns, E., Forbes, S. H., Delgado Reyes, L. M., Buck, C., &amp; Spencer, J. P. (2026). Tracking the trajectory of executive function from 2.5 to 6.5 years of age and the impact of COVID-19. <i>Child Development, 97</i>(5), 1654–1670. <a href="https://doi.org/10.1093/chidev/aacag002">https://doi.org/10.1093/chidev/aacag002</a><span class="reference-use">看学前到入学期间，多次测量怎样同时呈现整体上升和个体差异。</span></li>
+<li id="r-dev-kidd">Kidd, C., Palmeri, H., &amp; Aslin, R. N. (2013). Rational snacking: Young children’s decision-making on the marshmallow task is moderated by beliefs about environmental reliability. <i>Cognition, 126</i>(1), 109–114. <a href="https://doi.org/10.1016/j.cognition.2012.08.004">https://doi.org/10.1016/j.cognition.2012.08.004</a><span class="reference-use">看研究者怎样操纵成人是否兑现承诺，并比较两组的等待时间。</span></li>
+<li id="r-dev-sabbagh">Sabbagh, M. A., Xu, F., Carlson, S. M., Moses, L. J., &amp; Lee, K. (2006). The development of executive functioning and theory of mind: A comparison of Chinese and U.S. preschoolers. <i>Psychological Science, 17</i>(1), 74–81. <a href="https://doi.org/10.1111/j.1467-9280.2005.01667.x">https://doi.org/10.1111/j.1467-9280.2005.01667.x</a><span class="reference-use">对照两个样本的招募与所用任务，辨认群体比较的适用范围。</span></li>
+<li id="r-dev-watts">Watts, T. W., Duncan, G. J., &amp; Quan, H. (2018). Revisiting the marshmallow test: A conceptual replication investigating links between early delay of gratification and later outcomes. <i>Psychological Science, 29</i>(7), 1159–1177. <a href="https://doi.org/10.1177/0956797618761661">https://doi.org/10.1177/0956797618761661</a><span class="reference-use">读加入早期能力和家庭背景变量之前与之后的分析，理解预测关系可能怎样变化。</span></li>
+<li id="r-dev-zelazo">Zelazo, P. D., &amp; Carlson, S. M. (2012). Hot and cool executive function in childhood and adolescence: Development and plasticity. <i>Child Development Perspectives, 6</i>(4), 354–360. <a href="https://doi.org/10.1111/j.1750-8606.2012.00246.x">https://doi.org/10.1111/j.1750-8606.2012.00246.x</a><span class="reference-use">理清为什么有情绪、动机或奖赏的任务与相对中性的任务会有不同表现。</span></li>
+</ol>
+<h3>错误信念与说谎研究</h3>
+<ol class="reference-list">
+<li id="r-soc-devine">
+  Devine, R. T., &amp; Hughes, C. (2014). Relations between false belief understanding and executive function in early childhood: A meta-analysis. <i>Child Development, 85</i>(5), 1777–1794. <a href="https://doi.org/10.1111/cdev.12237">https://doi.org/10.1111/cdev.12237</a>
+  <span class="reference-use">摘要看总体关联和纵向方向，补充表 S1、S2 核对纳入研究与效应量。</span>
+</li>
+<li id="r-soc-evans">
+  Evans, A. D., &amp; Lee, K. (2013). Emergence of lying in very young children. <i>Developmental Psychology, 49</i>(10), 1958–1963. <a href="https://doi.org/10.1037/a0031409">https://doi.org/10.1037/a0031409</a>
+  <span class="reference-use">看方法中的偷看程序，再看结果如何区分偷看和否认。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3788848/">开放全文</a></span>
+</li>
+<li id="r-soc-li">
+  Li, H., &amp; Leung, M.-T. (2024). The roles of language and executive function in Mandarin-speaking children’s theory of mind development. <i>Frontiers in Psychology, 15</i>, Article 1354207. <a href="https://doi.org/10.3389/fpsyg.2024.1354207">https://doi.org/10.3389/fpsyg.2024.1354207</a>
+  <span class="reference-use">第2.1节看样本，第2.2节看一阶、二阶题目，图1、图2与表4看年龄及语言纳入后的结果。</span>
+</li>
+<li id="r-soc-setoh">
+  Setoh, P., Scott, R. M., &amp; Baillargeon, R. (2016). Two-and-a-half-year-olds succeed at a traditional false-belief task with reduced processing demands. <i>Proceedings of the National Academy of Sciences, 113</i>(47), 13360–13365. <a href="https://doi.org/10.1073/pnas.1609203113">https://doi.org/10.1073/pnas.1609203113</a>
+  <span class="reference-use">图1看故事脚本与指图练习，图2对照实验一与实验四的选项和结果。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5127346/">开放全文</a></span>
+</li>
+<li id="r-soc-talwar">
+  Talwar, V., &amp; Lee, K. (2008). Social and cognitive correlates of children’s lying behavior. <i>Child Development, 79</i>(4), 866–881. <a href="https://doi.org/10.1111/j.1467-8624.2008.01164.x">https://doi.org/10.1111/j.1467-8624.2008.01164.x</a>
+  <span class="reference-use">结果部分依次看偷看、初次否认和追问时泄露信息，比较各组分母如何变化。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3483871/">开放全文</a></span>
+</li>
+</ol>
+<h3>观察、教育支持与干预证据</h3>
+<ol class="reference-list">
+<li id="r-edu-diamondling">Diamond, A., &amp; Ling, D. S. (2016). Conclusions about interventions, programs, and approaches for improving executive functions that appear justified and those that, despite much hype, do not. <i>Developmental Cognitive Neuroscience, 18</i>, 34–48. <a href="https://doi.org/10.1016/j.dcn.2015.11.005">https://doi.org/10.1016/j.dcn.2015.11.005</a><span class="reference-use">阅读时对照受练任务的进步与更广泛的迁移。</span></li>
+            <li id="r-edu-schmidt">Schmidt, M., Mavilidi, M. F., Singh, A., &amp; Englert, C. (2020). Combining physical and cognitive training to improve kindergarten children’s executive functions: A cluster randomized controlled trial. <i>Contemporary Educational Psychology, 63</i>, Article 101908. <a href="https://doi.org/10.1016/j.cedpsych.2020.101908">https://doi.org/10.1016/j.cedpsych.2020.101908</a><span class="reference-use">比较结合运动的认知活动和静态认知活动在各项测验中的结果。</span></li>
+            <li id="r-edu-thibodeau">Thibodeau, R. B., Gilpin, A. T., Brown, M. M., &amp; Meyer, B. A. (2016). The effects of fantastical pretend-play on the development of executive functions: An intervention study. <i>Journal of Experimental Child Psychology, 145</i>, 120–138. <a href="https://doi.org/10.1016/j.jecp.2016.01.001">https://doi.org/10.1016/j.jecp.2016.01.001</a><span class="reference-use">看研究如何安排特定幻想扮演活动和比较条件。</span></li>
+            <li id="r-edu-tominey">Tominey, S. L., &amp; McClelland, M. M. (2011). Red light, purple light: Findings from a randomized trial using circle time games to improve behavioral self-regulation in preschool. <i>Early Education and Development, 22</i>(3), 489–519. <a href="https://doi.org/10.1080/10409289.2011.574258">https://doi.org/10.1080/10409289.2011.574258</a><span class="reference-use">辨别整体分析与起点较低儿童的事后分析。</span></li>
+            <li id="r-edu-verburgh">Verburgh, L., Königs, M., Scherder, E. J. A., &amp; Oosterlaan, J. (2014). Physical exercise and executive functions in preadolescent children, adolescents and young adults: A meta-analysis. <i>British Journal of Sports Medicine, 48</i>(12), 973–979. <a href="https://doi.org/10.1136/bjsports-2012-091441">https://doi.org/10.1136/bjsports-2012-091441</a><span class="reference-use">回到纳入年龄和干预时长，理解课件效应量的范围。</span></li>
+            <li id="r-edu-wwc">What Works Clearinghouse. (2022, December). <i>Red Light, Purple Light (RLPL)</i>. Institute of Education Sciences, U.S. Department of Education. <a href="https://ies.ed.gov/ncee/wwc/Intervention/1860">https://ies.ed.gov/ncee/wwc/Intervention/1860</a><span class="reference-use">看同一方案的证据怎样按自我调节、语言、数学和读写分别呈现。</span></li>
+</ol>
+</section>
 
         <footer class="reading-footer">
           <a href="https://shnu-wei.github.io/child-cognition/">返回课程目录</a>
