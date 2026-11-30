@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《幼儿认知与学习》第五章。比较抑制控制、工作记忆与认知灵活性，阅读日夜任务、延迟满足和心理理论，并分析幼儿园里的支持方法。">
+  <link rel="canonical" href="https://shnu-wei.github.io/child-cognition/chapters/05-executive-function.html">
+  <title>第五章 执行功能｜幼儿认知与学习</title>
+  <style>:root {
+  color-scheme: light;
+  --paper: #fff;
+  --ground: #f6f5fa;
+  --ink: #242139;
+  --muted: #584f69;
+  --purple: #4e317f;
+  --deep: #2d2149;
+  --lavender: #eee8fa;
+  --teaching: #f5efdb;
+  --line: #dcd5e7;
+  --on-dark: #faf7ff;
+  --on-dark-muted: #e0d7ef;
+  --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --serif: "Songti SC", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--ground); font: 17px/1.83 var(--sans); }
+img { display: block; max-width: 100%; }
+a { color: var(--purple); text-underline-offset: .18em; text-decoration-thickness: .08em; }
+a:hover { color: var(--deep); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; border-radius: 3px; }
+figure, p { margin: 0; }
+p + p { margin-top: .9em; }
+.wrap { width: min(1160px, 100% - 56px); margin-inline: auto; }
+.skip { position: absolute; z-index: 2; left: 10px; top: 10px; transform: translateY(-200%); padding: 6px 12px; background: var(--paper); border: 1px solid var(--purple); }
+.skip:focus { transform: none; }
+
+.masthead { min-height: 58px; display: flex; justify-content: space-between; align-items: center; gap: 14px; font-size: 13px; font-weight: 660; color: var(--muted); }
+.hero { position: relative; display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); align-items: center; gap: clamp(26px, 4vw, 64px); padding: clamp(25px, 4.2vw, 57px); background: var(--deep); color: var(--on-dark); border-radius: 4px 4px 28px 4px; }
+.hero h1 { margin: 0; font: 800 clamp(44px,6.4vw,76px)/1.1 var(--serif); letter-spacing: -.045em; }
+.hero .hero-question { margin-top: .5em; font-size: clamp(18px,2.2vw,27px); font-weight: 685; line-height: 1.4; }
+.hero .hero-question + p { margin-top: 1em; max-width: 37em; font-size: clamp(14px,1.4vw,17px); line-height: 1.75; color: var(--on-dark-muted); }
+.hero-figure { min-width: 0; }
+.hero-figure img { width: 100%; aspect-ratio: 1.95; object-fit: contain; border-radius: 4px; background: var(--paper); }
+.hero-figure figcaption { color: var(--on-dark-muted); margin-top: 10px; font-size: 13px; }
+
+.reading-layout { margin-block: 29px 54px; display: grid; grid-template-columns: minmax(152px,188px) minmax(0,1fr); gap: clamp(14px,3vw,43px); align-items: start; }
+.contents { position: sticky; top: 16px; min-width: 0; padding-block: 17px; max-height: calc(100vh - 32px); overflow: auto; }
+.contents-title { font-size: 14px; font-weight: 730; color: var(--ink); margin: 0 0 10px 11px; }
+.contents a { display: block; padding: 6px 10px; border-left: 1px solid var(--line); font-size: 14px; line-height: 1.55; text-decoration: none; }
+.contents a:hover { border-left-color: var(--purple); background: var(--lavender); }
+.reading { min-width: 0; max-width: 880px; padding: clamp(22px,4vw,52px) clamp(24px,4.2vw,58px) 28px; background: var(--paper); border-radius: 3px; }
+.opening { color: var(--deep); font-size: 1.12em; }
+article section { scroll-margin-top: 24px; margin-top: 43px; padding-top: 34px; border-top: 1px solid var(--line); }
+article h2 { margin: 0 0 17px; color: var(--deep); font: 760 clamp(23px,3.1vw,31px)/1.3 var(--serif); }
+article h3 { margin: 30px 0 8px; color: var(--deep); font-size: 19px; line-height: 1.42; }
+article p { overflow-wrap: break-word; }
+article strong { font-weight: 725; }
+.citations { font-size: .83em; color: var(--muted); }
+.cite { white-space: normal; font-weight: 540; }
+.routes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 29px; margin: 22px 0; }
+.routes > div { border-top: 2px solid var(--purple); padding-top: 10px; }
+.routes h3 { margin: 0 0 8px; font-size: 18px; }
+.note { margin: 20px 0; border-left: 3px solid var(--purple); padding: 13px 17px; background: var(--lavender); }
+.note p { font-size: .94em; }
+
+table { width: 100%; font-size: .93em; line-height: 1.62; border-spacing: 0; margin: 21px 0 18px; }
+table caption { caption-side: top; text-align: left; padding: 0 0 7px; font-weight: 710; color: var(--deep); }
+th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+thead th { border-block: 1px solid var(--line); background: var(--ground); color: var(--deep); }
+tbody th { color: var(--deep); min-width: 4.1em; }
+tbody .result-focus { background: var(--lavender); }
+td.number { font-weight: 740; font-variant-numeric: tabular-nums; color: var(--purple); }
+.number { text-align: right; white-space: nowrap; }
+th small { font-size: .83em; font-weight: 520; color: var(--muted); }
+
+details { margin: 17px 0; border: 1px solid var(--line); border-radius: 5px; }
+details summary { padding: 10px 15px; color: var(--purple); cursor: pointer; font-weight: 660; }
+details summary:hover { background: var(--ground); }
+.detail-body { padding: 2px 15px 12px; }
+.detail-body .study-figure { margin-top: 6px; }
+.activity { background: var(--teaching); border-color: var(--line); }
+.activity summary:hover { background: transparent; color: var(--deep); }
+.example { margin: 22px 0; padding: 15px 19px; border-radius: 4px; }
+.example h3 { margin-top: 0; }
+.example ol { padding-left: 1.35em; margin: 10px 0; }
+.example li + li { margin-top: .38em; }
+.question { margin-block: 10px; }
+
+.study-figure { margin: 18px 0; }
+.study-figure > img { width: min(430px, 100%); max-height: 245px; object-fit: contain; object-position: left center; }
+.study-figure figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.specimens { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+.specimens > div { border: 1px solid var(--line); background: var(--paper); padding: 9px 10px; min-width: 0; border-radius: 4px; }
+.specimens > .target { border: 1.5px solid var(--purple); background: var(--ground); }
+.specimens img { width: 100%; height: clamp(65px,12vw,135px); object-fit: contain; }
+.specimens strong, .specimens span { display: block; }
+.specimens span { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.line-art img { height: clamp(57px,10vw,104px); }
+
+.reference-list { list-style: none; padding: 0; margin: 15px 0 0; }
+.reference-list li { scroll-margin-top: 24px; border-top: 1px solid var(--line); padding: 10px 0; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+.reference-list li:target { background: var(--lavender); }
+.reference-list li a { font-weight: 510; }
+.reference-use { display: block; color: var(--muted); font-size: .93em; }
+.reading-footer { padding-top: 18px; border-top: 1px solid var(--line); margin-top: 20px; font-size: 15px; }
+
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 30px); }
+  .hero { gap: 15px; border-radius: 3px 3px 15px 3px; }
+  .reading-layout { display: block; margin-block: 10px 30px; }
+  .contents { position: static; padding-block: 8px 15px; max-height: none; overflow: visible; }
+  .contents nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 11px; }
+  .contents-title { flex-basis: 100%; margin: 0; }
+  .contents a { display: inline; border: 0; text-decoration: underline; padding: 3px 0; font-size: 13px; }
+  .reading { max-width: none; }
+}
+
+@media (max-width: 480px) {
+  body { font-size: 16px; line-height: 1.76; }
+  .hero { grid-template-columns: minmax(0,1fr); padding: 23px 18px; }
+  .hero-figure img { max-height: 170px; }
+  .hero-figure figcaption { margin-top: 5px; font-size: 12px; }
+  .reading { padding: 18px 14px 24px; }
+  article section { margin-top: 33px; padding-top: 23px; }
+  .routes { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  th, td { padding: 7px 6px; }
+  table { font-size: .88em; }
+  .specimens { gap: 5px; }
+  .specimens > div { padding: 5px; }
+  .specimens span { font-size: 12px; }
+  .study-figure figcaption { font-size: 12px; }
+}
+
+@media print {
+  body { color: black; background: white; font-size: 11pt; }
+  .wrap, .reading { width: auto; max-width: none; }
+  .contents, .reading-footer { display: none; }
+  .reading-layout { display: block; }
+  .hero { color: black; background: white; padding: 0; }
+  .hero h1 { font-size: 36pt; }
+  .hero .hero-question + p, .hero-figure figcaption { color: #333; }
+  .reading { padding: 0; }
+  article h2, article h3 { break-after: avoid; }
+  figure, tr { break-inside: avoid; }
+}
+
+.masthead a { text-decoration: none; }
+.masthead a:hover { text-decoration: underline; }
+.hero .hero-question { text-wrap: balance; }
+.ink-demo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; padding: clamp(10px, 2vw, 23px); background: var(--paper); border-radius: 4px; }
+.ink-demo span { display: block; padding: .11em 0 .15em; color: #187342; font: 760 clamp(33px, 5.1vw, 76px)/1.25 var(--serif); text-align: center; }
+.ink-demo span:nth-child(2) { color: #2856a0; }
+.ink-demo span:nth-child(3) { color: #ae2534; }
+.chapter-table { table-layout: fixed; overflow-wrap: break-word; }
+.chapter-table th:nth-child(-n+2) { width: 28%; }
+.reading-footer { display: flex; flex-wrap: wrap; gap: .6em 1.45em; }
+.rule-demo { margin-block: 26px 17px; padding: 16px 18px 13px; background: var(--ground); border: 1px solid var(--line); border-radius: 5px; }
+.rule-demo h3 { margin: 0 0 12px; }
+.rule-demo label { margin-right: 8px; font-size: .9em; font-weight: 650; }
+.rule-demo select, .rule-demo button { color: var(--purple); background: var(--paper); border: 1px solid var(--line); border-radius: 4px; font: inherit; }
+.rule-demo select { padding: 5px 9px; }
+.rule-demo button { min-height: 43px; padding: 6px 14px; cursor: pointer; }
+.rule-demo button:focus-visible, .rule-demo select:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+.rule-demo button[aria-pressed="true"] { color: var(--on-dark); background: var(--purple); border-color: var(--purple); }
+.rule-demo button:disabled { opacity: .53; cursor: default; }
+.rule-demo #demo-rule-text { margin-block: 10px; color: var(--muted); }
+.demo-card { display: inline-flex; align-items: center; gap: 11px; min-width: 8em; padding: 10px 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); }
+.sky-shape { width: 1.42em; height: 1.42em; border-radius: 50%; background: #e4ad3b; }
+.demo-card[data-card="moon"] .sky-shape { background: transparent; box-shadow: inset 6px -3px 0 var(--purple); transform: rotate(-20deg); }
+.demo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 12px 6px; }
+.demo-feedback { min-height: 1.6em; color: var(--deep); font-size: .95em; }
+@media (max-width: 480px) {
+  .masthead { min-height: 50px; font-size: 12px; gap: 8px; }
+  .ink-demo { padding: 7px 15px; }
+  .ink-demo span { font-size: clamp(32px, 12vw, 51px); }
+  .chapter-table td, .chapter-table th { padding-inline: 6px; }
+  .rule-demo { padding-inline: 12px; }
+}
+@media print {
+  .ink-demo { border: 1px solid var(--line); }
+  .rule-demo { display: none; }
+}
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#reading">跳到正文</a>
+  <header class="wrap masthead">
+    <a href="https://shnu-wei.github.io/child-cognition/" aria-label="返回幼儿认知与学习课程目录">幼儿认知与学习</a>
+    <span>第五章　学习资料</span>
+  </header>
+
+  <main class="wrap">
+    <header class="hero">
+      <div>
+        <h1>执行功能</h1>
+        <p class="hero-question">明明知道规则，为什么做的时候还会出错？</p>
+        <p>从《谁是卧底》、日夜任务和幼儿园游戏出发，看人在完成一个目标时怎样记住信息、应对干扰和调整做法。</p>
+      </div>
+      <figure class="hero-figure">
+        <div class="ink-demo" aria-hidden="true"><span>红</span><span>黄</span><span>蓝</span></div>
+        <figcaption>从左到右报出三个字的墨色，留意字义和颜色哪一个先到了嘴边。</figcaption>
+      </figure>
+    </header>
+
+    <div class="reading-layout">
+      <aside class="contents">
+        <nav aria-label="本篇目录">
+          <p class="contents-title">本篇目录</p>
+          <a href="#opening-game">一条线索怎样改变判断</a>
+          <a href="#three-processes">三类任务需要做什么</a>
+          <a href="#hot-and-cool">情境怎样改变表现</a>
+          <a href="#social-cognition">从偷看到否认</a>
+          <a href="#classroom-support">怎样观察与支持幼儿</a>
+          <a href="#review">读后自查</a>
+          <a href="#references">参考文献</a>
+        </nav>
+      </aside>
+
+      <article id="reading" class="reading" tabindex="-1">
+        <p class="opening">孩子能说出“听到木头人就停”，轮到自己时却多走了一步。先把他能说出的规则和刚发生的动作分开记录，就能进一步问：他做的时候要记住什么？什么反应容易先发生？活动要求他在什么时候换一种做法？</p>
+
+        <section aria-labelledby="opening-game">
+          <h2 id="opening-game">一条线索怎样改变判断</h2>
+          <p>玩《谁是卧底》时，试着回想一次自己改票的经过。你得留住前几个人的描述，把新线索与它们比较。有时你原本想说一个很贴切的词，想到它可能泄露信息，便换个说法。如果新线索动摇了你对某个人的判断，你还得重新比较可能的人选。</p>
+          <p><strong>执行功能</strong>是一组服务于当前目标的认知控制过程。常用的三个核心成分是工作记忆、抑制控制和认知灵活性。分析时可以用具体动作说明三者怎样配合。记住前面的线索与凭新线索修改判断，往往发生在同一个回合里。<span class="citations">（<a class="cite" href="#r-diamond13">Diamond, 2013</a>）</span></p>
+        </section>
+
+        <section aria-labelledby="three-processes">
+          <h2 id="three-processes">三类任务需要做什么</h2>
+          <p>日夜反说和数字倒背都可以叫“反过来”。把规则摆在一起，会发现两者对作答过程的要求不同。</p>
+          <table class="chapter-table">
+            <caption>三项课堂任务的规则对照</caption>
+            <thead><tr><th scope="col">原来的做法</th><th scope="col">改了哪条规则</th><th scope="col">新要求在哪里</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">给日月图按通常的方式命名</th><td>看到太阳说“黑夜”，看到月亮说“白天”</td><td><strong>抑制控制</strong>。熟悉的名称容易先冒出来，答题时要压住它，同时保持两条对应规则。</td></tr>
+              <tr><th scope="row">听完数字，按原序复述</th><td>用同样长的一串数字，听完后倒序复述</td><td><strong>工作记忆</strong>。既要保持这些数字，也要重新排列再说出来。累加时要把刚得到的小计更新成下一个结果。</td></tr>
+              <tr><th scope="row">先连完数字，再连字母</th><td>用同一组点，按 1、A、2、B 的顺序交替连</td><td><strong>认知灵活性</strong>。每连完一步就要换类别，还要记住两个序列已经走到哪里。</td></tr>
+            </tbody>
+          </table>
+          <p>小鱼任务也会制造干扰。要报中间那条鱼的方向时，两边小鱼的朝向与它相反，就更容易把注意引到别处。连线与 UNO 也可以对照。连线的两类点固定交替，UNO 遇到换色牌时，则要根据当前牌面更新出牌条件。</p>
+
+          <div class="rule-demo" id="day-night-demo" hidden role="group" aria-labelledby="demo-title">
+            <h3 id="demo-title">试一试日夜任务</h3>
+            <label for="demo-rule">作答规则</label>
+            <select id="demo-rule"><option value="natural">通常命名</option><option value="opposite">反着说</option></select>
+            <p id="demo-rule-text">太阳说“白天”，月亮说“黑夜”。</p>
+            <div class="demo-card" id="demo-card" data-card="sun"><span class="sky-shape" aria-hidden="true"></span><span id="demo-stimulus">太阳</span></div>
+            <div class="demo-actions">
+              <button type="button" data-answer="day">白天</button>
+              <button type="button" data-answer="night">黑夜</button>
+              <button type="button" id="demo-next" disabled>下一张</button>
+            </div>
+            <p class="demo-feedback" id="demo-feedback" role="status" aria-live="polite"></p>
+          </div>
+          <noscript><p>可以用口头方式试一遍。请同伴轮流说“太阳”或“月亮”，你分别按通常命名和反着说的两套规则回答。</p></noscript>
+
+          <details class="activity">
+            <summary>如果太阳说“狗”、月亮说“猪”，会更容易吗？</summary>
+            <div class="detail-body">
+              <p>先想想两种做法各要记几条规则，太阳和月亮分别会让你先想到哪些词。Diamond 等人让 96 名约 4 至 4 岁半的儿童做日夜任务的不同版本。“狗／猪”条件保留两条对应规则，却减小了正确答案与日夜图原有含义的语义冲突。儿童在这一条件下表现更好。两条规则的记忆负担只能解释一部分困难。<span class="citations">（<a class="cite" href="#r-gerstadt">Gerstadt et al., 1994</a>；<a class="cite" href="#r-diamond02">Diamond et al., 2002</a>）</span></p>
+            </div>
+          </details>
+        </section>
+
+        <section aria-labelledby="hot-and-cool">
+          <h2 id="hot-and-cool">情境怎样改变表现</h2>
+          <p>做日夜任务时，要处理图像和词语的冲突。收到一份自己不喜欢的生日礼物时，失望和送礼者的反应也会进入判断。研究常用“冷”和“热”描述情境中情绪、动机和奖赏的分量。相同的调节过程可以参与两种情境。<span class="citations">（<a class="cite" href="#r-diamond13">Diamond, 2013</a>；<a class="cite" href="#r-doebel">Doebel, 2020</a>）</span></p>
+          <p>延迟满足任务也可以这样分析。Kidd 等人在让儿童等待点心之前，先让他们遇到一位兑现或未兑现承诺的成人。在这项小样本实验里，遇到可靠成人的儿童平均等得更久。另一项对棉花糖实验的概念复现显示，纳入家庭背景、早期认知和家庭环境后，等待时长与后来学业表现的关系明显减弱。记录孩子等了多久时，也要问他对接下来会发生什么有怎样的预期。<span class="citations">（<a class="cite" href="#r-kidd">Kidd et al., 2013</a>；<a class="cite" href="#r-watts">Watts et al., 2018</a>）</span></p>
+        </section>
+
+        <section aria-labelledby="social-cognition">
+          <h2 id="social-cognition">从偷看到否认</h2>
+          <p>实验者让孩子先别偷看身后的玩具。转回身后问：“刚才你有看吗？”一个偷看过的孩子回答“没有”。再追问“那你猜是什么”，孩子可能说出玩具的名字，让刚才的说法难以维持。研究把偷看、首次否认以及后续能否维持说法分开记录。<span class="citations">（<a class="cite" href="#r-evans">Evans &amp; Lee, 2013</a>）</span></p>
+          <p><strong>心理理论</strong>涉及理解别人可能拥有与自己不同的知识、意图或信念，并据此预测其行动。孩子知道玩具是什么，成人可能还以为孩子没看见。决定下一句怎么说时，孩子既可能要记住自己之前说过什么、压住直接说出答案的反应，也要估计对方掌握了哪些信息。</p>
+          <aside class="note">
+            <p>解释错误信念题的答案时，也要看儿童听懂了哪一句提问。执行功能与错误信念任务表现的关联随题型而变。在一项普通话儿童研究中，加入语言能力后，执行功能对一阶错误信念任务的独立预测未达显著。遇到幼儿作答出错，可以继续核对他知道谁见过什么，以及他把提问理解成了什么。<span class="citations">（<a class="cite" href="#r-devine">Devine &amp; Hughes, 2014</a>；<a class="cite" href="#r-li">Li &amp; Leung, 2024</a>）</span></p>
+          </aside>
+        </section>
+
+        <section aria-labelledby="classroom-support">
+          <h2 id="classroom-support">怎样观察与支持幼儿</h2>
+          <p>计划包括行动前排好步骤、行动中核对进度，以及遇到变化时调整办法。搬汉诺塔时，第一步有时要先把小圆盘移开，为后面搬大圆盘留出位置。幼儿园也有类似的安排。搭建活动结束，有孩子想保留作品，也要把积木归位。教师可以和孩子商量“先拍照，再按图归位”，观察他在哪一步需要提醒。隔几次再看，就能知道他怎样利用提示，以及何时可以自己安排。<span class="citations">（<a class="cite" href="#r-diamond13">Diamond, 2013</a>；<a class="cite" href="#r-doebel">Doebel, 2020</a>）</span></p>
+          <details class="activity">
+            <summary>如果只改《一二三木头人》的一条规则，你会怎么改？</summary>
+            <div class="detail-body">
+              <p>先决定你希望孩子练习哪一步。再写清你会改什么，以及哪个动作能帮你判断幼儿有没有用上新规则。</p>
+              <p>一种改法是保留“走”和“停”的动作，先让幼儿根据鼓声停走，再换成看手势。观察换信号后，孩子是听到鼓声才停，还是看到手势就停。有了提示当场做得更好，可以描述为这个条件下的表现变化。要了解能否独立使用新规则，可以在之后逐步减少提示，换一个熟悉活动再观察。</p>
+            </div>
+          </details>
+          <p>学前期是执行功能逐步发展的时期。游戏可以提供练习记住规则、等待和调整反应的机会。一项关于圈内规则游戏方案的证据评估发现，部分自我调节结果可能改善，语言、数学和读写结果仍不确定。评价一个活动时，可以先说清自己希望看到哪一种变化，再安排对应的观察。<span class="citations">（<a class="cite" href="#r-diamond13">Diamond, 2013</a>；<a class="cite" href="#r-wwc">What Works Clearinghouse, 2022</a>）</span></p>
+        </section>
+
+        <section aria-labelledby="review">
+          <h2 id="review">读后自查</h2>
+          <details class="activity">
+            <summary>孩子每次都能复述新规则，为什么换规则后还会出错？</summary>
+            <div class="detail-body"><p>复述说明孩子在那一刻能说出规则。实际行动还要在恰当的时刻用上它，压住更熟悉的反应，并根据任务改换做法。先看看哪些题最容易出错，再改变一个条件，比较孩子做法有没有变化。</p></div>
+          </details>
+          <details class="activity">
+            <summary>小冬会先去红筐还是蓝筐找积木？</summary>
+            <div class="detail-body">
+              <p>小冬离开前看见老师把方积木放进红筐。老师后来把它移到蓝筐，小冬没看见。小茵看到了移动，却说小冬回来会先去蓝筐。你怎么判断？下一轮可以补问什么？</p>
+              <p>小冬可能先去红筐，因为他只知道原来的位置。可以分别问小茵“积木现在在哪里”和“小冬看见老师移动积木了吗”，再问她为什么预测小冬会先找蓝筐。她的回答能帮助你判断，自己已知的事实、记住谁在场、理解提问这几个环节里，接下来哪一个值得继续观察。</p>
+            </div>
+          </details>
+        </section>
+
+        <section aria-labelledby="references">
+          <h2 id="references">参考文献</h2>
+          <ol class="reference-list">
+            <li id="r-devine">Devine, R. T., &amp; Hughes, C. (2014). Relations between false belief understanding and executive function in early childhood: A meta-analysis. <i>Child Development, 85</i>(5), 1777–1794. <a href="https://doi.org/10.1111/cdev.12237">https://doi.org/10.1111/cdev.12237</a></li>
+            <li id="r-diamond13">Diamond, A. (2013). Executive functions. <i>Annual Review of Psychology, 64</i>, 135–168. <a href="https://doi.org/10.1146/annurev-psych-113011-143750">https://doi.org/10.1146/annurev-psych-113011-143750</a></li>
+            <li id="r-diamond02">Diamond, A., Kirkham, N., &amp; Amso, D. (2002). Conditions under which young children can hold two rules in mind and inhibit a prepotent response. <i>Developmental Psychology, 38</i>(3), 352–362. <a href="https://doi.org/10.1037/0012-1649.38.3.352">https://doi.org/10.1037/0012-1649.38.3.352</a></li>
+            <li id="r-doebel">Doebel, S. (2020). Rethinking executive function and its development. <i>Perspectives on Psychological Science, 15</i>(4), 942–956. <a href="https://doi.org/10.1177/1745691620904771">https://doi.org/10.1177/1745691620904771</a></li>
+            <li id="r-evans">Evans, A. D., &amp; Lee, K. (2013). Emergence of lying in very young children. <i>Developmental Psychology, 49</i>(10), 1958–1963. <a href="https://doi.org/10.1037/a0031409">https://doi.org/10.1037/a0031409</a></li>
+            <li id="r-gerstadt">Gerstadt, C. L., Hong, Y. J., &amp; Diamond, A. (1994). The relationship between cognition and action: Performance of children 3½–7 years old on a Stroop-like day–night test. <i>Cognition, 53</i>(2), 129–153. <a href="https://doi.org/10.1016/0010-0277(94)90068-X">https://doi.org/10.1016/0010-0277(94)90068-X</a></li>
+            <li id="r-kidd">Kidd, C., Palmeri, H., &amp; Aslin, R. N. (2013). Rational snacking: Young children’s decision-making on the marshmallow task is moderated by beliefs about environmental reliability. <i>Cognition, 126</i>(1), 109–114. <a href="https://doi.org/10.1016/j.cognition.2012.08.004">https://doi.org/10.1016/j.cognition.2012.08.004</a></li>
+            <li id="r-li">Li, H., &amp; Leung, M.-T. (2024). The roles of language and executive function in Mandarin-speaking children’s theory of mind development. <i>Frontiers in Psychology, 15</i>, Article 1354207. <a href="https://doi.org/10.3389/fpsyg.2024.1354207">https://doi.org/10.3389/fpsyg.2024.1354207</a></li>
+            <li id="r-watts">Watts, T. W., Duncan, G. J., &amp; Quan, H. (2018). Revisiting the marshmallow test: A conceptual replication investigating links between early delay of gratification and later outcomes. <i>Psychological Science, 29</i>(7), 1159–1177. <a href="https://doi.org/10.1177/0956797618761661">https://doi.org/10.1177/0956797618761661</a></li>
+            <li id="r-wwc">What Works Clearinghouse. (2022). <i>Red Light, Purple Light (RLPL)</i>. Institute of Education Sciences, U.S. Department of Education. <a href="https://ies.ed.gov/ncee/wwc/Intervention/1860">研究证据摘要</a>。</li>
+          </ol>
+        </section>
+
+        <footer class="reading-footer">
+          <a href="https://shnu-wei.github.io/child-cognition/">返回课程目录</a>
+          <a href="https://shnu-wei.github.io/child-cognition/chapters/04-classification-and-concepts.html">回读第四章「分类与概念」</a>
+          <a href="#top">回到开头</a>
+        </footer>
+      </article>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const demo = document.getElementById('day-night-demo');
+      const rule = document.getElementById('demo-rule');
+      const ruleText = document.getElementById('demo-rule-text');
+      const card = document.getElementById('demo-card');
+      const stimulus = document.getElementById('demo-stimulus');
+      const feedback = document.getElementById('demo-feedback');
+      const next = document.getElementById('demo-next');
+      const answers = [...demo.querySelectorAll('[data-answer]')];
+      const cards = ['sun', 'moon', 'moon', 'sun'];
+      const labels = { sun: '太阳', moon: '月亮', day: '白天', night: '黑夜' };
+      let position = 0;
+
+      function showCard() {
+        const current = cards[position];
+        card.dataset.card = current;
+        stimulus.textContent = labels[current];
+        answers.forEach(answer => answer.removeAttribute('aria-pressed'));
+        next.disabled = true;
+        feedback.textContent = `当前图卡是${labels[current]}。`;
+      }
+
+      rule.addEventListener('change', () => {
+        position = 0;
+        ruleText.textContent = rule.value === 'natural'
+          ? '太阳说“白天”，月亮说“黑夜”。' : '太阳说“黑夜”，月亮说“白天”。';
+        showCard();
+      });
+      answers.forEach(answer => answer.addEventListener('click', () => {
+        const sun = cards[position] === 'sun';
+        const expected = sun === (rule.value === 'natural') ? 'day' : 'night';
+        answers.forEach(choice => choice.setAttribute('aria-pressed', String(choice === answer)));
+        feedback.textContent = answer.dataset.answer === expected
+          ? `符合当前规则，${labels[cards[position]]}说“${labels[expected]}”。`
+          : `按这轮规则，${labels[cards[position]]}要说“${labels[expected]}”。`;
+        next.disabled = false;
+      }));
+      next.addEventListener('click', () => {
+        position = (position + 1) % cards.length;
+        answers[0].focus();
+        showCard();
+      });
+      showCard();
+      demo.hidden = false;
+    })();
+  </script>
+</body>
+</html>
