@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>皮亚杰的心理逻辑学｜从蜗牛与木板到儿童的科学思维</title>
+<meta name="description" content="借助蜗牛与木板、类包含、天平和斜坡小车，理解皮亚杰的两种可逆性、群集、命题逻辑与 INRC 群，以及它们在学前科学教育中的研究意义。">
+<style>
+:root{--ink:#102f34;--sea:#06665f;--paper:#fcfcf8;--mist:#e7f2ed;--dim:#506966;--edge:#ccdcd6;--gold:#875617;--serif:'Songti SC',STSong,'Noto Serif CJK SC',SimSun,serif;--size:18px;scroll-padding-top:85px}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;color:var(--ink);background:var(--paper)}a{color:var(--sea);text-underline-offset:.23em;text-decoration-thickness:1px}button{color:inherit;font:inherit;background:none;border:0;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #aa641d;outline-offset:3px}button:hover,a:hover{color:#975312}
+.wrap{width:min(1150px,91%);margin:auto}header{position:sticky;z-index:9;top:0;background:var(--paper);border-bottom:1px solid var(--edge)}header .wrap,.tools,.brand,.tools button,footer .wrap{display:flex;align-items:center;gap:12px}header .wrap,footer .wrap{justify-content:space-between;min-height:64px}.brand{font-weight:650;color:var(--ink);text-decoration:none;letter-spacing:.07em}.brand svg{width:34px}.tools button{font-size:14px;padding:8px;gap:7px}.tools svg{height:19px;width:19px}#progress{position:absolute;bottom:-1px;height:3px;background:var(--sea);width:0}#top{position:absolute;top:0}
+.cover{background:#e7f2ed;border-bottom:1px solid var(--edge)}.hero{display:grid;grid-template-columns:44fr 56fr;gap:3%;align-items:center;padding:clamp(38px,5.5vw,85px) 0}.lead{padding-bottom:6px}h1{font:750 clamp(54px,5.6vw,81px)/1.16 var(--serif);letter-spacing:.03em;margin:0 0 18px}.lead p{font-size:clamp(16px,1.34vw,20px);margin:18px 0 30px;max-width:23em;line-height:1.9}.lead em{color:var(--sea);font:italic 21px Georgia,serif}.start{background:var(--ink);color:white;text-decoration:none;padding:11px 23px;border-radius:30px;font-weight:550;display:inline-block}.start:hover{color:white;background:var(--sea)}.side{margin-left:20px;font-size:15px}
+.demo{min-width:0}.demo svg{width:100%;display:block;overflow:visible}.seg{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}.seg button{font-size:15px;font-weight:550;min-height:42px;padding:7px 17px;border:1px solid #9bbab1;border-radius:40px;background:#fff9}.seg [aria-pressed=true]{color:white;background:var(--sea);border-color:var(--sea)}.caption{text-align:center;display:block;font-size:14px;margin:11px auto 0;color:#385b55;min-height:2em}.mov{transition:transform .65s cubic-bezier(.3,.65,.32,1)}
+.reading{display:grid;grid-template-columns:249px minmax(0,730px);gap:clamp(40px,7vw,110px);padding:53px 0 75px}aside{position:sticky;top:90px;align-self:start;max-height:calc(100vh - 111px);overflow:auto;scrollbar-width:thin;padding:0 11px 15px 0}nav a{display:flex;text-decoration:none;font-size:14px;align-items:baseline;color:#435e5e;padding:6px 9px;gap:13px;line-height:1.55;border-left:2px solid transparent}nav span{font:14px Georgia;color:var(--sea);font-variant-numeric:tabular-nums}nav a[aria-current]{background:var(--mist);border-color:var(--sea);color:var(--sea);font-weight:650}nav h4{color:#73552c;font-size:13px;margin:20px 0 5px 10px;letter-spacing:.06em}.tocTitle{font-size:19px;margin:0 0 14px 9px;font-weight:600}
+article{font-size:var(--size);line-height:1.92;overflow-wrap:anywhere}section{padding-bottom:50px}section+section{border-top:1px solid var(--edge);padding-top:48px}.folio{color:var(--sea);display:flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.06em}.folio i{font:italic 21px Georgia}.folio:before{content:'';width:31px;height:2px;background:var(--sea)}h2{font:700 2em/1.38 var(--serif);letter-spacing:.02em;margin:10px 0 27px}h3{font-size:1.3em;margin:2.2em 0 .72em;line-height:1.6}article h4{font-size:1.08em;margin:1.8em 0 .6em;color:var(--sea)}section p{margin:.86em 0}strong{color:#094f4c}ul{padding-left:1.4em}li::marker{color:var(--sea)}li{margin:4px 0}.ref{font-size:.87em;line-height:1.8}.ref a{display:inline-block;max-width:100%}blockquote{border-left:3px solid #b88a41;margin:1.35em 0;padding:.2em 0 .2em 1.15em;font:600 1.1em/1.8 var(--serif)}.eq{margin:1em 0;line-height:1.7;padding:.7em .5em;background:#eef4ef;text-align:center;white-space:pre-line;font-family:Georgia,var(--serif);font-size:1.05em;font-variant-numeric:lining-nums}.math{font:1.07em Georgia,var(--serif)}.term{color:var(--dim);font:italic 1.05em Georgia;display:block;margin-top:-.6em}
+.scroll{overflow-x:auto;margin:1.45em 0}table{border-collapse:collapse;width:100%;font-size:.88em;line-height:1.7;text-align:left}th,td{padding:12px 13px;vertical-align:top;border-bottom:1px solid var(--edge)}th{background:#deede6;color:#154f4b}td:first-child{font-weight:550}tr:nth-child(even){background:#f2f6f3}tbody tr:hover{background:#e7f2ed}article table.wide{min-width:580px}table.matrix{text-align:center;font:1.1em Georgia}.lab{background:var(--mist);padding:25px;margin:1.7em 0}.lab h4{margin:0 0 12px;text-align:center}.lab .eq{background:transparent;margin:6px 0}.lab table{background:white;text-align:center;margin:18px 0}.lab .on{background:#f9e5bf;color:#5e3903}.lab small{display:block;line-height:1.75}.lab .seg button{padding:6px 14px}.lab td,.lab th{padding:9px 3px}.sticks{display:grid;grid-template-columns:26px 1fr;align-items:center;gap:15px;margin:1.4em 0}.sticks i{display:block;background:#a86d2c;height:11px;border-radius:3px}.sticks i:nth-child(4){background:#268478}.sticks i:nth-child(6){background:#153e43}footer{background:var(--ink);color:white;padding:22px 0;font-size:14px}footer a{color:white}
+dialog{color:var(--ink);width:min(94vw,510px);padding:18px 25px 25px;background:var(--paper);border:none;max-height:85dvh}dialog::backdrop{background:#092f3390}dialog .tocTitle{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-18px;padding:12px 0;background:var(--paper)}dialog .tocTitle button{font-size:26px;line-height:1.2}#refs li{font-size:.91em;margin-bottom:11px}.hint{display:none}
+@media(max-width:940px){aside{display:none}.reading{display:block;max-width:730px}.hero{grid-template-columns:42fr 58fr}.side{margin-left:10px}.lead p{font-size:16px}.seg button{font-size:14px;padding:7px 12px}}
+@media(max-width:730px){.wrap{width:89%}.hero{grid-template-columns:1fr;padding:35px 0 23px;gap:14px}.lead p{margin:12px 0 8px;max-width:none}.lead em{font-size:17px}.lead a{display:none}h1{font-size:clamp(29px,8.45vw,55px);margin-bottom:8px;letter-spacing:0}h1 br{display:none}header .wrap{min-height:54px}.brand{gap:6px;font-size:14px;letter-spacing:0}.brand svg{width:26px}.tools{gap:4px}.tools button{padding:7px 5px;font-size:14px}.printLabel{display:none}.caption{font-size:13px;min-height:3em}.reading{padding:35px 0}article{font-size:calc(var(--size) - 1px)}h2{font-size:1.65em}h3{font-size:1.2em}section{padding-bottom:30px}section+section{padding-top:32px}table{font-size:.86em}td,th{padding:9px 7px}.scroll table:not(.matrix){min-width:0}.scroll table.wide:not(.matrix){min-width:530px}.scroll:has(.wide) .hint{display:block;color:var(--dim);font-size:12px;position:sticky;left:0}.lab{padding:18px 10px}.lab .seg button{padding:6px 9px}.seg{gap:4px}.seg button{padding:7px 10px}.side{display:none}.eq{font-size:1em}footer .wrap{font-size:12px}.demo{max-width:510px;margin:auto}.lead{padding:0}}
+@media(prefers-reduced-motion:reduce){.mov{transition:none}}
+@media print{header,footer,aside,dialog,.seg,.lead a,.hint{display:none!important}.wrap,.reading,.hero{width:100%;display:block;padding:0}.cover{background:none}.demo{width:60%;margin:auto}.lead p{max-width:none}h1{font-size:25pt}h1 br{display:none}article{font-size:11pt;line-height:1.65}section{padding-bottom:12pt}section+section{padding-top:14pt}.scroll{overflow:visible}.scroll table.wide{min-width:0}h2,h3,h4,.folio,thead{break-after:avoid}tr,blockquote,.eq,.lab{break-inside:avoid}th,td{padding:6px}a{color:inherit}}
+</style></head>
+<body><div id="top"></div><header><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4L36 20 20 36 4 20Z M4 20H36" fill="none" stroke="#096459" stroke-width="2.3"/><g fill="#096459"><circle cx="4" cy="20" r="4"/><circle cx="36" cy="20" r="4"/><circle cx="20" cy="36" r="4"/></g><circle cx="20" cy="4" r="4" fill="#b17425"/></svg>儿童思维研究</a>
+<div class="tools"><button id="menu" aria-haspopup="dialog"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6"><path d="M1 4H3M6 4H19M1 10H3M6 10H19M1 16H3M6 16H19"/></svg>目录</button><button id="font" style="gap:2px" title="切换正文字号" aria-label="切换正文字号">A<sup>大</sup></button><button id="print" aria-label="打印全文"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 6V2H15V6M5 15H1V6H19V15H15M5 11H15V19H5Z M14 8.5H16"/></svg><span class="printLabel">打印</span></button></div></div><div id="progress"></div></header>
+<div class="cover"><div class="wrap hero"><div class="lead"><h1>皮亚杰的<br>心理逻辑学</h1><em>Jean Piaget &nbsp; / &nbsp; Psycho-logic</em><p>一只蜗牛在木板上向右爬了 10 厘米。除了爬回去，它怎样才能回到桌面原处？</p><a href="#s1" class="start">开始阅读　↓</a><a class="side" href="#exercise">试试 INRC 转换</a></div>
+<div class="demo" id="snail">
+<svg viewBox="0 0 580 294" role="img" aria-label="以桌面为参照，蜗牛从零点爬到右侧十厘米。通过下方按钮选择不同的返回方式。">
+<defs>
+<pattern id="paper" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#a8cfc3" stroke-width=".85"/></pattern>
+<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(31)"><path stroke="#6b3d12" d="M1 0V5" stroke-width=".8"/></pattern>
+<radialGradient id="shell" cx=".32" cy=".27" r=".77"><stop stop-color="#ffe2a1"/><stop offset=".55" stop-color="#f3b748"/><stop offset="1" stop-color="#c57021"/></radialGradient>
+<pattern id="ruler" width="12" height="10" patternUnits="userSpaceOnUse"><path d="M0 0V8" stroke="#254d4c" stroke-width="2"/></pattern>
+</defs>
+<rect width="580" height="269" rx="12" fill="url(#paper)"/>
+<path d="M60 244H540" stroke="#183f41" stroke-width="2"/><rect x="60" y="244" width="480" height="10" fill="url(#ruler)"/>
+<g stroke="#193c3d" stroke-width="2"><path d="M60 244v16M180 244v16M300 244v16M420 244v16M540 244v16"/></g>
+<g font-family="Georgia,serif" font-size="21" fill="#173e40" text-anchor="middle"><text x="60" y="283">−10</text><text x="180" y="283">0</text><text x="300" y="283">10</text><text x="420" y="283">20</text><text x="540" y="283">30</text></g>
+<g fill="#204f4f" font-size="18"><text x="12" y="234">桌面</text><text x="496" y="234">厘米</text></g>
+<path d="M180 75V244M300 168V244" stroke="#076258" stroke-dasharray="5 5" stroke-width="1.8"/>
+<path d="M181 83H298M190 78L181 83 190 88M289 78L298 83 289 88" stroke="#106559" stroke-width="1.8" fill="none"/><text x="238" y="67" fill="#106559" font-size="19" text-anchor="middle">10 cm</text>
+<g class="mov" id="board"><path d="M138 175H560V205H138Z" fill="#d09a50" stroke="#593d22" stroke-width="2.2"/><path d="M138 175L152 165H571L560 175Z" fill="#ecc284" stroke="#593d22" stroke-width="2"/><path d="M560 205V175L571 165V194Z" stroke="#593d22" stroke-width="2" fill="#a97438"/><path fill="none" stroke="#80562d" d="M145 184q24 -5 60 1t60 0 130 2 150 -2M145 198Q249 191 276 197T388 196Q457 192 498 198L544 197"/><ellipse fill="none" stroke="#795232" cx="353" cy="189" rx="26" ry="6"/><path d="M180 175V205M300 175V205" stroke="#113c3d" stroke-width="3"/><path d="M174 178H186L180 186Z" fill="#fff4ce"/></g>
+<g class="mov" id="animal"><g transform="translate(300 162)" stroke="#163e3a" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M-33 2Q-10 -6 9 -21Q42 -35 80 -24Q98 -15 110 -50Q117 -67 132 -61Q149 -56 145 -42Q142 -29 131 -26Q125 -5 108 1Q95 7 -33 2Z" fill="#71b3a0"/>
+<path d="M-21 1Q20 -9 53 -5T118 -5" fill="none" stroke-width="1.7"/>
+<path d="M115 -55L110 -84M137 -57L154 -82M144 -39L156 -46M141 -34L153 -29" fill="none"/>
+<circle cx="109" cy="-85" r="4" fill="#173e3a"/><circle cx="155" cy="-83" r="4" fill="#173e3a"/>
+<path d="M22 -10C-12 -25 -8 -86 31 -106C72 -128 120 -97 112 -47Q108 -24 87 -13Z" fill="url(#shell)"/>
+<path d="M22 -10C-12 -25 -8 -86 31 -106C72 -128 120 -97 112 -47Q108 -24 87 -13Z" fill="url(#hatch)" opacity=".48"/>
+<path d="M23 -10C90 4 119 -85 63 -90C13 -97 12 -34 47 -34C79 -34 78 -74 54 -72C34 -71 37 -47 52 -49Q64 -51 56 -60" stroke="#573918" stroke-width="3.6" fill="none"/>
+<path d="M-1 -54Q3 -46 15 -44M4 -79L20 -66M21 -99L30 -84M48 -111L49 -94M79 -107L72 -91M102 -88L85 -80M112 -57L94 -59M102 -29L85 -40M86 -16L75 -26" stroke="#865421" stroke-width="2"/>
+<circle r="5" fill="#fff" cy="2"/></g></g></svg>
+<div class="seg" id="move"><button aria-pressed="true">向右爬 10 cm</button><button aria-pressed="false">蜗牛爬回</button><button aria-pressed="false">木板左移</button></div>
+<div class="caption" aria-live="polite" id="snailNote">看蜗牛身上的白点。它现在对准桌面的 10 厘米刻度。</div></div>
+</div></div>
+<div class="wrap reading"><aside><div class="tocTitle">阅读目录</div><nav aria-label="章节目录"><h4>思维与运算</h4><a href="#s1"><span>01</span>什么是心理逻辑学</a><a href="#s2"><span>02</span>从动作到心理运算</a><a href="#s3"><span>03</span>状态、转换与不变性</a><h4>可逆性与具体运算</h4><a href="#s4"><span>04</span>可逆性的两种形式</a><a href="#s5"><span>05</span>蜗牛与木板</a><a href="#s6"><span>06</span>群集结构的五个性质</a><a href="#s7"><span>07</span>类包含与儿童的回答</a><a href="#s8"><span>08</span>具体运算的四种组织方式</a><h4>形式运算与科学探究</h4><a href="#s9"><span>09</span>从现实到可能</a><a href="#s10"><span>10</span>组合系统与命题逻辑的格</a><a href="#s11"><span>11</span>INRC 群的四种转换</a><a href="#s12"><span>12</span>天平与斜坡小车</a><h4>发展机制与教育研究</h4><a href="#s13"><span>13</span>运算结构如何形成</a><a href="#s14"><span>14</span>从运算逻辑到意义逻辑</a><a href="#s15"><span>15</span>理论的贡献与证据限度</a><a href="#s16"><span>16</span>与认知觉知理论的对话</a><a href="#s17"><span>17</span>怎样观察儿童的比较活动</a><a href="#refs"><span>＊</span>文献与阅读说明</a></nav></aside>
+<article><section id="s1"><div class="folio"><i>01</i>思维与运算</div><h2>什么是心理逻辑学</h2>
+<p class="">两名儿童都把七朵雏菊和两朵玫瑰分成了两堆。若问“雏菊多，还是花多”，他们的回答可能完全不同。正确分类以后，儿童能否在注意雏菊时仍把它们算在全部花里？这正是皮亚杰试图解释的一种思维协调。</p>
+<p class="">先看一个推理。</p>
+<blockquote>所有的鸟都有羽毛。<br>麻雀是鸟。<br>所以，麻雀有羽毛。</blockquote>
+<p class="">逻辑学家关心的是，这个推理在形式上是否有效，结论是否能够从前提中必然地推导出来。</p>
+<p class="">心理学家还会追问，儿童需要在什么条件下才能完成这个推理？</p>
+<ul><li>儿童什么时候能够完成这样的推理？</li><li>儿童需要记住多少信息？</li><li>儿童用了多长时间？</li><li>儿童为什么会推理错误？</li><li>哪些认知能力影响了他的推理？</li></ul>
+<p class="">而皮亚杰进一步提出了一个问题。</p>
+<p class=""><strong>人类究竟是怎样获得能够进行这种逻辑运算的心理结构的？</strong></p>
+<p class="">这三个研究取向可以这样比较。</p>
+<div class="scroll"><small class="hint">左右滑动查看整表</small><table class="wide"><thead>
+<tr><th>比较维度</th><th>形式逻辑学</th><th>一般思维心理学</th><th>皮亚杰的心理逻辑学</th></tr>
+</thead><tbody>
+<tr><td>研究对象</td><td>命题及其逻辑关系</td><td>人的实际思维活动</td><td>实际思维中的运算结构及其发生</td></tr>
+<tr><td>核心问题</td><td>怎样的推理是有效的</td><td>人实际上怎样思考</td><td>人怎样建构出能够进行逻辑思维的结构</td></tr>
+<tr><td>关注重点</td><td>逻辑规则与有效性</td><td>心理过程及其影响因素</td><td>心理运算及其组织规律</td></tr>
+<tr><td>研究方法</td><td>公理化、形式推演</td><td>实验、观察、测量</td><td>发生研究、临床访谈、实验与逻辑形式化</td></tr>
+<tr><td>发展视角</td><td>通常不以个体发育为研究对象</td><td>视具体研究而定</td><td>具有根本性地位</td></tr>
+</tbody></table></div>
+<p class="">皮亚杰在1950年的论文《思维的可逆性与逻辑运算》中，把逻辑理解为思维运算的一种公理化表达。</p>
+<p class="">他希望借助逻辑和数学语言，精确地刻画人类思维背后的组织结构。</p>
+<p class="ref"><a href="https://www.unige.ch/piaget/piaget1950a09" target="_blank" rel="noopener noreferrer">Piaget, 1950, La réversibilité de la pensée et les opérations logiques</a></p>
+<p class=""><strong>逻辑学所描述的运算结构、儿童实际拥有的心理结构，以及儿童当下表现出来的行为，是三个需要相互联系又必须加以区分的层面。</strong></p>
+<p class="">谭和平和李其维在<a href="https://xbjk.ecnu.edu.cn/EN/article/downloadArticleFile.do?attachType=PDF&amp;id=10490" target="_blank" rel="noopener noreferrer">《略论思维的可训练性》</a>中讨论了这一区别。INRC 群把形式思维中的转换关系写成数学模型。可逆性则是研究者试图用这个模型描述的心理机制。要判断模型能否解释儿童的行为，还需要独立的实验证据。</p>
+</section>
+<section id="s2"><div class="folio"><i>02</i>思维与运算</div><h2>从动作到心理运算</h2>
+<h3>从动作到运算</h3>
+<p class="">皮亚杰研究思维时，选择了一个非常特别的基本单位。</p>
+<p class=""><strong>运算（Operation）。</strong></p>
+<p class="">桌子上有五颗红色珠子和三颗白色珠子。</p>
+<p class="">儿童可以进行以下活动。</p>
+<ul><li>把红色珠子挑出来。</li><li>把白色珠子挑出来。</li><li>把两种颜色的珠子合在一起。</li><li>把所有珠子重新分开。</li><li>按照颜色排列。</li><li>将红色珠子与白色珠子一一对应。</li></ul>
+<p class="">这些都是儿童能够实际完成的动作。</p>
+<p class="">即使看不见这些珠子，儿童也可以试着在头脑中回答下面的问题。</p>
+<ul><li>如果把它们放在一起，会有多少颗？</li><li>如果拿走白色珠子，还剩下多少颗？</li><li>如果改变排列顺序，总数是否发生变化？</li><li>红色珠子与全部珠子之间是什么关系？</li></ul>
+<p class="">动作逐渐获得内化。</p>
+<p class="">但仅有内化，仍然不足以构成皮亚杰所说的运算。</p>
+<h3>什么样的动作才能成为心理运算？</h3>
+<p class="">皮亚杰意义上的运算具有三个关键性质。</p>
+<div class="scroll"><table class=""><thead>
+<tr><th>性质</th><th>含义</th></tr>
+</thead><tbody>
+<tr><td>内化性</td><td>可以在头脑中进行转换</td></tr>
+<tr><td>可逆性</td><td>能够协调直接转换与相应的逆转换、互反转换</td></tr>
+<tr><td>整体性</td><td>能够与其他运算建立有规则的联系，组成系统</td></tr>
+</tbody></table></div>
+<div class="eq">5 + 3 = 8</div>
+<p class="">如果一个儿童只是记住了这个答案，我们还不能确定他已经形成了相应的运算结构。</p>
+<p class="">当他能够协调以下关系时，情况就有所不同。</p>
+<div class="eq">5 + 3 = 8　　 3 + 5 = 8<br>8 − 3 = 5　　 8 − 5 = 3<br>5 + 1 + 2 = 8　　 4 + 4 = 8</div>
+<p class="">这些运算能够相互转换、相互验证、相互补充。</p>
+<p class="">这就是皮亚杰所强调的运算系统。</p>
+<h3>为什么运算的整体性如此重要？</h3>
+<p class="">在皮亚杰看来，一项孤立的运算很难获得完整的心理意义。</p>
+<p class="">理解加法要协调多种关系。</p>
+<p>合并、分解、交换、逆向操作、部分与整体、数量的不变性。</p>
+<p class="">因而，皮亚杰研究的一个重要对象是<strong>运算的整体结构（Structures d'ensemble）</strong>。</p>
+<p class="">这也是他与许多按照单项认知能力来研究儿童的心理学家之间的重要区别。</p>
+</section>
+<section id="s3"><div class="folio"><i>03</i>思维与运算</div><h2>状态、转换与不变性</h2>
+<p class="">我们通常说，儿童掌握了许多知识、概念和表象。</p>
+<p class="">但皮亚杰进一步追问，儿童能够对这些知识和表象进行怎样的操作？</p>
+<p class="">有三根不同长度的小棒。</p>
+<div class="sticks" aria-label="小棒从短到长排列"><b>A</b><i style="width:33%"></i><b>B</b><i style="width:62%"></i><b>C</b><i style="width:90%"></i></div>
+<p class="">一个儿童可以分别认识A、B、C三根小棒。</p>
+<p class="">另一个儿童能够认识它们之间的关系。</p>
+<div class="eq">A &lt; B
+B &lt; C</div>
+<p class="">还有一个儿童能够进一步完成转换。</p>
+<div class="eq">A &lt; B　⇔　B &gt; A<br>B &lt; C　⇔　C &gt; B<br>A &lt; B &lt; C　⇒　A &lt; C</div>
+<p class="">这里发生了三种不同的认识活动。</p>
+<div class="scroll"><table class=""><thead>
+<tr><th>层次</th><th>儿童认识的对象</th></tr>
+</thead><tbody>
+<tr><td>第一层</td><td>物体本身及其属性</td></tr>
+<tr><td>第二层</td><td>物体之间的关系</td></tr>
+<tr><td>第三层</td><td>关系之间的关系，以及关系的转换</td></tr>
+</tbody></table></div>
+<p class="">这三层是便于分析的区分，不能据此为儿童划定发展阶段。</p>
+<p class="">皮亚杰对后两者特别感兴趣。</p>
+<p class="">因为逻辑思维的发展，涉及儿童逐渐能够超越眼前的具体状态，处理事物之间的转换及其内在关系。</p>
+<p class="">这也解释了为什么皮亚杰如此重视三个概念。</p>
+<ul><li><strong>状态（State）</strong></li><li><strong>转换（Transformation）</strong></li><li><strong>不变性（Invariance）</strong></li></ul>
+<p class="">例如，橡皮泥从球形变成长条形。</p>
+<div class="eq">球形橡皮泥　●　→　▬　长条形橡皮泥</div>
+<p class="">儿童既要认识变化前后的状态，也要认识产生变化的过程，还要认识哪些性质在这种转换中保持不变。</p>
+<p class="">这三个方面构成了皮亚杰分析儿童思维的重要入口。</p>
+</section>
+<section id="s4"><div class="folio"><i>04</i>可逆性与具体运算</div><h2>可逆性的两种形式</h2>
+<span class="term">Reversibility</span>
+<p class="">日常生活中，我们很容易把可逆性理解为，儿童能够倒过来想。</p>
+<p class="">这种理解只涉及其中一部分。</p>
+<p class="">皮亚杰讨论的可逆性有两种基本形式，它们具有不同的逻辑性质。</p>
+<div class="scroll"><table class=""><thead>
+<tr><th>可逆性的形式</th><th>法文</th><th>英文</th></tr>
+</thead><tbody>
+<tr><td>反演可逆性</td><td>Inversion / Négation</td><td>Inversion / Negation</td></tr>
+<tr><td>互反可逆性</td><td>Réciprocité</td><td>Reciprocity</td></tr>
+</tbody></table></div>
+<p class="">这两种可逆性，是理解具体运算和形式运算的关键。</p>
+<h3>反演可逆性</h3>
+<p class="">反演的基本特征是，一个转换可以被相应的逆转换取消。</p>
+<p class="">例如，将三个物体加入一个集合，然后再把这三个物体取出来。</p>
+<div class="eq">正向　5 ＋ 3 ＝ 8<br>反向　8 − 3 ＝ 5</div>
+<div class="eq">(5 + 3)-3 = 5</div>
+<p class="">用 T 表示一种可逆的转换，T⁻¹ 表示对应的逆转换。先做 T，再做 T⁻¹，就得到同一转换。</p>
+<div class="eq">T<sup>-1</sup> ∘ T = I</div>
+<p class="">其中，<span class="math">I</span> 表示同一转换，即经过两次转换后，相关状态保持原样。</p>
+<p class="">反演可逆性主要涉及对原转换的取消。</p>
+<h4>在分类活动中的表现</h4>
+<p class="">考虑一组花，先约定三个符号。</p>
+<ul><li>A表示红花。</li><li>A′表示这组花中的非红花。</li><li>B表示全部的花。</li></ul>
+<div class="eq">A + A′ = B</div>
+<p class="">把整体分解，便能得到下面两个关系。</p>
+<div class="eq">B-A′ = A</div>
+<div class="eq">B-A = A′</div>
+<p class="">这里的加减表示类的合并和相应的分解。</p>
+<p class="">儿童需要在思维中同时保持整体、部分以及二者之间的转换关系。</p>
+<p class="">这是皮亚杰研究分类运算时非常重视的可逆性。</p>
+<h3>互反可逆性</h3>
+<p class="">互反可逆性更加有意思，也更加难以理解。</p>
+<p class="">它涉及关系及其相应的反向关系。</p>
+<blockquote>小明在小华的左边。</blockquote>
+<blockquote>小华在小明的右边。</blockquote>
+<blockquote>A比B短。</blockquote>
+<blockquote>B比A长。</blockquote>
+<p class="">在这两种表达之间，对象没有发生任何物理变化，儿童转换的是描述对象之间关系的方向。</p>
+<div class="eq">A&lt;B ⇔ B&gt;A</div>
+<p class="">一个儿童如果能够协调同一个对象在不同关系中的位置，就可以进一步处理下面的问题。</p>
+<div class="eq">A &lt; B &lt; C &lt; D</div>
+<p class="">在这个序列中，B同时具有两种看上去相反的性质。</p>
+<ul><li>相对于A，B是较长的。</li><li>相对于C和D，B又是较短的。</li></ul>
+<p class="">儿童需要超越“B究竟是长的还是短的”这种绝对属性的认识方式，逐渐理解长度关系的相对性。</p>
+<p class="">这对于学前儿童尤为重要。</p>
+<h3>两种可逆性最本质的区别</h3>
+<div class="scroll"><table class=""><thead>
+<tr><th>比较维度</th><th>反演可逆性</th><th>互反可逆性</th></tr>
+</thead><tbody>
+<tr><td>基本特征</td><td>通过逆转换取消原转换</td><td>通过相应关系实现转换或补偿</td></tr>
+<tr><td>典型形式</td><td>加与减、合与分</td><td>大于与小于、左与右</td></tr>
+<tr><td>主要涉及</td><td>类的合并与分解等</td><td>关系的转换与协调等</td></tr>
+<tr><td>心理要求</td><td>理解一种操作可以被取消</td><td>理解相互依存的关系</td></tr>
+<tr><td>典型任务</td><td>类包含、分解与组合</td><td>排序、相对位置、关系补偿</td></tr>
+</tbody></table></div>
+<p class="">需要注意，反演和互反在不同逻辑系统中的具体形式并不完全相同。上表是帮助理解的典型例子。</p>
+<p class="">皮亚杰在<a href="https://www.unige.ch/piaget/piaget1955a11" target="_blank" rel="noopener noreferrer">《数学结构与智力的运算结构》（1955）</a>及<a href="https://www.unige.ch/piaget/piaget1950a09" target="_blank" rel="noopener noreferrer">《思维的可逆性与逻辑运算》（1950）</a>中专门讨论了这个问题。</p>
+</section>
+<section id="s5"><div class="folio"><i>05</i>可逆性与具体运算</div><h2>蜗牛与木板</h2>
+<p class="ref"><a href="#top">回到页首操作蜗牛与木板</a>。观察白点相对于木板和桌面的两种位置。</p>
+<p class="">假设一只蜗牛在一块可以移动的木板上爬行，木板放在桌面上。</p>
+<p class="">这里存在两个不同的参照系统。</p>
+<ul><li>蜗牛相对于木板的位置。</li><li>木板相对于桌面的位置。</li></ul>
+<p class="">假设蜗牛向右爬行10厘米。</p>
+<p class="">要让蜗牛恢复到相对于桌面的原来位置，存在两种办法。</p>
+<h4>办法一　让蜗牛反向爬行</h4>
+<p class="">蜗牛自己向左爬行10厘米。</p>
+<div class="eq">+ 10-10 = 0</div>
+<p class="">这体现反演可逆性。</p>
+<h4>办法二　让木板反向移动</h4>
+<p class="">蜗牛留在木板上原有的位置，同时将木板向左移动10厘米。</p>
+<div class="eq">( + 10) + (-10) = 0</div>
+<p class="">这体现互反补偿。</p>
+<p class="">从最后的结果来看，蜗牛都回到了相对于桌面的原来位置。</p>
+<p class="">但其背后的转换结构完全不同。</p>
+<div class="scroll"><small class="hint">左右滑动查看整表</small><table class="wide"><thead>
+<tr><th>位移（厘米）</th><th>蜗牛相对木板</th><th>木板相对桌面</th><th>蜗牛相对桌面</th></tr>
+</thead><tbody>
+<tr><td>最初状态</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>蜗牛向右爬行</td><td>+10</td><td>0</td><td>+10</td></tr>
+<tr><td>蜗牛反向爬回</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>从右移后的状态改用木板补偿</td><td>+10</td><td>−10</td><td>0</td></tr>
+</tbody></table></div>
+<p class="">表中最后两行都从蜗牛向右爬行后的状态出发。图中 10 厘米是为说明两种转换选取的距离。</p>
+<p class=""><strong>同一个结果可以由不同的转换产生。相同的变化也可以通过不同系统中的相反变化得到补偿。</strong></p>
+<p class="">儿童需要同时协调四个方面。</p>
+<ul><li>自身运动。</li><li>参照系统的运动。</li><li>两者之间的关系。</li><li>相对于第三个参照系统的最终结果。</li></ul>
+<p class="">这已经涉及一种相当复杂的关系组织。</p>
+<p class="">皮亚杰特别使用这个例子说明反演与互反的区别及其整合。</p>
+<p class="ref"><a href="https://www.unige.ch/piaget/piaget1977RARA_08" target="_blank" rel="noopener noreferrer">Piaget, 1977，《从克莱因群的具体形式到INRC群》</a></p>
+</section>
+<section id="s6"><div class="folio"><i>06</i>可逆性与具体运算</div><h2>群集结构的五个性质</h2>
+<span class="term">Grouping / Groupement</span>
+<p class="">如果我们只知道儿童具有可逆性，仍然没有完全解释儿童思维的结构。</p>
+<p class="">因为还需要回答，许多个可以相互转换的运算，究竟按照怎样的规则组织在一起？</p>
+<p class="">为此，皮亚杰提出了群集结构。</p>
+<h3>为什么皮亚杰要借用数学中的群？</h3>
+<p class="">数学中有一个概念叫作群（Group）。</p>
+<p class="">一个群具有几项重要的性质。</p>
+<p class="">整数加法可以说明这些性质。</p>
+<div class="scroll"><table class=""><thead>
+<tr><th>数学性质</th><th>基本含义</th><th>例子</th></tr>
+</thead><tbody>
+<tr><td>封闭性</td><td>两个元素运算之后仍属于这一集合</td><td>3＋5＝8</td></tr>
+<tr><td>结合性</td><td>改变结合方式不改变结果</td><td>(2＋3)＋4＝2＋(3＋4)</td></tr>
+<tr><td>单位元</td><td>与其运算不改变原来的元素</td><td>5＋0＝5</td></tr>
+<tr><td>逆元</td><td>每个元素存在相应的逆元素</td><td>5＋(−5)＝0</td></tr>
+</tbody></table></div>
+<p class="">皮亚杰发现，儿童发展起来的一些思维活动，也可以通过类似的结构来刻画。</p>
+<p class="">但是，分类、排序等逻辑运算又不能完全符合普通数学群的规则。</p>
+<p class="">因此，他提出了具有自身特点的群集结构。</p>
+<h3>群集结构的五个基本性质</h3>
+<p class="">我们仍然使用分类活动来说明。</p>
+<p class="">先从只有两种颜色的一组花开始。</p>
+<ul><li>A为红花。</li><li>A′为黄花。</li><li>B为全部的花，且只有上述两种花。</li></ul>
+<h4>第一，组合性（Composition）</h4>
+<p class="">两个相应的类可以进行合并，形成一个新的类。</p>
+<div class="eq">A + A′ = B</div>
+<p class="">红花和黄花合起来构成全部花。</p>
+<h4>第二，可逆性（Reversibility）</h4>
+<p class="">原有的组合可以进行相应的分解。</p>
+<div class="eq">B-A′ = A</div>
+<p class="">从所有花中去掉黄花，就剩下红花。</p>
+<h4>第三，结合性（Associativity）</h4>
+<p class="">在符合相应组合条件的情况下，可以通过不同的路径得到同一结果。</p>
+<p class="">另取三组互不重叠的花，用 X、Y、Z 分别表示红花、黄花和白花。</p>
+<div class="eq">(X + Y) + Z = X + (Y + Z)</div>
+<p class="">儿童逐渐能够理解，先把红花和黄花放在一起，再加入白花，与先把黄花和白花合并，再加入红花，所得整体相同。</p>
+<p class="">皮亚杰的群集具有特定的结合条件，不能把普通代数中的全部规则直接移植过来。</p>
+<h4>第四，一般同一性（General Identity）</h4>
+<p class="">一种操作与相应的逆操作结合，可以取消其产生的变化。</p>
+<div class="eq">A-A = 0</div>
+<p class="">这里的0表示空类。</p>
+<h4>第五，特殊同一性（Special Identities）</h4>
+<p class="">这一点十分有意思，也是群集结构区别于普通数值运算的重要地方。</p>
+<p class="">假设A表示所有的红花。</p>
+<div class="eq">A + A = A</div>
+<p class="">为什么？</p>
+<p class="">因为把同一个红花集合与它自身合并，仍然是原来的红花集合。</p>
+<p class="">如果 A 已经包含在 B 中，把 A 合入 B 不会扩大这个类。</p>
+<div class="eq">A + B = B</div>
+<div class="eq">红花这一类 ＋ 全部花这一类 ＝ 全部花这一类</div>
+<p class="">这涉及幂等性和吸收关系。</p>
+<p class="">现在比较以下两种运算。</p>
+<div class="scroll"><table class=""><thead>
+<tr><th>数的运算</th><th>类的运算</th></tr>
+</thead><tbody>
+<tr><td>3＋3＝6</td><td>A＋A＝A</td></tr>
+<tr><td>5＋8＝13</td><td>如果A包含于B，则A＋B＝B</td></tr>
+</tbody></table></div>
+<p class="">这说明，儿童即使学会了加法，也不意味着他已经理解了类包含关系。</p>
+<p class="">两者背后的逻辑结构有着重要区别。</p>
+<p class="">皮亚杰在<a href="https://www.unige.ch/piaget/piaget1950IEGA_04" target="_blank" rel="noopener noreferrer">《数的运算性建构》（1950）</a>以及<a href="https://www.unige.ch/piaget/piaget1945a03" target="_blank" rel="noopener noreferrer">《逻辑运算与社会生活》（1945）</a>中对此有具体论述。</p>
+</section>
+<section id="s7"><div class="folio"><i>07</i>可逆性与具体运算</div><h2>类包含与儿童的回答</h2>
+<p class="">在1977年的《反省抽象研究》中，皮亚杰使用了这样一项任务。</p>
+<p class="">研究者准备了一束花。</p>
+<p>7朵雏菊、2朵玫瑰。</p>
+<p class="">然后询问儿童，雏菊多还是花多。</p>
+<p class="ref"><a href="https://www.unige.ch/piaget/piaget1977RARA_06" target="_blank" rel="noopener noreferrer">原著第五章《包含与蕴涵问题》</a></p>
+<h3>一个接近7岁儿童的回答</h3>
+<p class="">在这项已经发表的研究中，一名 6 岁 10 个月的儿童判断雏菊比花多。</p>
+<p class="">特别值得注意的是，当他指认所谓的“花”时，指向了那两朵玫瑰。</p>
+<p class="">也就是说，他实际上进行了下面这样的比较。</p>
+<div class="eq">雏菊 7朵    对比    玫瑰 2朵</div>
+<p class="">实验者问的却是部分与整体的数量关系。</p>
+<div class="eq">雏菊 7朵    对比    全部花 9朵</div>
+<p class="">如果沿着皮亚杰的解释来看，这个儿童遇到的困难究竟是什么？</p>
+<h3>皮亚杰怎样分析这个问题</h3>
+<p class="">先看儿童需要协调的结构。</p>
+<div class="lab"><h4>花 B　共 9 朵</h4><div style="display:flex;text-align:center;justify-content:space-evenly"><div><span style="color:#875617;font-size:1.18em">✿✿✿✿✿✿✿</span><br>雏菊 A　7 朵</div><div><span style="color:#a32e44;font-size:1.18em">✿✿</span><br>玫瑰 A′　2 朵</div></div></div>
+<p class="">首先，两个子类可以合成一个整体。从整体中分出一个子类，便得到另一个子类。</p>
+<div class="eq">A + A′ = B</div>
+<div class="eq">B-A = A′</div>
+<p class="">同时，在注意力集中到A这个子类时，仍然能够在思维中保持B这个整体。</p>
+<p class="">这恰恰是关键。</p>
+<p class="">从皮亚杰的分析看，一些儿童在单独认识这些对象时，完全知道雏菊和玫瑰都是花。</p>
+<p class="">可是，一旦需要比较部分与整体，就容易把整体B缩减成与A相对立的另一个部分A′。</p>
+<p class="">儿童需要同时维持下面三种关系。</p>
+<div class="eq">A属于B
+A不同于A′
+A与A′共同构成B</div>
+<p class="">这就涉及类的合并与分解、部分和整体的同时协调以及反演可逆性。</p>
+<h3>为什么这比判断儿童会不会分类更加深入？</h3>
+<p class="">儿童可以分别完成以下几项任务。</p>
+<ul><li>将雏菊和玫瑰分开。</li><li>正确说出每种花的名称。</li><li>知道两种花都是花。</li><li>数出每种花的数量。</li></ul>
+<p class="">他仍然可能没有在这一任务中表现出稳定的类包含运算。</p>
+<p class="">所以，如果教师只观察儿童能否按照颜色、大小、形状分类，就比较难了解儿童思维结构的发展情况。</p>
+<h3>这里也需要考虑后来研究的批评</h3>
+<p class="">后来的研究指出，类包含任务还存在语言和语用方面的问题。</p>
+<p class="">当成人询问“雏菊多还是花多”时，儿童可能依据日常语言中的对比习惯，将“花”理解成“其他花”。</p>
+<p class="">这意味着，错误回答可能涉及儿童对问题意图的理解。</p>
+<p class="">Politzer（2016）专门对七十多年来的相关研究进行了分析。</p>
+<p class="ref"><a href="https://link.springer.com/article/10.1186/s40064-016-2467-z" target="_blank" rel="noopener noreferrer">The class inclusion question: A case study in applying pragmatics to the experimental study of cognition</a></p>
+<p class="">因此，今天如果我们重新研究儿童的心理逻辑，必须通过多种任务、不同提问方式和反复验证，区分语言理解困难与逻辑运算困难。</p>
+</section>
+<section id="s8"><div class="folio"><i>08</i>可逆性与具体运算</div><h2>具体运算的四种组织方式</h2>
+<p class="">皮亚杰曾系统讨论过八种基本的逻辑群集，分别涉及类和关系的加法性组织、乘法性组织，以及更复杂的对应方式。</p>
+<p class="">这里不妨先掌握其中四种最容易与教育实践建立联系的组织方式。</p>
+<h3>类的加法性运算</h3>
+<span class="term">Additive Grouping of Classes</span>
+<p class="">涉及类的合并、分解与包含。</p>
+<div class="eq">动物可以分为哺乳动物与非哺乳动物。<br>哺乳动物又可以分为猫和其他哺乳动物。</div>
+<p class="">理解类别的层级关系，需要协调以下判断。</p>
+<ul><li>猫属于哺乳动物。</li><li>哺乳动物属于动物。</li><li>因此猫属于动物。</li><li>除了猫以外，还有其他哺乳动物。</li><li>同一个对象可以属于不同层级的类。</li></ul>
+<h3>关系的加法性运算</h3>
+<span class="term">Additive Grouping of Relations</span>
+<p class="">例如长度排序。</p>
+<div class="eq">A &lt; B &lt; C &lt; D &lt; E</div>
+<p class="">在这个序列中有几类关系。</p>
+<p>顺序关系、非对称关系、传递关系、互反关系。</p>
+<p class="">其中最值得注意的是传递性。</p>
+<div class="eq">A&lt;B,　 B&lt;C ⇒ A&lt;C</div>
+<p class="">儿童可以通过两个已知关系推出一个尚未直接观察过的关系。</p>
+<p class="">这是逻辑推理的重要来源。</p>
+<h3>类的乘法性运算</h3>
+<span class="term">Multiplicative Grouping of Classes</span>
+<p class="">这里的乘法涉及不同分类维度之间的交叉组合。</p>
+<p class="">例如，提供两种颜色和两种形状的积木。</p>
+<div class="scroll"><table class=""><thead>
+<tr><th></th><th>圆形</th><th>方形</th></tr>
+</thead><tbody>
+<tr><td>红色</td><td>🔴</td><td>🟥</td></tr>
+<tr><td>蓝色</td><td>🔵</td><td>🟦</td></tr>
+</tbody></table></div>
+<p class="">一个儿童可能会按照颜色分类，也能按照形状分类。</p>
+<p class="">但是，进一步的认知要求是同时协调两项分类标准。</p>
+<p>红色并且是圆形、红色并且是方形、蓝色并且是圆形、蓝色并且是方形。</p>
+<p class="">这里涉及交集关系。</p>
+<div class="eq">红色 ∩ 圆形</div>
+<p class="">如果一个儿童能够协调两个甚至多个分类维度，他就可能形成比单一分类更加复杂的逻辑结构。</p>
+<h3>关系的乘法性运算</h3>
+<span class="term">Multiplicative Grouping of Relations</span>
+<p class="">涉及多个关系系统之间的对应和协调。</p>
+<p class="">例如，让儿童把五个由小到大的杯子，与五个由小到大的盖子进行匹配。</p>
+<div class="eq">杯子　A₁　A₂　A₃　A₄　A₅<br>盖子　B₁　B₂　B₃　B₄　B₅</div>
+<p class="">匹配时需要协调三组关系。</p>
+<ul><li>杯子之间的大小关系。</li><li>盖子之间的大小关系。</li><li>两个有序系列之间的对应关系。</li></ul>
+<p class="">如果只采用不断试错的方法，儿童也可能完成任务。</p>
+<p class="">但是，当他能够根据两组物体的相对大小，预先判断某个盖子应该对应哪个杯子时，就表现出了值得继续考察的关系协调能力。</p>
+<p class="">以上四项是对相应逻辑结构的简化说明。完整的八种群集涉及更细致的逻辑区分，可以参考皮亚杰的<a href="https://www.unige.ch/piaget/piaget1949TLO_04" target="_blank" rel="noopener noreferrer">《逻辑学论纲》第二章</a>和<a href="https://www.unige.ch/piaget/piaget1949TLO_05?action=print" target="_blank" rel="noopener noreferrer">第三章</a>。</p>
+</section>
+<section id="s9"><div class="folio"><i>09</i>形式运算与科学探究</div><h2>从现实到可能</h2>
+<p class="">理解这件事情，对于研究科学思维非常重要。</p>
+<p class="">在皮亚杰的理论中，具体运算阶段的典型表现包括以下几种。</p>
+<ul><li>分类。</li><li>排序。</li><li>建立对应。</li><li>进行数量运算。</li><li>理解某些守恒关系。</li><li>进行一些传递性推理。</li></ul>
+<p class="">那么，形式运算究竟增加了什么？</p>
+<p class="">皮亚杰认为，形式运算带来了一项根本性的变化。</p>
+<p class=""><strong>儿童可以进一步对运算本身进行运算。</strong></p>
+<p class="">我们来看一个科学探究的问题。</p>
+<p class="">假设有三个因素可能影响行驶距离。</p>
+<p>A：斜坡高度、B：小车重量、C：路面材质。</p>
+<p class="">儿童观察一次实验后，可能提出这样的判断。</p>
+<blockquote>这辆车从比较高的坡上下来，跑得比较远。</blockquote>
+<p class="">进一步的思考则涉及以下可能性。</p>
+<ul><li>有没有可能是斜坡高度造成的？</li><li>有没有可能是小车重量造成的？</li><li>有没有可能是路面材质造成的？</li><li>有没有可能是两个因素共同造成的？</li><li>有没有可能三个因素都有影响？</li><li>如果只有高度不同，结果会怎样？</li><li>如果高度不变，改变路面，结果又会怎样？</li></ul>
+<p class="">在这里，思维开始系统地处理尚未发生的情况。</p>
+<h4>从现实走向可能性</h4>
+<div class="scroll"><table class=""><thead>
+<tr><th>具体运算的典型特点</th><th>形式运算的典型特点</th></tr>
+</thead><tbody>
+<tr><td>对具体对象进行操作</td><td>对命题、假设及运算进行操作</td></tr>
+<tr><td>处理已经出现的关系</td><td>系统考虑可能存在的关系</td></tr>
+<tr><td>根据现有条件进行推理</td><td>根据假设进行演绎</td></tr>
+<tr><td>考察具体变化</td><td>系统组织可能的变化</td></tr>
+<tr><td>在具体内容中协调关系</td><td>进一步抽取关系的形式</td></tr>
+</tbody></table></div>
+<p class="">皮亚杰认为，形式运算的重要特征之一，是现实逐渐能够被当作诸多可能性中的一种来处理。</p>
+<p class="">这对于理解科学推理的形成具有非常直接的意义。</p>
+</section>
+<section id="s10"><div class="folio"><i>10</i>形式运算与科学探究</div><h2>组合系统与命题逻辑的格</h2>
+<span class="term">Combinatorial System and Lattice Structure</span>
+<p class="">这是皮亚杰刻画形式运算的第一个重要形式化工具。</p>
+<h3>组合系统</h3>
+<p class="">假设我们要研究两个因素。</p>
+<p>斜坡高或低、路面光滑或粗糙。</p>
+<p class="">那么，所有可能的实验条件有四种。</p>
+<div class="scroll"><table class=""><thead>
+<tr><th>条件</th><th>斜坡</th><th>路面</th></tr>
+</thead><tbody>
+<tr><td>1</td><td>高</td><td>光滑</td></tr>
+<tr><td>2</td><td>高</td><td>粗糙</td></tr>
+<tr><td>3</td><td>低</td><td>光滑</td></tr>
+<tr><td>4</td><td>低</td><td>粗糙</td></tr>
+</tbody></table></div>
+<p class="">如果增加一个变量，车的重量，又分为重和轻，则存在八种可能。</p>
+<div class="eq">2<sup>3</sup> = 8</div>
+<p class="">具有系统组合能力的儿童，可以在操作之前考虑这些可能的组合，防止遗漏和重复。</p>
+<p class="">这为系统实验、控制变量和假设检验提供了重要的认知条件。</p>
+<h3>命题逻辑中的16种二元运算</h3>
+<p class="">下面再深入一步。</p>
+<p class="">假设有两个命题。</p>
+<ul><li><span class="math">p</span>：按下按钮。</li><li><span class="math">q</span>：灯亮了。</li></ul>
+<p class="">两个命题分别具有真和假两种状态。</p>
+<p class="">于是存在四种基本情况。</p>
+<div class="scroll"><table class=""><thead>
+<tr><th>情况</th><th>p 按下按钮</th><th>q 灯亮</th></tr>
+</thead><tbody>
+<tr><td>①</td><td>是</td><td>是</td></tr>
+<tr><td>②</td><td>是</td><td>否</td></tr>
+<tr><td>③</td><td>否</td><td>是</td></tr>
+<tr><td>④</td><td>否</td><td>否</td></tr>
+</tbody></table></div>
+<p class="">现在，对于每一种情况，我们都可以规定某个复合命题是否成立。</p>
+<p class="">每种情况有真、假两种取值，四种情况一共可以定义 16 种二元真值函数。</p>
+<div class="eq">2<sup>4</sup> = 16</div>
+<p class="">下面列出其中几种。</p>
+<div class="scroll"><table class=""><thead>
+<tr><th>逻辑运算</th><th>符号</th><th>含义</th></tr>
+</thead><tbody>
+<tr><td>合取</td><td><span class="math">p ∧ q</span></td><td>按下按钮，并且灯亮</td></tr>
+<tr><td>析取</td><td><span class="math">p ∨ q</span></td><td>按下按钮或灯亮，允许两者同时发生</td></tr>
+<tr><td>排斥析取</td><td><span class="math">p ⊕ q</span></td><td>两种情况恰好有一种成立</td></tr>
+<tr><td>蕴涵</td><td><span class="math">p → q</span></td><td>如果按下按钮，那么灯亮</td></tr>
+<tr><td>反向蕴涵</td><td><span class="math">q → p</span></td><td>如果灯亮，那么按钮被按下</td></tr>
+<tr><td>等值</td><td><span class="math">p ↔ q</span></td><td>两者具有相同真值</td></tr>
+<tr><td>不相容</td><td><span class="math">¬(p ∧ q)</span></td><td>两者不能同时成立</td></tr>
+</tbody></table></div>
+<h3>为什么叫作格结构？</h3>
+<p class="">我们可以把每一个逻辑运算理解为对四种基本情况中的某些情况加以选择。</p>
+<p>合取只容许①、蕴涵容许①③④、等值容许①④、析取容许①②③。</p>
+<p class="">这些不同的集合之间存在包含、交集、并集等关系。</p>
+<p class="">它们能够组织成一个具有16个元素的布尔格。</p>
+<svg viewBox="0 0 600 375" style="width:100%" role="img" aria-label="四种情况的十六种子集，按包含关系排列，自上而下每层一、四、六、四、一项"><path d="M300.0 35L157.5 111" stroke="#8db2ac" stroke-width="1.6"/><path d="M300.0 35L252.5 111" stroke="#8db2ac" stroke-width="1.6"/><path d="M300.0 35L347.5 111" stroke="#8db2ac" stroke-width="1.6"/><path d="M300.0 35L442.5 111" stroke="#8db2ac" stroke-width="1.6"/><path d="M157.5 111L62.5 187" stroke="#8db2ac" stroke-width="1.6"/><path d="M157.5 111L157.5 187" stroke="#8db2ac" stroke-width="1.6"/><path d="M157.5 111L252.5 187" stroke="#8db2ac" stroke-width="1.6"/><path d="M252.5 111L62.5 187" stroke="#8db2ac" stroke-width="1.6"/><path d="M252.5 111L347.5 187" stroke="#8db2ac" stroke-width="1.6"/><path d="M252.5 111L442.5 187" stroke="#8db2ac" stroke-width="1.6"/><path d="M347.5 111L157.5 187" stroke="#8db2ac" stroke-width="1.6"/><path d="M347.5 111L347.5 187" stroke="#8db2ac" stroke-width="1.6"/><path d="M347.5 111L537.5 187" stroke="#8db2ac" stroke-width="1.6"/><path d="M442.5 111L252.5 187" stroke="#8db2ac" stroke-width="1.6"/><path d="M442.5 111L442.5 187" stroke="#8db2ac" stroke-width="1.6"/><path d="M442.5 111L537.5 187" stroke="#8db2ac" stroke-width="1.6"/><path d="M62.5 187L157.5 263" stroke="#8db2ac" stroke-width="1.6"/><path d="M62.5 187L252.5 263" stroke="#8db2ac" stroke-width="1.6"/><path d="M157.5 187L157.5 263" stroke="#8db2ac" stroke-width="1.6"/><path d="M157.5 187L347.5 263" stroke="#8db2ac" stroke-width="1.6"/><path d="M252.5 187L252.5 263" stroke="#8db2ac" stroke-width="1.6"/><path d="M252.5 187L347.5 263" stroke="#8db2ac" stroke-width="1.6"/><path d="M347.5 187L157.5 263" stroke="#8db2ac" stroke-width="1.6"/><path d="M347.5 187L442.5 263" stroke="#8db2ac" stroke-width="1.6"/><path d="M442.5 187L252.5 263" stroke="#8db2ac" stroke-width="1.6"/><path d="M442.5 187L442.5 263" stroke="#8db2ac" stroke-width="1.6"/><path d="M537.5 187L347.5 263" stroke="#8db2ac" stroke-width="1.6"/><path d="M537.5 187L442.5 263" stroke="#8db2ac" stroke-width="1.6"/><path d="M157.5 263L300.0 339" stroke="#8db2ac" stroke-width="1.6"/><path d="M252.5 263L300.0 339" stroke="#8db2ac" stroke-width="1.6"/><path d="M347.5 263L300.0 339" stroke="#8db2ac" stroke-width="1.6"/><path d="M442.5 263L300.0 339" stroke="#8db2ac" stroke-width="1.6"/><rect width="88" height="38" rx="15" x="256.0" y="16" fill="#175953"/><text x="300.0" y="42" fill="white" text-anchor="middle" font-size="20">①②③④</text><rect width="88" height="38" rx="15" x="113.5" y="92" fill="#175953"/><text x="157.5" y="118" fill="white" text-anchor="middle" font-size="20">①②③</text><rect width="88" height="38" rx="15" x="208.5" y="92" fill="#175953"/><text x="252.5" y="118" fill="white" text-anchor="middle" font-size="20">①②④</text><rect width="88" height="38" rx="15" x="303.5" y="92" fill="#175953"/><text x="347.5" y="118" fill="white" text-anchor="middle" font-size="20">①③④</text><rect width="88" height="38" rx="15" x="398.5" y="92" fill="#175953"/><text x="442.5" y="118" fill="white" text-anchor="middle" font-size="20">②③④</text><rect width="88" height="38" rx="15" x="18.5" y="168" fill="#175953"/><text x="62.5" y="194" fill="white" text-anchor="middle" font-size="20">①②</text><rect width="88" height="38" rx="15" x="113.5" y="168" fill="#175953"/><text x="157.5" y="194" fill="white" text-anchor="middle" font-size="20">①③</text><rect width="88" height="38" rx="15" x="208.5" y="168" fill="#175953"/><text x="252.5" y="194" fill="white" text-anchor="middle" font-size="20">②③</text><rect width="88" height="38" rx="15" x="303.5" y="168" fill="#175953"/><text x="347.5" y="194" fill="white" text-anchor="middle" font-size="20">①④</text><rect width="88" height="38" rx="15" x="398.5" y="168" fill="#175953"/><text x="442.5" y="194" fill="white" text-anchor="middle" font-size="20">②④</text><rect width="88" height="38" rx="15" x="493.5" y="168" fill="#175953"/><text x="537.5" y="194" fill="white" text-anchor="middle" font-size="20">③④</text><rect width="88" height="38" rx="15" x="113.5" y="244" fill="#175953"/><text x="157.5" y="270" fill="white" text-anchor="middle" font-size="20">①</text><rect width="88" height="38" rx="15" x="208.5" y="244" fill="#175953"/><text x="252.5" y="270" fill="white" text-anchor="middle" font-size="20">②</text><rect width="88" height="38" rx="15" x="303.5" y="244" fill="#175953"/><text x="347.5" y="270" fill="white" text-anchor="middle" font-size="20">③</text><rect width="88" height="38" rx="15" x="398.5" y="244" fill="#175953"/><text x="442.5" y="270" fill="white" text-anchor="middle" font-size="20">④</text><rect width="88" height="38" rx="15" x="256.0" y="320" fill="#175953"/><text x="300.0" y="346" fill="white" text-anchor="middle" font-size="20">∅</text></svg>
+<div class="eq">1 + 4 + 6 + 4 + 1 = 16</div>
+<p class="">上图按允许的情况数分层。每条线连接两个只相差一种情况的集合。</p>
+<p class="">皮亚杰希望通过这样的结构，刻画思维如何系统地组织不同的逻辑可能性。</p>
+<p class="">这里必须区分两个问题。</p>
+<p class="">一个儿童能够实际设计四种实验条件，并不意味着他已经掌握了全部16种命题运算。后者是一个更强的形式化结构假说。</p>
+</section>
+<section id="s11"><div class="folio"><i>11</i>形式运算与科学探究</div><h2>INRC 群的四种转换</h2>
+<p class="">前面已经介绍了命题逻辑的16种可能运算。</p>
+<p class="">皮亚杰接下来又提出，这些不同的运算之间，能否按照一定的规则进行转换？</p>
+<blockquote>如果按下按钮，灯就会亮。</blockquote>
+<p class="">这一命题可以作哪些系统性的转换？</p>
+<p class="">皮亚杰提出了四种转换。</p>
+<div class="scroll"><table class=""><thead>
+<tr><th>符号</th><th>英文</th><th>中文</th></tr>
+</thead><tbody>
+<tr><td>I</td><td>Identity</td><td>同一转换</td></tr>
+<tr><td>N</td><td>Negation</td><td>否定、反演转换</td></tr>
+<tr><td>R</td><td>Reciprocity</td><td>互反转换</td></tr>
+<tr><td>C</td><td>Correlativity</td><td>相关或对射转换</td></tr>
+</tbody></table></div>
+<p class="">四者共同构成INRC转换群。</p>
+<h3>以一个条件命题为例</h3>
+<p class="">沿用上一节的符号。</p>
+<ul><li><span class="math">p</span>：按下按钮。</li><li><span class="math">q</span>：灯亮了。</li></ul>
+<div class="eq">p → q</div>
+<p class="">即如果按下按钮，灯就亮。</p>
+<h4>I：同一转换</h4>
+<p class="">保留原命题。</p>
+<div class="eq">p → q</div>
+<blockquote>如果按下按钮，那么灯亮。</blockquote>
+<h4>N：反演转换</h4>
+<p class="">对原命题进行否定。</p>
+<div class="eq">¬(p → q)</div>
+<p class="">在经典命题逻辑中，可以改写成下面的形式。</p>
+<div class="eq">p ∧ ¬ q</div>
+<blockquote>按下了按钮，但是灯没有亮。</blockquote>
+<p class="">这恰好是推翻原条件命题的反例。</p>
+<h4>R：互反转换</h4>
+<p class="">对这个蕴涵关系作互反转换。</p>
+<div class="eq">q → p</div>
+<blockquote>如果灯亮，那么按钮被按下了。</blockquote>
+<p class="">特别注意，原命题成立，并不能保证互反命题成立。</p>
+<p class="">灯也可能通过另一个开关被打开。</p>
+<p class="">这里有两个不同的问题。</p>
+<ul><li>按下按钮是否足以使灯亮。</li><li>灯亮是否一定意味着这个按钮被按下。</li></ul>
+<p class="">这分别涉及充分条件和必要条件。</p>
+<h4>C：相关转换</h4>
+<p class="">对互反命题加以否定。</p>
+<div class="eq">¬(q → p)</div>
+<p class="">在经典命题逻辑中，也可以写成下面的形式。</p>
+<div class="eq">¬ p ∧ q</div>
+<blockquote>没有按下这个按钮，但是灯亮了。</blockquote>
+<p class="">它是互反命题的反例。</p>
+<h4>交互练习　哪种情况构成反例</h4>
+<div class="lab" id="exercise"><div class="seg" id="logic"><button aria-pressed="true">I 同一</button><button aria-pressed="false">N 反演</button><button aria-pressed="false">R 互反</button><button aria-pressed="false">C 相关</button></div>
+<div aria-live="polite"><div class="eq" id="formula">p → q　如果按下按钮，灯就亮。</div>
+<table><thead><tr><th>情况</th><th>按钮 p</th><th>灯 q</th><th id="val">p → q</th></tr></thead><tbody id="truth">
+<tr><td>①</td><td>按下</td><td>亮</td><td>真</td></tr><tr class="on"><td>②</td><td>按下</td><td>不亮</td><td>假</td></tr><tr><td>③</td><td>未按</td><td>亮</td><td>真</td></tr><tr><td>④</td><td>未按</td><td>不亮</td><td>真</td></tr>
+</tbody></table><small id="meaning">② 是原命题的反例。试试 R，看哪种情况能否定互反命题。</small></div>
+<small>这里采用经典二值逻辑。某一行的条件命题为真，只说明该行与条件命题相容。单凭它无法证明按按钮导致灯亮。</small></div>
+
+<p class="">注意区分命题与概括。如果把“每次按下按钮，灯都会亮”当作对所有试验的预测，一次按了却没亮就足以反驳它。一次按了且灯亮，仍然不足以肯定这项预测。</p>
+<p class="">图中的 I、N、R、C 表示对原命题所做的转换。转换本身不保证新命题为真。对蕴涵而言，R 可写作交换前后项。一般地，对二元真值函数 f，R 的作用是把 f(p, q) 变为 f(¬p, ¬q)，C 则是对 R 的结果再作否定。</p>
+<p class="ref"><a href="https://www.unige.ch/piaget/piaget1949a05" target="_blank" rel="noopener noreferrer">Piaget, 1949，《二值命题逻辑的转换群》</a></p>
+<h3>为什么这四种转换构成一个群？</h3>
+<p class="">因为这些转换之间具有严格的组织规律。</p>
+<div class="scroll"><small class="hint">左右滑动查看整表</small><table class="matrix"><thead>
+<tr><th>复合运算</th><th>I</th><th>N</th><th>R</th><th>C</th></tr>
+</thead><tbody>
+<tr><td><strong>I</strong></td><td>I</td><td>N</td><td>R</td><td>C</td></tr>
+<tr><td><strong>N</strong></td><td>N</td><td>I</td><td>C</td><td>R</td></tr>
+<tr><td><strong>R</strong></td><td>R</td><td>C</td><td>I</td><td>N</td></tr>
+<tr><td><strong>C</strong></td><td>C</td><td>R</td><td>N</td><td>I</td></tr>
+</tbody></table></div>
+<p class="">这里复合的是转换。例如，先做反演再做互反，结果与直接做 C 相同。</p>
+<div class="eq">N<sup>2</sup> = R<sup>2</sup> = C<sup>2</sup> = I</div>
+<div class="eq">NR = RN = C</div>
+<div class="eq">NC = CN = R</div>
+<div class="eq">RC = CR = N</div>
+<p class="">这在数学上与克莱因四元群（Klein Four-Group）同构。</p>
+<p class="">但它在皮亚杰心理学中的意义是什么呢？</p>
+<p class=""><strong>原先分别存在于不同运算系统中的反演可逆性和互反可逆性，现在可以被整合进同一个转换结构。</strong></p>
+<p class="">如果只记住儿童到了十一二岁以后开始进行抽象思维、假设演绎推理，就很容易遗漏皮亚杰为解释这种发展变化所提出的心理逻辑结构。</p>
+<h3>格结构与INRC群之间是什么关系？</h3>
+<div class="scroll"><table class=""><thead>
+<tr><th>结构</th><th>所要刻画的问题</th></tr>
+</thead><tbody>
+<tr><td>16种命题运算形成的格结构</td><td>思维能够组织哪些不同的逻辑可能性</td></tr>
+<tr><td>INRC群结构</td><td>思维能够按照怎样的规则在这些逻辑运算之间进行转换</td></tr>
+</tbody></table></div>
+<p class="">把上面的按钮任务放到这两个结构中，问题就清楚了。</p>
+<div class="eq">格结构　哪些情况符合这一命题？<br>INRC 群　对这一命题做哪些转换？</div>
+<p class="">皮亚杰试图通过两者共同刻画形式运算阶段的思维结构。</p>
+<p class="ref"><a href="https://www.unige.ch/piaget/piaget1952ETO_02" target="_blank" rel="noopener noreferrer">Piaget, 1952，《命题运算的转换研究》导论</a></p>
+</section>
+<section id="s12"><div class="folio"><i>12</i>形式运算与科学探究</div><h2>天平与斜坡小车</h2>
+<p class="">在许多科学实验中，儿童会遇到以下关系。</p>
+<ul><li>变化与不变。</li><li>原因与结果。</li><li>必要条件与充分条件。</li><li>多个变量之间的关系。</li><li>可能性与现实性。</li><li>假设与反例。</li><li>操作与逆操作。</li><li>不同因素之间的补偿。</li></ul>
+<p class="">这些问题恰好具有非常丰富的心理逻辑结构。</p>
+<h3>天平实验</h3>
+<p class="">以下天平和斜坡任务是教学示例，供观察儿童的思路。设一架理想天平左右各放一个同样重的砝码，到支点的距离相同。</p>
+<div class="eq">左侧　●　━━━━▲━━━━　●　右侧</div>
+<p class="">天平平衡。</p>
+<p class="">现在，在左端增加一个同样的砝码。</p>
+<div class="eq">左侧　●●　━━━━▲━━━━　●　右侧</div>
+<p class="">怎样重新恢复平衡？</p>
+<p class="">可能有以下方法。</p>
+<div class="scroll"><table class=""><thead>
+<tr><th>方法</th><th>涉及的转换</th></tr>
+</thead><tbody>
+<tr><td>把刚加上去的砝码拿掉</td><td>取消原来的变化</td></tr>
+<tr><td>在右边增加一个同样的砝码</td><td>通过另一侧的变化补偿</td></tr>
+<tr><td>把左边的砝码移近支点</td><td>通过距离变化补偿重量变化</td></tr>
+<tr><td>把右边的砝码移远支点</td><td>通过另一侧的距离变化实现补偿</td></tr>
+</tbody></table></div>
+<p class="">当然，具体能否恢复平衡要取决于调整后的重量与力臂。</p>
+<p class="">在这一活动中，儿童可能表现出不同的认识。</p>
+<ul><li>只注意物体数量。</li><li>注意物体的重量。</li><li>注意物体与支点的距离。</li><li>能够交替使用重量和距离进行调整。</li><li>能够协调重量与距离的相互补偿。</li><li>能够预见怎样调整可以恢复平衡。</li></ul>
+<p class="">这背后包含了从单一维度判断到多重关系协调的发展问题。</p>
+<p class="">以上是根据心理逻辑理论设计的分析示例，尚不能将这些表现直接规定为经过验证的发展阶段。</p>
+<h3>斜坡小车实验</h3>
+<p class="">再来看我们曾经多次讨论过的小车。</p>
+<p class="">假设儿童提出这样一个猜想。</p>
+<blockquote>斜坡越高，小车就跑得越远。</blockquote>
+<p class="">这句话实际上包含了一个关于变量关系的假设。</p>
+<p class="">教师接下来可以观察儿童如何处理以下问题。</p>
+<div class="scroll"><table class=""><thead>
+<tr><th>教师的问题</th><th>可能涉及的心理逻辑</th></tr>
+</thead><tbody>
+<tr><td>两次小车从什么地方出发？</td><td>对应关系与比较</td></tr>
+<tr><td>如果把坡降低，会发生什么？</td><td>对关系方向的推断</td></tr>
+<tr><td>如果坡高一样，小车不同呢？</td><td>条件协调</td></tr>
+<tr><td>怎样才能知道是坡高造成的？</td><td>变量分离与控制</td></tr>
+<tr><td>有没有可能坡高了，车却没跑得更远？</td><td>反例与可能性</td></tr>
+<tr><td>如果换一种路面，你原来的想法还成立吗？</td><td>条件限制与假设检验</td></tr>
+<tr><td>怎样让两辆车最后停在差不多的位置？</td><td>不同变量之间的补偿</td></tr>
+</tbody></table></div>
+<p class="">这里的价值在于，我们可以从儿童的操作中进一步分析其背后的思维关系。</p>
+<p class="">同样是“比较两辆小车”，儿童实际进行的认知活动可能具有很大的差异。</p>
+</section>
+<section id="s13"><div class="folio"><i>13</i>发展机制与教育研究</div><h2>运算结构如何形成</h2>
+<p class="">如果仅仅建立了群集、格结构和INRC群，一套心理逻辑学还没有完成。</p>
+<p class="">皮亚杰必须继续解释，这些结构是怎样发生的。</p>
+<p class="">他提出了一条从动作逐渐走向逻辑运算的发展思路。</p>
+<div class="eq">实际动作 → 动作图式 → 图式协调<br>通过反省抽象形成内化的动作关系<br>↓<br>调节、补偿与协调 → 可逆运算 → 群集结构<br>↓<br>更高层次的反省抽象 → 对运算的运算<br>组合系统与 INRC 群</div>
+<p class="">这张图综合说明各概念的关系。实际发展可能反复，不同领域也会出现差异。反省抽象在早期动作协调中已经发生，平衡化贯穿认知发展。</p>
+<p class="">例如，儿童反复比较小棒，每次挑出剩下最短的一根。后来他能预见，新挑出的那根一定比已排好的长，又比剩下的短。把动作中的协调提升到新的层次，再重新组织这些关系，是<a href="https://www.unige.ch/piaget/piaget1977RARB_16?action=print" target="_blank" rel="noopener noreferrer">皮亚杰讨论反省抽象的两个方面</a>。儿童此时未必能用语言说明自己的方法。</p>
+<p class="">这也使我们更容易区分皮亚杰几个核心概念的功能。</p>
+<div class="scroll"><table class=""><thead>
+<tr><th>核心概念</th><th>在理论体系中的主要作用</th></tr>
+</thead><tbody>
+<tr><td>动作</td><td>认识的发生基础</td></tr>
+<tr><td>图式</td><td>活动的基本组织方式</td></tr>
+<tr><td>同化与顺应</td><td>主体适应环境的基本功能</td></tr>
+<tr><td>反省抽象</td><td>建构更高层次运算结构的机制</td></tr>
+<tr><td>可逆性</td><td>运算结构的重要心理性质</td></tr>
+<tr><td>群集</td><td>具体逻辑运算的组织模型</td></tr>
+<tr><td>格结构</td><td>命题组合关系的形式模型</td></tr>
+<tr><td>INRC群</td><td>两种可逆性整合的转换模型</td></tr>
+<tr><td>平衡化</td><td>认知结构调节、重组和发展的机制</td></tr>
+</tbody></table></div>
+<p class=""><strong>反省抽象解释新结构怎样建构，可逆性刻画运算怎样组织，平衡化解释认知系统为何能够不断重组与发展。</strong></p>
+</section>
+<section id="s14"><div class="folio"><i>14</i>发展机制与教育研究</div><h2>从运算逻辑到意义逻辑</h2>
+<h3>从运算逻辑走向意义逻辑</h3>
+<span class="term">Logic of Meanings</span>
+<p class="">如果我们只研究成熟的运算结构，就会面临一个问题。</p>
+<p class="">按照经典的阶段理论，学前儿童处在前运算时期。</p>
+<p class="">难道学前儿童就没有逻辑吗？</p>
+<p class="">难道婴儿的动作中完全不存在推断关系吗？</p>
+<p class="">皮亚杰晚年与Rolando García合作的研究，进一步讨论了这个问题。相关成果在皮亚杰去世后以《走向一种意义逻辑》（<i>Vers une logique des significations</i>, 1987）的形式出版。</p>
+<p class="">其中一个非常重要的思想是，儿童在尚未形成成熟形式逻辑之前，其活动中就已经存在与意义相联系的推断关系。</p>
+<p class="ref"><a href="https://www.unige.ch/piaget/piaget1987VLS_15" target="_blank" rel="noopener noreferrer">Piaget &amp; García, 1987，《走向一种意义逻辑》总论</a></p>
+<h4>什么是意义之间的蕴涵？</h4>
+<p class="">例如，一个儿童发现一根绳子连接着玩具。</p>
+<p class="">在他的活动中，可能逐渐建立以下关系。</p>
+<div class="eq">拉动绳子 → 相连的物体移动<br>玩具靠近 → 可以拿到玩具</div>
+<p class="">儿童未必能够用语言表达一个完整的条件命题。</p>
+<p class="">但是，他已经能够基于动作的意义，预期后续可能发生的结果。</p>
+<p class="">再举一个幼儿园科学活动的模拟例子。</p>
+<p class="">儿童可能已经能把几件事联系起来。</p>
+<ul><li>水可以使纸变湿。</li><li>湿纸容易破。</li><li>如果要让纸保持完整，就需要考虑怎样避免它被水浸湿。</li></ul>
+<p class="">这里已经可能涉及不同意义之间的联系与推断。</p>
+<p class="">皮亚杰晚期的理论进一步讨论了这些具有内容和意义的推断如何发生发展，以及它们与后来逻辑运算之间的关系。</p>
+<p class="ref"><a href="https://www.unige.ch/piaget/piaget1987VLS_12" target="_blank" rel="noopener noreferrer">《走向一种意义逻辑》第一部分结论</a></p>
+<p class="">对学前科学教育而言，这留下一个具体的问题。3 至 6 岁的儿童尚未普遍形成成熟的运算结构，为什么已经可以在一定条件下进行因果推断、解释和预测？</p>
+</section>
+<section id="s15"><div class="folio"><i>15</i>发展机制与教育研究</div><h2>理论的贡献与证据限度</h2>
+<h3>极具价值的理论贡献</h3>
+<h4>第一，揭示了思维的结构性</h4>
+<p class="">皮亚杰提醒我们，思维活动涉及多个相互联系的关系和转换。</p>
+<p class="">研究儿童掌握了多少知识，只能回答认知发展中的部分问题。</p>
+<h4>第二，试图解释思维发展的质变</h4>
+<p class="">儿童的发展涉及新的认知组织方式的产生。</p>
+<p class="">例如，从只能比较两个物体，发展到能够协调一个有序系列，其中可能包含新的关系结构。</p>
+<h4>第三，提出了可以进行形式化分析的理论</h4>
+<p class="">皮亚杰尝试用数学与逻辑语言精确描述心理结构。</p>
+<p class="">这一理论雄心在发展心理学史上非常突出。</p>
+<h4>第四，将逻辑认识追溯到儿童最早期的动作</h4>
+<p class="">这为研究行动、经验、概念和逻辑之间的关系提供了极具启发性的理论框架。</p>
+<h3>仍然需要解决的困难</h3>
+<h4>第一，形式化的结构是否真实地存在于儿童的心理活动中？</h4>
+<p class="">研究者能够用INRC群描述一组任务之间的关系，并不能单凭这一点证明儿童实际上拥有一个统一的INRC心理结构。</p>
+<h4>第二，不同内容领域中的运算结构是否具有充分的一致性？</h4>
+<p class="">一个儿童能在长度任务中完成可逆运算，是否意味着他也能在数量、重量、空间和因果任务中表现出相应的运算？</p>
+<p class="">这需要跨任务的实证证据。</p>
+<h4>第三，儿童的错误究竟来自逻辑结构，还是来自其他认知要求？</h4>
+<ul><li>工作记忆负担。</li><li>注意控制。</li><li>语言理解。</li><li>已有知识。</li><li>对实验者意图的理解。</li><li>材料的熟悉程度。</li></ul>
+<p class="">这些因素都可能影响任务表现。</p>
+<h4>第四，行动成功与逻辑结构之间如何建立可靠的测量关系？</h4>
+<p class="">儿童通过试错、模仿、记忆或者直觉，也可能成功完成某项任务。</p>
+<p class="">如何通过实验设计区分不同的成功机制，是一项相当困难的研究工作。</p>
+</section>
+<section id="s16"><div class="folio"><i>16</i>发展机制与教育研究</div><h2>与认知觉知理论的对话</h2>
+<p class="ref"><a href="https://www.mdpi.com/2079-3200/8/2/19" target="_blank" rel="noopener noreferrer">Spanoudis 与 Demetriou（2020）</a>提出了一个整合认知系统与发展周期的理论，以下简写为 S&amp;D。两套理论都试图解释发展的变化，各自分析的重点有所不同。</p>
+<div class="scroll"><table class=""><thead>
+<tr><th>维度</th><th>皮亚杰的心理逻辑学</th><th>S&amp;D的认知发展理论</th></tr>
+</thead><tbody>
+<tr><td>核心分析单位</td><td>心理运算</td><td>心理表征与认知加工过程</td></tr>
+<tr><td>结构的主要形式</td><td>群集、格、INRC群等</td><td>专门认知系统、执行控制、推理和觉知</td></tr>
+<tr><td>发展的结构性标志</td><td>运算的形成及两种可逆性的协调与整合</td><td>主导表征形式及控制方式的变化</td></tr>
+<tr><td>结构形成与发展机制</td><td>反省抽象、平衡化等</td><td>对齐、抽象、认知觉知等</td></tr>
+<tr><td>研究工具</td><td>临床实验、逻辑分析、形式化建模</td><td>认知实验、心理测量、纵向模型、脑科学研究等</td></tr>
+<tr><td>主要解释目标</td><td>逻辑结构与认识必然性的发生</td><td>智力结构及其认知与发展机制</td></tr>
+</tbody></table></div>
+<p class="">这是对两者理论重心的比较，实际研究之间存在一定交叉。</p>
+<p class="">两套理论的连续性需要分层讨论。S&amp;D 在第 2.3 节明确提出将皮亚杰的反省抽象和平衡化纳入对齐、抽象与认知觉知机制。另一方面，他们区分发展周期时着重考察表征和控制方式。若以两种可逆性的整合作为判断标准，还需要说明这些表征变化如何产生相应的运算结构。</p>
+<p class=""><strong>皮亚杰所描述的心理逻辑结构，与现代认知心理学所研究的执行功能、工作记忆、关系推理以及认知觉知之间，究竟存在怎样的联系？</strong></p>
+<p class="">这是一个可以通过实证研究逐渐推进的问题。</p>
+</section>
+<section id="s17"><div class="folio"><i>17</i>发展机制与教育研究</div><h2>怎样观察儿童的比较活动</h2>
+<p class="">观察科学活动时，可以先记录幼儿做了什么，再考察他们协调了哪些关系。</p>
+<p>观察、比较、分类、预测、推理、解释、假设、验证。</p>
+<p class="">这些都是非常有必要研究的。</p>
+<p class="">但是，皮亚杰的心理逻辑学可以帮助我们进一步研究这些认知活动内部的结构差异。</p>
+<p class=""><strong>以“比较”这一种认知活动为例。</strong></p>
+<div class="scroll"><table class=""><thead>
+<tr><th>可能的思维表现</th><th>涉及的认知结构</th></tr>
+</thead><tbody>
+<tr><td>发现两个物体不一样</td><td>差异辨别</td></tr>
+<tr><td>发现一个物体比另一个重</td><td>非对称关系</td></tr>
+<tr><td>理解A比B重，B就比A轻</td><td>互反关系</td></tr>
+<tr><td>理解A比B重、B比C重，因此A比C重</td><td>传递关系</td></tr>
+<tr><td>将多个物体按照重量排序</td><td>系列化运算</td></tr>
+<tr><td>同时比较大小与重量</td><td>多维关系协调</td></tr>
+<tr><td>理解较轻的物体通过改变位置也可能使天平平衡</td><td>补偿关系</td></tr>
+<tr><td>系统考察重量与距离的不同组合</td><td>组合推理</td></tr>
+<tr><td>根据假设推断哪些结果可以否定自己的解释</td><td>假设演绎与反例推理</td></tr>
+</tbody></table></div>
+<p class="">这些是根据心理逻辑学提出的观察角度。表中各项没有经过发展顺序验证，不能当作分级量表。</p>
+<p class="">同样是比较，儿童思维的复杂程度可能存在巨大差异。</p>
+<p class="">同样是预测、解释、分类和推理，也都可能具有不同的内部运算结构。</p>
+<p class="">可以从两个维度记录儿童的表现。</p>
+<div class="scroll"><table class=""><thead>
+<tr><th>横向维度</th><th>纵向维度</th></tr>
+</thead><tbody>
+<tr><td>儿童进行了什么性质的认知活动</td><td>儿童以怎样的关系结构进行这种认知活动</td></tr>
+<tr><td>观察、比较、分类、推理、解释等</td><td>单一关系、关系协调、可逆转换、补偿、系统组合等</td></tr>
+</tbody></table></div>
+<p class="">进一步，还可以引入第三个维度。</p>
+<p class=""><strong>儿童是否意识到自己所进行的认知活动及其依据。</strong></p>
+<p class="">这就可以同S&amp;D的认知觉知理论展开对话。</p>
+<p class="">例如，两名儿童都让天平恢复了平衡。一人把刚加的砝码拿走，另一人把砝码移近支点。教师可以保留两种操作的记录，再问：“如果砝码一个也不能拿走，还能怎么做？”换一种条件后的行动，往往比一次成功更有助于辨别儿童协调了哪些关系。</p>
+<h3>留给研究的问题</h3>
+<p class=""><strong>皮亚杰试图揭示，人类如何从最早期的动作协调中，逐渐建构出能够组合、转换、逆转、补偿和推演的心理运算系统，并由此获得超越直接经验的逻辑认识。</strong></p>
+<blockquote>当儿童还说不出一条规则时，哪些行为表明他已经在运用其中的关系？如果改变材料、提问方式或任务条件，这种关系还能被他再次使用吗？</blockquote>
+</section>
+<section id="refs"><h2>文献与阅读说明</h2><p>文中链接指向皮亚杰原著的相关章节与后续研究。蜗牛的移动距离、按钮与灯、天平和斜坡小车均为解释概念所作的简化示例。第七节引用已发表的儿童研究。表中观察角度供教研讨论，未经过测评验证。</p>
+<ul><li><a href="https://www.unige.ch/piaget/piaget1967a05">皮亚杰（1967）《形式逻辑与发生心理学》</a>。进一步了解群集、组合与转换的关系。</li>
+<li><a href="https://xbjk.ecnu.edu.cn/CN/abstract/abstract9876.shtml">李其维（1987）《皮亚杰“心理逻辑学”之我见》</a>。《华东师范大学学报（教育科学版）》，5（3），59–69。此处提供书目入口。</li>
+<li><a href="https://journal.psych.ac.cn/xlxb/article/2020/0439-755X/0439-755X-52-8-1017.shtml">蒋柯、李其维（2020）《论皮亚杰的方法论及其当代意义》</a>。《心理学报》，52（8），1017–1030。</li>
+<li><a href="https://www.unige.ch/piaget/piaget1977a04">皮亚杰（1977）关于平衡化的补充论述</a>。了解扰动、补偿与新结构的形成。</li></ul></section></article></div>
+<dialog id="drawer" aria-label="阅读目录"><div class="tocTitle">阅读目录<button aria-label="关闭目录">×</button></div><nav aria-label="跳转到章节"></nav></dialog>
+<footer><div class="wrap"><span>皮亚杰的心理逻辑学</span><a href="#top">回到页首 ↑</a></div></footer>
+<script>
+if(location.hash){history.scrollRestoration='manual';window.addEventListener('load',()=>requestAnimationFrame(()=>{const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}))}
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+function choices(sel,fn){const items=all(sel+' button');items.forEach((b,i)=>b.onclick=()=>{items.forEach(el=>el.setAttribute('aria-pressed',String(b===el)));fn(i)})}
+choices('#move',i=>{
+$('#animal').style.transform='translateX('+(i===0?0:-120)+'px)';
+$('#board').style.transform='translateX('+(i===2?-120:0)+'px)';
+$('#snailNote').textContent=['看蜗牛身上的白点。它现在对准桌面的 10 厘米刻度。','反演　蜗牛沿原路返回，白点重新对准木板上的三角标记。','互反补偿　木板向左移，白点回到桌面零点，和三角标记相距 10 厘米。'][i]});
+choices('#logic',i=>{
+const f=['p → q','p ∧ ¬q','q → p','¬p ∧ q'][i];$('#val').textContent=f;
+$('#formula').textContent=f+'　'+['如果按下按钮，灯就亮。','按下按钮，灯却没亮。','如果灯亮，就按下了按钮。','没有按按钮，灯却亮了。'][i];
+all('#truth tr').forEach((row,j)=>{let p=j<2,q=j%2===0;row.lastElementChild.textContent=[!p||q,p&&!q,!q||p,!p&&q][i]?'真':'假';row.classList.toggle('on',j===(i<2?1:2))});
+$('#meaning').textContent=['② 是原命题的反例。试试 R，看哪种情况能否定互反命题。','只有 ② 满足 N。这正是原命题不成立的情况。','③ 是互反命题的反例。灯也许由另一个开关打开。','只有 ③ 满足 C。这正是互反命题不成立的情况。'][i]});
+const dlg=$('dialog');$('dialog nav').innerHTML=$('aside nav').innerHTML;$('#menu').onclick=()=>dlg.showModal();dlg.onclick=e=>{if(e.target===dlg||e.target.closest('a,button'))dlg.close()};
+$('#print').onclick=()=>window.print();let fs=0;$('#font').onclick=()=>{const a=$('article'),h=active();const frac=(scrollY+90-h.offsetTop)/h.offsetHeight;fs=(fs+1)%3;a.style.setProperty('--size',[18,21,16][fs]+'px');if(scrollY>=a.offsetTop-90)scrollTo(0,h.offsetTop-90+h.offsetHeight*frac)};
+const chapters=all('article section');function active(){return [...chapters].reverse().find(e=>e.getBoundingClientRect().top<115)||chapters[0]}
+let last;function update(){const d=document.documentElement;$('#progress').style.width=100*scrollY/Math.max(1,d.scrollHeight-innerHeight)+'%';let id=scrollY+innerHeight>=d.scrollHeight-2?'refs':active().id;if(last===id)return;last=id;all('nav a').forEach(el=>{if(el.hash==='#'+id){el.setAttribute('aria-current','location');let box=el.closest('aside');if(box){let y=el.offsetTop-box.scrollTop;if(y<0||y>box.clientHeight-42)box.scrollTop=el.offsetTop-box.clientHeight*.38}}else el.removeAttribute('aria-current')})}
+addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+</script></body></html>
