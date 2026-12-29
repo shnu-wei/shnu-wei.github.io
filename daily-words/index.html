@@ -110,18 +110,29 @@ html{scroll-padding-top:calc(var(--bandH) + env(safe-area-inset-top) + 10px)}
 .trainer{max-width:680px;margin:0 auto}
 .paper,.vreports{border:1px solid var(--line);border-radius:22px;background:#fff;padding:clamp(16px,4vw,32px);margin-bottom:18px}
 .paper h2{margin:18px 0}.paper .vw{font-size:clamp(28px,5vw,39px);flex:1}
-.modes{display:grid;gap:12px;margin:24px 0}.modes button{min-height:84px;gap:16px;text-align:left;border:1px solid var(--line);padding:14px;border-radius:14px}
-.modes button.on{border-color:#68b59f}.modes button>span:nth-child(2){flex:1}
-.modes b{font-size:17px}.modes small{display:block;font-weight:400;margin-top:3px}
-.num{font:italic 24px Georgia;color:var(--teal)}.footnote{font-size:14px;color:var(--muted);margin:14px 0 0}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.modes button{min-height:75px;flex-direction:column;align-items:flex-start;position:relative;text-align:left;border:1px solid var(--line);padding:11px 15px;border-radius:14px;font-size:16px;gap:3px}
+.modes button.on{border-color:#39957d;box-shadow:inset 0 0 0 1px #39957d}
+.modes .vi{position:absolute;top:10px;right:10px}
+.num{font:600 13px/1.5 system-ui;color:var(--teal);font-variant-numeric:tabular-nums}
+.modes button:last-child .num{color:#92520d}
+.questionGuide{font-size:15px;margin:16px 0;padding-bottom:15px;border-bottom:1px solid var(--line);color:#365952}
+.quizSetup label{font-weight:600;font-size:15px}
+.quizSetup small{display:block;margin-top:8px}.footnote{font-size:14px;color:var(--muted);margin:14px 0 0}
+.quizWord{text-align:center;font:600 clamp(28px,6vw,42px)/1.3 Georgia,serif;color:#0d4039;padding:16px 0}
+.answers{display:grid;gap:10px;margin-top:14px}
+.choice{justify-content:flex-start;gap:12px;padding:12px 14px;min-height:54px;text-align:left;border:1px solid #d5e4de;border-radius:13px;font-size:16px;font-weight:450}
+.choice[lang=en]{font:500 20px/1.35 Georgia,serif}
+.choice span:first-child{color:var(--teal);background:#e8f4ef;border-radius:8px;font:650 14px/28px system-ui;min-width:28px;text-align:center;align-self:flex-start}
+.sense{font-weight:600;color:var(--teal);margin:8px 0}
+@media(max-width:500px){.quizSetup.paper{padding:14px}.modes{gap:8px}.quizSetup .modes button{min-height:65px;font-size:15px;gap:2px;padding:9px 10px}.choice{padding:10px;gap:10px}.quizSetup select{padding-inline:6px;max-width:70%}.quizSetup .pair{gap:5px}}
+@media(max-width:350px){.quizSetup .modes button{font-size:14px;padding-inline:7px}.quizSetup .pair{font-size:14px}.quizSetup label{font-size:14px}}
 .trainer>.meter{margin:8px 0 18px}.paper .vquote{font-size:clamp(21px,4vw,26px);margin:14px 0}
-.cue{margin:12px 0;color:var(--muted)}.cue b,.answer strong{font:600 19px/1.6 Georgia;color:var(--teal);white-space:pre-wrap}
+.cue{margin:12px 0;color:var(--muted)}.cue b{font:600 19px/1.6 Georgia;color:var(--teal);white-space:pre-wrap}
 .gap{color:#08745f;background:#e6f4ee;padding:0 6px;border-radius:4px}
-.answer{border-bottom:2px solid #94beb0;margin-bottom:12px}.answer strong{max-width:100%;font-size:21px}
-.pieces{display:flex;flex-wrap:wrap;gap:9px}.chip{padding:9px 16px;min-width:50px;border:1px solid #b5d7ca;color:#08584c;border-radius:12px;font:600 21px Georgia;background:#edf7f3}
-.chip:disabled{opacity:.3}.paper .mainact{margin-top:22px}.modes+.mainact{margin-top:0}.pass{margin:8px auto 0;display:flex}
+.paper .mainact{margin-top:22px}.pass{margin:8px auto 0;display:flex}
 .feedback{padding:10px 14px;border-radius:12px;margin-bottom:18px}.positive{color:#075443;background:#e4f6ed}.negative{color:#983925;background:#ffede4}
-.vexample .link{margin:6px 6px 0;min-height:38px}.listen .ref{padding:16px;width:100%;font-size:18px}.trainer select{max-width:69%}
+.vexample .link{margin:6px 6px 0;min-height:38px}.trainer select{max-width:69%}
 @media(max-width:760px){.top nav button,.top nav button.on{width:25%;padding:4px 0}.modes button{gap:10px}.revealed .vcenter{padding:10px 17px 18px}.vmean{font-size:17px;margin:12px 0 4px}.revealed .vquote{font-size:18px}.vgrading{gap:7px}.grade{padding:5px}.vexample .link{margin-top:4px}.vside{margin-top:14px}.trainer select{padding:10px}.paper{border-radius:18px}}
 
 </style></head><body>
@@ -220,7 +231,7 @@ const state=v=>V.items[v.id]||{},persistDeck=()=>{store(dk,V);touchProgress()}
 
 const lookup=new Map(D.map((v,i)=>[v.id,Object.assign(v,{i})]))
 const labels={all:'全部词条',phrase:'词组与表达',core:'核心词汇',fav:'我的收藏',hard:'易忘词',wrong:'练习错词',today:'今日已学',skip:'用法辨析'}
-const pool=g=>{const day=dayN();return D.filter(v=>{const r=state(v);return ({all:true,phrase:v.id.includes(' '),core:v.core,fav:r.star,hard:r.stage<=1,wrong:r.miss,today:r.day===day,skip:v.skip})[g]})}
+const pool=g=>{const day=dayN();return D.filter(v=>{const r=state(v);return ({all:true,phrase:v.hit.includes(' '),core:v.core,fav:r.star,hard:r.stage<=1,wrong:r.miss,today:r.day===day,skip:v.skip})[g]})}
 const groups=['all','phrase','core','fav','hard','wrong','skip']
 const sorted=[...D].sort((a,b)=>a.order-b.order)
 let flip=false,current=null,undoWord=null,extraGoal=0,previousDay=dayN(),bookG='all',bookQ='',limit=60
@@ -309,7 +320,6 @@ function wordAct(op,a){
  let v=D[+a]
  switch(op){
  case 'go':page('cards');break
- case 'heard':speech({w:v.hit});break
  case 'play':speech(v);break
  case 'star':star(v);if(view==='book'&&!dlg.open)listWords();else if(view==='cards'&&!dlg.open)learn();break
  case 'help':case 'plan':settings();break
@@ -319,7 +329,7 @@ function wordAct(op,a){
  case 'rate':rate(+a);break
  case 'quiz':if(!round||round.i===round.list.length)scope='';page('practice');break
  case 'listen':speech({w:v.ex});break
- case 'try':begin([v],'tiles');break
+ case 'try':begin([v],quiz.phrase[v.i]?'phrase':'cloze');break
  case 'detail':detail(v);break
  case 'load':limit+=60;listWords();break
  case 'filter':bookG=a;bookQ='';limit=60;page('book');break
@@ -469,8 +479,17 @@ function commitProgress(){
  page('history');say('已合并进度，当前已学 '+stats().seen+' 条。')
 }
 
-let round=null,scope='',mode='tiles'
-const types={tiles:['拼词填空','读例句，点选词块补全空缺。'],spell:['语境默写','根据例句、首字母和中文提示写出完整词条。'],listen:['听音写词','听读音，写出对应的英文单词或词组。']}
+let round=null,scope='',mode='meaning'
+const quiz={"context":{"958":["探查，探索","仔细观察","模仿","想象"],"1658":["仔细观察","探查，探索","模仿","想象"],"1244":["模仿","探查，探索","仔细观察","想象"],"1243":["想象","探查，探索","仔细观察","模仿"],"745":["发现","避开","吸引","收集"],"222":["避开","发现","吸引","收集"],"212":["吸引","发现","避开","收集"],"430":["收集","发现","避开","吸引"],"33":["实现，达成","适应","承认","允许"],"46":["适应","实现，达成","承认","允许"],"56":["承认","实现，达成","适应","允许"],"101":["允许","实现，达成","适应","承认"],"70":["影响","出现","排列","想当然地认为"],"151":["出现","影响","排列","想当然地认为"],"172":["排列","影响","出现","想当然地认为"],"196":["想当然地认为","影响","出现","排列"],"128":["分析","对……有益","争吵","建造"],"270":["对……有益","分析","争吵","建造"],"167":["争吵","分析","对……有益","建造"],"328":["建造","分析","对……有益","争吵"],"405":["选择","混合","竞争，角逐","仔细考虑"],"434":["混合","选择","竞争，角逐","仔细考虑"],"461":["竞争，角逐","选择","混合","仔细考虑"],"519":["仔细考虑","选择","混合","竞争，角逐"],"468":["填写完整","继续","捐出","调节，控制"],"542":["继续","填写完整","捐出","调节，控制"],"548":["捐出","填写完整","继续","调节，控制"],"550":["调节，控制","填写完整","继续","捐出"],"590":["创造出","下降","依靠","描述外观"],"648":["下降","创造出","依靠","描述外观"],"682":["依靠","创造出","下降","描述外观"],"689":["描述外观","创造出","下降","依靠"],"706":["决定","长出","讨论","鼓励"],"707":["长出","决定","讨论","鼓励"],"748":["讨论","决定","长出","鼓励"],"861":["鼓励","决定","长出","讨论"],"880":["确保","创办","评估","检查"],"902":["创办","确保","评估","检查"],"908":["评估","确保","创办","检查"],"924":["检查","确保","创办","评估"],"943":["预期","解释","用言语表达","失败"],"951":["解释","预期","用言语表达","失败"],"964":["用言语表达","预期","解释","失败"],"977":["失败","预期","解释","用言语表达"],"1103":["获得","发生","帮助","辨认"],"1162":["发生","获得","帮助","辨认"],"1181":["帮助","获得","发生","辨认"],"1228":["辨认","获得","发生","帮助"],"1239":["图示，说明","改善","包括在内","告知"],"1267":["改善","图示，说明","包括在内","告知"],"1284":["包括在内","图示，说明","改善","告知"],"1309":["告知","图示，说明","改善","包括在内"],"1286":["提高","影响","涉及，需要","指示"],"1307":["影响","提高","涉及，需要","指示"],"1382":["涉及，需要","提高","影响","指示"],"1294":["指示","提高","影响","涉及，需要"],"1436":["学会","养护","经营","提及"],"1505":["养护","学会","经营","提及"],"1510":["经营","学会","养护","提及"],"1547":["提及","学会","养护","经营"],"1642":["注意到","筹办","克服","参加"],"1708":["筹办","注意到","克服","参加"],"1728":["克服","注意到","筹办","参加"],"1749":["参加","注意到","筹办","克服"],"1790":["说服","预测","更喜欢","准备"],"1855":["预测","说服","更喜欢","准备"],"1857":["更喜欢","说服","预测","准备"],"1864":["准备","说服","预测","更喜欢"],"1878":["防止","结出","推广，宣传","保护"],"1898":["结出","防止","推广，宣传","保护"],"1911":["推广，宣传","防止","结出","保护"],"1926":["保护","防止","结出","推广，宣传"],"1931":["证明","提供","意识到","收到"],"1932":["提供","证明","意识到","收到"],"1993":["意识到","证明","提供","收到"],"2001":["收到","证明","提供","意识到"],"2006":["认出","推荐","减弱","拒绝"],"2007":["推荐","认出","减弱","拒绝"],"2012":["减弱","认出","推荐","拒绝"],"2024":["拒绝","认出","推荐","减弱"],"2027":["把……看作","仍然处于","取下","更换"],"2056":["仍然处于","把……看作","取下","更换"],"2063":["取下","把……看作","仍然处于","更换"],"2069":["更换","把……看作","仍然处于","取下"],"2078":["需要","回应","归还","透露"],"2095":["回应","需要","归还","透露"],"2112":["归还","需要","回应","透露"],"2114":["透露","需要","回应","归还"],"2198":["寻找","似乎","解开","开始"],"2199":["似乎","寻找","解开","开始"],"2307":["解开","寻找","似乎","开始"],"2356":["开始","寻找","似乎","解开"],"2390":["增强","采收","集中注意力","含有"],"1171":["采收","增强","集中注意力","含有"],"1045":["集中注意力","增强","采收","含有"],"536":["含有","增强","采收","集中注意力"],"3":["能力","优势","建议","目标"],"60":["优势","能力","建议","目标"],"66":["建议","能力","优势","目标"],"90":["目标","能力","优势","建议"],"121":["数量","方法","注意力","态度"],"159":["方法","数量","注意力","态度"],"210":["注意力","数量","方法","态度"],"211":["态度","数量","方法","注意力"],"383":["难事，挑战","机会","选择","关切的事"],"386":["机会","难事，挑战","选择","关切的事"],"403":["选择","难事，挑战","机会","关切的事"],"490":["关切的事","难事，挑战","机会","选择"],"496":["状况","自信","后果","危险"],"500":["自信","状况","后果","危险"],"516":["后果","状况","自信","危险"],"629":["危险","状况","自信","后果"],"646":["决定","减少","发展","差异"],"652":["减少","决定","发展","差异"],"708":["发展","决定","减少","差异"],"716":["差异","决定","减少","发展"],"828":["力气","环境","例子","习惯"],"889":["环境","力气","例子","习惯"],"925":["例子","力气","环境","习惯"],"1156":["习惯","力气","环境","例子"],"1224":["主意","信息","兴趣","问题"],"1310":["信息","主意","兴趣","问题"],"1358":["兴趣","主意","信息","问题"],"1388":["问题","主意","信息","兴趣"],"1390":["工作","方法","看法","机会"],"1556":["方法","工作","看法","机会"],"1691":["看法","工作","方法","机会"],"1694":["机会","工作","方法","看法"],"1945":["用途","缘由","关系","研究"],"1996":["缘由","用途","关系","研究"],"2041":["关系","用途","缘由","研究"],"2082":["研究","用途","缘由","关系"],"2138":["角色","规定","解决办法","景色"],"2151":["规定","角色","解决办法","景色"],"2306":["解决办法","角色","规定","景色"],"2657":["景色","角色","规定","解决办法"],"617":["好奇的","常活动的","实际的","知道的"],"42":["常活动的","好奇的","实际的","知道的"],"44":["实际的","好奇的","常活动的","知道的"],"224":["知道的","好奇的","常活动的","实际的"],"242":["基础的","确信的","清澈的","常见的"],"380":["确信的","基础的","清澈的","常见的"],"416":["清澈的","基础的","确信的","常见的"],"449":["常见的","基础的","确信的","清澈的"],"553":["方便的","正确的","有创意的","困难的"],"566":["正确的","方便的","有创意的","困难的"],"593":["有创意的","方便的","正确的","困难的"],"720":["困难的","方便的","正确的","有创意的"],"824":["有效的","大小相等的","极好的","熟悉的"],"891":["大小相等的","有效的","极好的","熟悉的"],"928":["极好的","有效的","大小相等的","熟悉的"],"988":["熟悉的","有效的","大小相等的","极好的"],"901":["必不可少的","公平的","免费的","大致的"],"980":["公平的","必不可少的","免费的","大致的"],"1080":["免费的","必不可少的","公平的","大致的"],"1109":["大致的","必不可少的","公平的","免费的"],"1163":["乐意的","重要的","独立自主的","大的"],"1260":["重要的","乐意的","独立自主的","大的"],"1292":["独立自主的","乐意的","重要的","大的"],"1420":["大的","乐意的","重要的","独立自主的"],"1504":["主要的","现代化的","天生的","肯定的"],"1578":["现代化的","主要的","天生的","肯定的"],"1613":["天生的","主要的","现代化的","肯定的"],"1831":["肯定的","主要的","现代化的","天生的"],"2002":["最近的","严重的","相似的","简单的"],"2217":["严重的","最近的","相似的","简单的"],"2269":["相似的","最近的","严重的","简单的"],"2271":["简单的","最近的","严重的","相似的"],"2326":["特别的","味道浓的","有用的","多种的"],"2400":["味道浓的","特别的","有用的","多种的"],"2632":["有用的","特别的","味道浓的","多种的"],"2646":["多种的","特别的","味道浓的","有用的"],"625":["每天","尤其","终于","通常"],"899":["尤其","每天","终于","通常"],"1025":["终于","每天","尤其","通常"],"2636":["通常","每天","尤其","终于"],"1212":["然而","也许","因此","迅速地"],"1778":["也许","然而","因此","迅速地"],"2509":["因此","然而","也许","迅速地"],"997":["迅速地","然而","也许","因此"],"39":["戏剧的一幕","法令","行动","表演"],"235":["河岸","银行","存入","依赖"],"297":["预订","书籍","登记入册","记下罚分"],"317":["明亮的","聪明的","欢快的","有前途的"],"363":["盒子","病例","案件","情形"],"387":["零钱","改变","换乘","更衣"],"392":["收费","指控","充电","冲锋"],"421":["关上","亲密的","近的","结束"],"1018":["田野","专业领域","运动场","磁场"],"1406":["体贴的","种类","相似的","严厉的"],"1461":["光线","点燃","轻的","清淡的"],"1473":["现场直播地","居住","活着的","生动的"],"1526":["相配","比赛","火柴","对手"],"1531":["表示……意思","平均值","吝啬的","打算"],"1571":["想念","错过","未击中","小姐"],"1641":["便条","音符","纸币","留意"],"1809":["玩耍","戏剧","演奏","扮演"],"1818":["用手指出","要点","得分","尖端"],"1867":["在场的","如今的","礼物","提出"],"2126":["向右","正确的","权利","立刻"],"2152":["经营","奔跑","流淌","延伸"],"2156":["保险箱","安全的","谨慎的","可靠的"],"2252":["演出","表明","展示","带路"],"2345":["春季","弹簧","泉水","跳跃"],"2688":["观赏","手表","值班","当心"],"2745":["运转","作品","职业","工厂"],"232":["身体平衡","账户余额","天平","权衡"],"249":["忍受","熊","携带","生育"],"311":["短暂休息","打破","违反","损坏"],"354":["大写的","首都","资本","极重要的"],"791":["画","拉动","吸引","打成平局"],"984":["下降","秋天","跌倒","降临"],"991":["风扇","爱好者","扇动","煽动"],"1021":["人影","数字","图表","计算"],"1030":["罚款","晴朗的","精细的","健康的"],"1421":["持续","上一次的","最后的","最近一次"],"1457":["躺着","说谎","谎言","位于"],"1704":["点餐","命令","顺序","秩序"],"1747":["停放","公园","园区","散步"],"1807":["种植","工厂","植物","安插"],"2130":["戒指","铃声","打电话","回响"],"2172":["比例尺","规模","鳞片","攀登"],"2358":["说出","州","状态","国家"],"2691":["挥手","海浪","波动","一阵"],"26":["按照","比……好","唯恐","只有在……时"],"32":["习惯于","提出","无缘无故","反对"],"85":["就……达成一致","把日期提前","为了","过时的"],"180":["一直到","精疲力竭","分发","格格不入"],"181":["好像","绝非","引起","比……更可取"],"182":["而非","取消","要是……就好了","把意思表达清楚"],"200":["任何时候都没有","需要","除……之外还","安装"],"201":["随机地","实施","以防","付诸实践"],"202":["以……为代价","赶上","与……形成对比","推迟"],"203":["任由……支配","追上","过量","忍受"],"209":["照料","由……引起","决不","依靠"],"213":["被……吸引","比……便宜","为了让","依赖"],"216":["归因于","紧贴","尽管","留出"],"275":["比……好","想出","在……方面","缺少"],"319":["提出","可与……相比","为了……的利益","与……相似"],"325":["把日期提前","遵守","由……组成","辞职"],"333":["精疲力竭","在于","与……成比例","坚持"],"341":["绝非","不同于","被裁员","因……而吃惊"],"344":["取消","被赶走","翻阅","把……拿出去"],"345":["需要","等于","在于","被误认为"],"361":["实施","错误的印象","符合，不辜负","起飞"],"367":["赶上","熟悉","编造","追查到"],"368":["追上","挑……的毛病","构成","结果如何"],"372":["由……引起","聚焦于","超过","翻面"],"395":["比……便宜","唯恐","最能让人接受的","在任何情况下都不"],"420":["紧贴","无缘无故","最令人向往的","受……控制"],"436":["想出","为了","最能传情达意的","被看作"],"455":["可与……相比","分发","条件是","逐渐消退"],"473":["遵守","引起","故意地","关于"],"526":["在于","要是……就好了","偶尔","按照"],"718":["不同于","除……之外还","只有在……时","习惯于"],"797":["被赶走","以防","反对","就……达成一致"],"892":["等于","与……形成对比","过时的","一直到"],"986":["错误的印象","过量","格格不入","好像"],"989":["熟悉","决不","比……更可取","而非"],"1029":["挑……的毛病","为了让","把意思表达清楚","任何时候都没有"],"1046":["聚焦于","尽管","安装","随机地"],"1054":["唯恐","在……方面","付诸实践","以……为代价"],"1055":["无缘无故","为了……的利益","推迟","任由……支配"],"1056":["为了","由……组成","忍受","照料"],"1117":["分发","与……成比例","依靠","被……吸引"],"1118":["引起","被裁员","依赖","归因于"],"1231":["要是……就好了","翻阅","留出","比……好"],"1271":["除……之外还","在于","缺少","提出"],"1272":["以防","符合，不辜负","与……相似","把日期提前"],"1273":["与……形成对比","编造","辞职","精疲力竭"],"1274":["过量","构成","坚持","绝非"],"1275":["决不","超过","因……而吃惊","取消"],"1276":["为了让","最能让人接受的","把……拿出去","需要"],"1277":["尽管","最令人向往的","被误认为","实施"],"1278":["在……方面","最能传情达意的","起飞","赶上"],"1279":["为了……的利益","条件是","追查到","追上"],"1385":["由……组成","故意地","结果如何","由……引起"],"1386":["与……成比例","偶尔","翻面","比……便宜"],"1418":["被裁员","只有在……时","在任何情况下都不","紧贴"],"1432":["翻阅","反对","受……控制","想出"],"1458":["在于","过时的","被看作","可与……相比"],"1474":["符合，不辜负","格格不入","逐渐消退","遵守"],"1501":["编造","比……更可取","关于","在于"],"1508":["构成","把意思表达清楚","按照","不同于"],"1589":["超过","安装","习惯于","被赶走"],"1592":["最能让人接受的","付诸实践","就……达成一致","等于"],"1593":["最令人向往的","推迟","一直到","错误的印象"],"1594":["最能传情达意的","忍受","好像","熟悉"],"1682":["条件是","依靠","而非","挑……的毛病"],"1683":["故意地","依赖","任何时候都没有","聚焦于"],"1685":["偶尔","留出","随机地","唯恐"],"1687":["只有在……时","缺少","以……为代价","无缘无故"],"1696":["反对","与……相似","任由……支配","为了"],"1715":["过时的","辞职","照料","分发"],"1716":["格格不入","坚持","被……吸引","引起"],"1858":["比……更可取","因……而吃惊","归因于","要是……就好了"],"1950":["把意思表达清楚","把……拿出去","比……好","除……之外还"],"1951":["安装","被误认为","提出","以防"],"1952":["付诸实践","起飞","把日期提前","与……形成对比"],"1953":["推迟","追查到","精疲力竭","过量"],"1954":["忍受","结果如何","绝非","决不"],"2048":["依靠","翻面","取消","为了让"],"2055":["依赖","在任何情况下都不","需要","尽管"],"2221":["留出","受……控制","实施","在……方面"],"2247":["缺少","被看作","赶上","为了……的利益"],"2270":["与……相似","逐渐消退","追上","由……组成"],"2368":["辞职","关于","由……引起","与……成比例"],"2370":["坚持","按照","比……便宜","被裁员"],"2448":["因……而吃惊","习惯于","紧贴","翻阅"],"2476":["把……拿出去","就……达成一致","想出","在于"],"2477":["被误认为","一直到","可与……相比","符合，不辜负"],"2478":["起飞","好像","遵守","编造"],"2546":["追查到","而非","在于","构成"],"2579":["结果如何","任何时候都没有","不同于","超过"],"2580":["翻面","随机地","被赶走","最能让人接受的"],"2594":["在任何情况下都不","以……为代价","等于","最令人向往的"],"2595":["受……控制","任由……支配","错误的印象","最能传情达意的"],"2658":["被看作","照料","熟悉","条件是"],"2697":["逐渐消退","被……吸引","挑……的毛病","故意地"],"2739":["关于","归因于","聚焦于","偶尔"]},"synonym":{"958":["look around","watch closely","copy","picture in your mind"],"1658":["watch closely","look around","copy","picture in your mind"],"1244":["copy","look around","watch closely","picture in your mind"],"1243":["picture in your mind","look around","watch closely","copy"],"745":["find","stay away from","draw in","gather"],"222":["stay away from","find","draw in","gather"],"212":["draw in","find","stay away from","gather"],"430":["gather","find","stay away from","draw in"],"33":["accomplish","adjust","acknowledge","permit"],"46":["adjust","accomplish","acknowledge","permit"],"56":["acknowledge","accomplish","adjust","permit"],"101":["permit","accomplish","adjust","acknowledge"],"70":["influence","come into view","put in order","take for granted"],"151":["come into view","influence","put in order","take for granted"],"172":["put in order","influence","come into view","take for granted"],"196":["take for granted","influence","come into view","put in order"],"128":["examine in detail","be good for","quarrel","construct"],"270":["be good for","examine in detail","quarrel","construct"],"167":["quarrel","examine in detail","be good for","construct"],"328":["construct","examine in detail","be good for","quarrel"],"405":["select","mix","contend","think about"],"434":["mix","select","contend","think about"],"461":["contend","select","mix","think about"],"519":["think about","select","mix","contend"],"468":["fill out","go on","give","regulate"],"542":["go on","fill out","give","regulate"],"548":["give","fill out","go on","regulate"],"550":["regulate","fill out","go on","give"],"590":["produce","fall","rely","say what something looks like"],"648":["fall","produce","rely","say what something looks like"],"682":["rely","produce","fall","say what something looks like"],"689":["say what something looks like","produce","fall","rely"],"706":["decide","grow","talk about","urge"],"707":["grow","decide","talk about","urge"],"748":["talk about","decide","grow","urge"],"861":["urge","decide","grow","talk about"],"880":["make sure of","set up","assess","inspect"],"902":["set up","make sure of","assess","inspect"],"908":["assess","make sure of","set up","inspect"],"924":["inspect","make sure of","set up","assess"],"943":["anticipate","make clear","put into words","be unsuccessful"],"951":["make clear","anticipate","put into words","be unsuccessful"],"964":["put into words","anticipate","make clear","be unsuccessful"],"977":["be unsuccessful","anticipate","make clear","put into words"],"1103":["acquire","occur","assist","recognize"],"1162":["occur","acquire","assist","recognize"],"1181":["assist","acquire","occur","recognize"],"1228":["recognize","acquire","occur","assist"],"1239":["show","make better","cover","tell"],"1267":["make better","show","cover","tell"],"1284":["cover","show","make better","tell"],"1309":["tell","show","make better","cover"],"1286":["raise","affect","entail","point out"],"1307":["affect","raise","entail","point out"],"1382":["entail","raise","affect","point out"],"1294":["point out","raise","affect","entail"],"1436":["be taught","keep in good condition","run","refer to"],"1505":["keep in good condition","be taught","run","refer to"],"1510":["run","be taught","keep in good condition","refer to"],"1547":["refer to","be taught","keep in good condition","run"],"1642":["spot","arrange","conquer","take part"],"1708":["arrange","spot","conquer","take part"],"1728":["conquer","spot","arrange","take part"],"1749":["take part","spot","arrange","conquer"],"1790":["convince","forecast","like better","make ready"],"1855":["forecast","convince","like better","make ready"],"1857":["like better","convince","forecast","make ready"],"1864":["make ready","convince","forecast","like better"],"1878":["stop","yield","publicize","shield"],"1898":["yield","stop","publicize","shield"],"1911":["publicize","stop","yield","shield"],"1926":["shield","stop","yield","publicize"],"1931":["demonstrate","supply","be aware","get"],"1932":["supply","demonstrate","be aware","get"],"1993":["be aware","demonstrate","supply","get"],"2001":["get","demonstrate","supply","be aware"],"2006":["identify","suggest","lessen","turn down"],"2007":["suggest","identify","lessen","turn down"],"2012":["lessen","identify","suggest","turn down"],"2024":["turn down","identify","suggest","lessen"],"2027":["think of","stay","take off","change"],"2056":["stay","think of","take off","change"],"2063":["take off","think of","stay","change"],"2069":["change","think of","stay","take off"],"2078":["need","reply","give back","disclose"],"2095":["reply","need","give back","disclose"],"2112":["give back","need","reply","disclose"],"2114":["disclose","need","reply","give back"],"2198":["look for","appear","work out","begin"],"2199":["appear","look for","work out","begin"],"2307":["work out","look for","appear","begin"],"2356":["begin","look for","appear","work out"],"2390":["improve","pick","concentrate","have in it"],"1171":["pick","improve","concentrate","have in it"],"1045":["concentrate","improve","pick","have in it"],"536":["have in it","improve","pick","concentrate"],"3":["capacity","edge","guidance","objective"],"60":["edge","capacity","guidance","objective"],"66":["guidance","capacity","edge","objective"],"90":["objective","capacity","edge","guidance"],"121":["quantity","method","notice","outlook"],"159":["method","quantity","notice","outlook"],"210":["notice","quantity","method","outlook"],"211":["outlook","quantity","method","notice"],"383":["difficult task","opportunity","selection","worry"],"386":["opportunity","difficult task","selection","worry"],"403":["selection","difficult task","opportunity","worry"],"490":["worry","difficult task","opportunity","selection"],"496":["state","self-assurance","result","hazard"],"500":["self-assurance","state","result","hazard"],"516":["result","state","self-assurance","hazard"],"629":["hazard","state","self-assurance","result"],"646":["choice","reduction","growth","distinction"],"652":["reduction","choice","growth","distinction"],"708":["growth","choice","reduction","distinction"],"716":["distinction","choice","reduction","growth"],"828":["exertion","surroundings","instance","repeated behavior"],"889":["surroundings","exertion","instance","repeated behavior"],"925":["instance","exertion","surroundings","repeated behavior"],"1156":["repeated behavior","exertion","surroundings","instance"],"1224":["suggestion","details","curiosity","problem"],"1310":["details","suggestion","curiosity","problem"],"1358":["curiosity","suggestion","details","problem"],"1388":["problem","suggestion","details","curiosity"],"1390":["paid work","way","view","chance"],"1556":["way","paid work","view","chance"],"1691":["view","paid work","way","chance"],"1694":["chance","paid work","way","view"],"1945":["function","cause","connection","investigation"],"1996":["cause","function","connection","investigation"],"2041":["connection","function","cause","investigation"],"2082":["investigation","function","cause","connection"],"2138":["part","regulation","answer","outlook"],"2151":["regulation","part","answer","outlook"],"2306":["answer","part","regulation","outlook"],"2657":["outlook","part","regulation","answer"],"617":["eager to know","physically busy","real","conscious"],"42":["physically busy","eager to know","real","conscious"],"44":["real","eager to know","physically busy","conscious"],"224":["conscious","eager to know","physically busy","real"],"242":["fundamental","sure","transparent","frequently seen"],"380":["sure","fundamental","transparent","frequently seen"],"416":["transparent","fundamental","sure","frequently seen"],"449":["frequently seen","fundamental","sure","transparent"],"553":["suitable","right","inventive","hard"],"566":["right","suitable","inventive","hard"],"593":["inventive","suitable","right","hard"],"720":["hard","suitable","right","inventive"],"824":["producing the desired result","the same in size","outstanding","known"],"891":["the same in size","producing the desired result","outstanding","known"],"928":["outstanding","producing the desired result","the same in size","known"],"988":["known","producing the desired result","the same in size","outstanding"],"901":["necessary","just","without charge","rough"],"980":["just","necessary","without charge","rough"],"1080":["without charge","necessary","just","rough"],"1109":["rough","necessary","just","without charge"],"1163":["glad","significant","self-supporting","big"],"1260":["significant","glad","self-supporting","big"],"1292":["self-supporting","glad","significant","big"],"1420":["big","glad","significant","self-supporting"],"1504":["chief","up-to-date","inborn","favorable"],"1578":["up-to-date","chief","inborn","favorable"],"1613":["inborn","chief","up-to-date","favorable"],"1831":["favorable","chief","up-to-date","inborn"],"2002":["not long past","severe","alike","uncomplicated"],"2217":["severe","not long past","alike","uncomplicated"],"2269":["alike","not long past","severe","uncomplicated"],"2271":["uncomplicated","not long past","severe","alike"],"2326":["out of the ordinary","intense","helpful","several different"],"2400":["intense","out of the ordinary","helpful","several different"],"2632":["helpful","out of the ordinary","intense","several different"],"2646":["several different","out of the ordinary","intense","helpful"],"625":["every day","particularly","at last","normally"],"899":["particularly","every day","at last","normally"],"1025":["at last","every day","particularly","normally"],"2636":["normally","every day","particularly","at last"],"1212":["nevertheless","maybe","as a result","quickly"],"1778":["maybe","nevertheless","as a result","quickly"],"2509":["as a result","nevertheless","maybe","quickly"],"997":["quickly","nevertheless","maybe","as a result"]},"phrase":{"26":["to","of","in","by"],"32":["to","for","at","by"],"85":["on","at","by","over"],"180":["as","to","in","for"],"181":["if","of","for","to"],"182":["to","at","on","by"],"200":["moment","way","means","case"],"201":["random","purpose","mistake","chance"],"202":["of","to","in","with"],"203":["of","to","at","for"],"209":["to","for","in","by"],"213":["by","with","at","of"],"216":["to","for","in","with"],"275":["than","as","for","to"],"319":["up","in","off","along"],"325":["forward","out","over","down"],"333":["out","up","in","through"],"341":["means","way","case","moment"],"344":["off","on","in","up"],"345":["for","in","at","on"],"361":["out","over","up","away"],"367":["to","by","from","at"],"368":["with","for","by","of"],"372":["by","from","at","on"],"395":["than","as","of","to"],"420":["to","at","in","by"],"436":["with","on","from","at"],"455":["to","of","by","at"],"473":["with","on","at","for"],"526":["in","from","for","by"],"718":["from","by","of","at"],"797":["off","in","over","through"],"892":["to","for","at","of"],"986":["idea","opportunity","habit","reason"],"989":["with","of","at","by"],"1029":["with","on","to","by"],"1046":["on","at","of","for"],"1054":["that","to","of","on"],"1055":["reason","cost","means","doubt"],"1056":["of","from","by","at"],"1117":["out","up","over","off"],"1118":["to","for","on","with"],"1231":["only","much","well","soon"],"1271":["to","of","on","by"],"1272":["case","time","return","fact"],"1273":["to","by","at","on"],"1274":["excess","advance","effect","return"],"1275":["case","means","moment","purpose"],"1276":["that","to","by","for"],"1277":["of","on","with","at"],"1278":["of","by","for","to"],"1279":["of","at","by","on"],"1385":["of","in","on","to"],"1386":["to","at","by","of"],"1418":["off","on","out","up"],"1432":["through","under","around","into"],"1458":["in","on","by","through"],"1474":["to","of","in","by"],"1501":["up","over","off","along"],"1508":["up","for","over","off"],"1589":["than","as","to","by"],"1592":["acceptable","expressive","available","independent"],"1593":["desirable","expressive","dependent","familiar"],"1594":["expressive","desirable","frequent","efficient"],"1682":["that","from","of","by"],"1683":["purpose","mistake","chance","random"],"1685":["while","time","moment","day"],"1687":["if","as","for","on"],"1696":["to","for","from","of"],"1715":["date","mind","order","sight"],"1716":["place","date","use","reach"],"1858":["to","than","by","of"],"1950":["across","up","down","off"],"1951":["in","off","aside","away"],"1952":["practice","question","advice","example"],"1953":["off","out","aside","up"],"1954":["with","on","by","to"],"2048":["on","to","with","of"],"2055":["on","by","for","to"],"2221":["aside","up","off","in"],"2247":["of","to","by","at"],"2270":["to","on","by","of"],"2368":["down","in","up","out"],"2370":["to","at","by","of"],"2448":["by","of","for","on"],"2476":["out","in","on","up"],"2477":["for","at","from","by"],"2478":["off","over","away","on"],"2546":["down","off","in","apart"],"2579":["out","off","in","over"],"2580":["over","away","up","off"],"2594":["circumstances","means","time","case"],"2595":["of","on","at","from"],"2658":["as","of","at","for"],"2697":["off","in","on","up"],"2739":["to","in","of","by"]},"writing":[17,33,39,46,48,56,57,70,73,84,90,101,128,151,155,157,167,172,1727,196,212,222,232,253,264,270,328,371,387,405,411,430,434,451,456,461,468,519,536,542,548,550,590,637,645,648,652,682,689,693,706,707,745,748,861,873,880,902,908,924,939,943,948,951,958,964,973,977,1028,1045,1048,1103,2431,1146,1162,1181,1202,1228,1239,1243,1267,1284,1286,1294,1307,1309,1370,1382,1403,1411,1431,1436,1467,1473,2567,1505,965,1510,1531,1540,1547,1620,1642,1658,1674,1708,1728,1749,1765,1776,1790,1805,1809,1818,1855,1857,1864,1878,1898,1911,1926,1931,1932,1972,1987,1993,2001,2006,2007,2012,2017,2024,2027,2038,2056,2061,2063,2069,2078,2094,2095,2106,2112,2114,2169,1151,1751,2198,2199,2235,2252,2307,2332,2356,2390,2406,2430,2441,1889,2485,2513,2564,2576,2599,2631,2644,2687,2745,2754,3,20,40,43,60,66,79,121,159,211,210,228,243,260,336,356,363,383,386,403,452,454,463,496,500,516,535,574,579,629,633,646,674,708,716,721,732,749,807,822,823,828,867,889,925,1018,1081,1102,1125,1145,1147,1156,1176,1192,1224,1259,1297,1310,1358,1388,1390,1412,1452,1459,1556,1562,1583,1614,1647,1691,1694,1748,1771,1786,1802,1819,1827,1830,1834,1871,1880,1894,1896,1905,1934,1945,1958,1961,1996,2041,2082,2093,2097,2133,2138,2151,2158,2219,2282,2285,2302,2306,2321,2421,2471,2488,2531,2657,2692,4,42,44,220,224,242,274,1826,380,416,421,449,553,566,593,613,625,717,720,813,816,818,824,826,891,901,928,980,988,997,1080,1094,1109,221,1138,1163,1164,1177,2643,1260,1292,1363,1420,1472,1478,1484,1590,1504,1578,1613,1618,1621,1506,855,1686,1787,1794,1835,1831,1846,1867,1890,1903,1917,1992,2002,2126,2156,2217,2269,2271,1291,2301,2326,2400,2422,2632,2646,2723,2726,2760,45,108,113,899,909,1025,1110,1212,1336,1447,1588,1678,1684,1778,1982,1994,2273,2310,2373,2509,2536,2636,2705,2758,111,252,254,1997,1027,697,806,168,495,877,915,110,2265,2098,2549,1535,1250,1169,490,2275,2434,931,562,2524,2181,2714,1112,2741]}
+const writingSet=new Set(quiz.writing)
+const types={
+ meaning:['看英文选中文','选出这个单词或词组的中文释义。'],
+ context:['例句判义','句中画线部分是什么意思？'],
+ synonym:['近义词辨析','哪一项与画线部分在句中的意思最接近？'],
+ cloze:['语境选词填空','根据例句和中文提示，选出合适的词或词组。'],
+ phrase:['固定搭配','根据中文提示，补全句中的固定搭配。'],
+ spell:['写作词拼写','根据例句、中文和首字母提示，写出完整单词。']
+}
 const qb=(op,t,c='',extra='')=>btn('q:'+op,t,'vb '+c,extra)
 const norm=s=>s.toLowerCase().trim().replace(/[’‘]/g,"'").replace(/\s+/g,' ')
 function shuffle(arr){
@@ -478,55 +497,98 @@ function shuffle(arr){
  for(let n=a.length-1;n>0;n--){let j=Math.floor(Math.random()*(n+1));[a[n],a[j]]=[a[j],a[n]]}
  return a
 }
+const available=(v,k)=>k==='spell'?writingSet.has(v.i):!quiz[k]||!!quiz[k][v.i]
+const practicePool=(g,k)=>pool(g).filter(v=>available(v,k))
+const totalFor=k=>k==='spell'?writingSet.size:quiz[k]?Object.keys(quiz[k]).length:D.length
 function practice(){
  if(round&&round.i<round.list.length)return showStep()
  round=null
- const options=['today','wrong','fav','hard','phrase','all'].filter(g=>pool(g).length)
- if(!options.includes(scope))scope=options[0]
+ const options=['today','wrong','fav','hard','phrase','all'].map(g=>[g,practicePool(g,mode).length]).filter(([,n])=>n)
+ const previous=scope
+ if(!options.some(([g])=>scope===g))scope=scope?'all':options.find(([g])=>['today','wrong','all'].includes(g))[0]
+ const size=options.find(([g])=>g===scope)[1]
  app.innerHTML=`<section class="trainer"><div class="vrow vtop"><h1>词汇练习</h1></div>
- <div class="paper"><div class="pair"><b>练习范围</b><select id="scope" aria-label="练习范围">${options.map(g=>`<option value="${g}" ${g===scope?'selected':''}>${labels[g]} · ${pool(g).length} 条</option>`).join('')}</select></div>
- <div class="modes">${Object.entries(types).map(([k,[title,desc]],i)=>qb('mode:'+k,`<span class="num">0${i+1}</span><span><b>${title}</b><small>${desc}</small></span>${ico(mode===k?'ok':'right')}`,mode===k?'on':'','aria-pressed="'+(k===mode)+'"')).join('')}</div>
- ${qb('start','开始练习 · '+Math.min(10,pool(scope).length)+' 条 '+ico('arrow'),'mainact')}
- <p class="footnote">答错的词会进入「练习错词」，下次答对后移出。练习不改变词卡的复习时间。</p></div></section>`
+ <div class="paper quizSetup"><div class="modes">${Object.entries(types).map(([k,[title]],i)=>qb('mode:'+k,`<span class="num">${i===5?'选练':'0'+(i+1)}</span><span>${title}</span>${mode===k?ico('ok'):''}`,mode===k?'on':'','aria-pressed="'+(k===mode)+'"')).join('')}</div>
+ <p class="questionGuide">${types[mode][1]}</p>
+ <div class="pair"><label for="scope">练习范围</label><select id="scope">${options.map(([g,n])=>`<option value="${g}" ${g===scope?'selected':''}>${g==='all'?(mode==='spell'?'写作选词':'本题型全部'):labels[g]} · ${n} 条</option>`).join('')}</select></div>
+ ${previous&&previous!==scope?'<small role="status">原范围暂无适用词条，已切换到本题型全部。</small>':''}
+ ${qb('start','开始练习 · '+Math.min(10,size)+' 题 '+ico('arrow'),'mainact')}
+ <p class="footnote">本题型共 ${totalFor(mode).toLocaleString('en-US')} 条。答错或跳过的词会进入「练习错词」，答对后移出。</p></div></section>`
  $('#scope').onchange=e=>{scope=e.target.value;practice()}
 }
 function begin(list,kind){
  if(!list.length){scope='';return page('practice')}
+ mode=kind
  round={list,kind,i:0,errors:[],step:null}
  page('practice')
 }
-function prepareStep(v){
- const word=norm(v.hit),phrase=word.includes(' ')
- const pieces=phrase?word.split(' '):word.match(word.length<=5?/./gu:word.length<11?/.{1,2}/gu:/.{1,3}/gu)
- if(pieces.length<3&&!phrase)pieces.push(...shuffle([...'aeionst'].filter(c=>!pieces.includes(c))).slice(0,3))
- let parts=shuffle(pieces),sep=phrase?' ':''
- if(parts.join(sep)===word)parts.push(parts.shift())
- return {parts,sep,picked:[],done:false,hint:false,typed:''}
+// For recognition and cloze, prefer alternatives of the same word class.
+// Keep related forms, overlapping glosses and words already in the sentence out.
+const wordClass=v=>v.hit.includes(' ')?'phrase':(v.d.match(/^[a-z]+/i)?.[0]||'other').replace(/^(vt|vi)$/,'v').replace(/^adj$/,'a')
+const classes=new Map()
+for(const v of D){
+ const key=wordClass(v)
+ if(!classes.has(key))classes.set(key,[])
+ classes.get(key).push(v)
+}
+const chars=v=>new Set((v.d+(quiz.context[v.i]?.[0]||'')).match(/[\u4e00-\u9fff]/g))
+function alternatives(v){
+ const used=chars(v),picked=[v],ex=' '+norm(v.ex).replace(/[^a-z]+/g,' ')+' '
+ for(const group of [classes.get(wordClass(v)),D]){
+  for(const w of shuffle(group)){
+   if(picked.some(p=>norm(p.hit)===norm(w.hit)||p.w===w.w)||ex.includes(' '+norm(w.hit)+' '))continue
+   const other=chars(w)
+   if(!other.size||[...other].some(c=>used.has(c)))continue
+   for(const c of other)used.add(c)
+   picked.push(w)
+   if(picked.length===4)return picked
+  }
+ }
+ throw Error('选项不足')
+}
+function prepareStep(v,kind){
+ let opts=[]
+ if(kind==='meaning'||kind==='cloze'){
+  opts=alternatives(v).map(w=>kind==='meaning'?w.d:(v.pos===0?w.hit[0].toUpperCase()+w.hit.slice(1):w.hit.toLowerCase()))
+ }else if(kind!=='spell')opts=quiz[kind][v.i]
+ return {correct:opts[0]||v.hit,choices:shuffle(opts),done:false,typed:''}
+}
+function question(v,kind,s){
+ let prompt=sentence(v)
+ const clue=quiz.context[v.i]?.[0]||v.d
+ if(kind==='meaning')prompt=`<div class="quizWord" lang="en">${esc(v.w)} ${soundBtn(v)}</div>`
+ if(kind==='phrase'){
+  const last=quiz.phrase[v.i][0]
+  prompt=sentence({...v,hit:last,pos:v.pos+v.hit.length-last.length},true)
+ }
+ if(kind==='spell'||kind==='cloze')prompt=sentence(v,true)
+ if(['cloze','phrase','spell'].includes(kind))prompt+='<div class="cue">提示　'+esc(clue)+'</div>'
+ const form=kind==='spell'?`<div class="cue" lang="en"><b>${esc(v.hit[0])}${'·'.repeat(v.hit.length-1)}</b></div>
+ <input class="vin" id="typed" lang="en" aria-label="输入英文" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="off" value="${esc(s.typed)}" placeholder="输入完整单词，忽略大小写">
+ ${qb('check','核对拼写','mainact')}`:
+ `<div class="answers">${s.choices.map((text,j)=>qb('choose:'+j,`<span>${'ABCD'[j]}</span><span>${esc(text)}</span>`,'choice',kind==='context'||kind==='meaning'?'':'lang="en"')).join('')}</div>`
+ return `<p class="quiet">${types[kind][1]}</p>${prompt}${form}${qb('pass','暂时不会，查看答案','link pass')}`
 }
 function showStep(){
  const {list,kind,i,errors}=round,v=list[i],total=list.length
  if(!v){
-  app.innerHTML=`<section class="trainer paper"><span class="vpill">${types[kind][0]} · 本组完成</span><h2>答对 ${total-errors.length} / ${total} 条</h2>
+  app.innerHTML=`<section class="trainer paper"><span class="vpill">${types[kind][0]} · 本组完成</span><h2>答对 ${total-errors.length} / ${total} 题</h2>
   ${errors.length?'<p>再看看这些词</p>'+errors.map(w=>vb('detail:'+w.i,esc(w.w),'ref')).join(''):'<p>这一组全答对了！</p>'}
   <div class="actions">${errors.length?qb('retry','再练错词','mainact'):''}${qb('reset','再选一组','ref')}${btn('cards','返回背词')}</div></section>`
   return
  }
- const s=round.step??=prepareStep(v),tile=kind==='tiles',listen=kind==='listen'
- let body=''
+ const s=round.step??=prepareStep(v,kind)
+ let body
  if(s.done){
-  body=`<div role="status" class="feedback ${s.ok?'positive':'negative'}">${s.ok?'答对了':'再记一次'}${!s.ok&&s.answer?' · 你的拼写为 '+esc(s.answer):''}</div>
-  <div class="vrow"><strong class="vw">${esc(v.w)}</strong>${soundBtn(v)}${starBtn(v)}</div><p>${esc(v.d)}</p>${v.note?'<small>'+esc(v.note)+'</small>':''}
+  const gloss=quiz.context[v.i]?.[0]
+  const key=kind==='phrase'?v.hit:kind==='synonym'?v.hit+' ≈ '+s.correct:s.correct
+  body=`<div role="status" class="feedback ${s.ok?'positive':'negative'}"><b>${s.ok?'答对了':s.answer?'再记一次':'已加入练习错词'}</b>${!s.ok&&s.answer?'<div>你的答案　'+esc(s.answer)+'</div>':''}<div>正确答案　${esc(key)}</div></div>
+  <div class="vrow"><strong class="vw">${esc(v.w)}</strong>${soundBtn(v)}${starBtn(v)}</div>
+  ${gloss&&kind!=='context'?'<p class="sense">句中义　'+esc(gloss)+'</p>':''}${kind!=='meaning'?'<p>'+esc(v.d)+'</p>':''}
+  ${v.note?'<small>'+esc(v.note)+'</small>':''}
   ${sentence(v)}${vb('listen:'+v.i,ico('speak')+'听例句','link')}
-  ${qb('next',i+1===total?'查看本组结果':'下一条 '+ico('arrow'),'mainact')}`
- }else{
-  const reveal=listen?'<div class="listen">'+vb('heard:'+v.i,ico('speak')+' 播放读音','ref')+'</div>':sentence(v,true)
-  const prompt=kind==='spell'?esc(v.hit.split(' ').map(k=>k[0]+'·'.repeat(k.length-1)).join(' ')):''
-  const form=tile?`<div class="pair answer"><strong lang="en">${esc(selection(s))||'点选下方词块'}</strong>${qb('undo',ico('undo')+'撤回','link',s.picked.length?'':'disabled')}</div>
-   <div class="pieces">${s.parts.map((a,j)=>qb('tile:'+j,esc(a),'chip',s.picked.includes(j)?'disabled':'')).join('')}</div>`:
-  `<input class="vin" id="typed" lang="en" aria-label="输入英文" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="off" value="${esc(s.typed)}" placeholder="输入英文，忽略大小写">`
-  body=`${reveal}<div class="cue">${prompt?'<b>'+prompt+'</b>　':''}${!listen||s.hint?esc(v.d):qb('hint','查看中文提示','link')}</div>
-   ${form}${qb('check','核对拼写','mainact')}${qb('pass','暂时不会，查看答案','link pass')}`
- }
+  ${qb('next',i+1===total?'查看本组结果':'下一题 '+ico('arrow'),'mainact')}`
+ }else body=question(v,kind,s)
  app.innerHTML=`<section class="trainer"><div class="pair"><b>${types[kind][0]}　${i+1} / ${total}</b>${qb('reset','换一组','link')}</div>${meter(i+Number(s.done),total)}<div class="paper">${body}</div></section>`
  const input=$('#typed')
  if(input){
@@ -534,29 +596,24 @@ function showStep(){
   input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)quizAct('check')}
  }
 }
-const selection=s=>s.picked.map(i=>s.parts[i]).join(s.sep)
 function quizAct(op,a){
  if(op==='mode'){mode=a;return practice()}
- if(op==='start')return begin(shuffle(pool(scope)).slice(0,10),mode)
- if(op==='reset'){round=null;scope='';return page('practice')}
+ if(op==='start')return begin(shuffle(practicePool(scope,mode)).slice(0,10),mode)
+ if(op==='reset'){round=null;return page('practice')}
  if(!round)return
  const {step:s,kind,list,i,errors}=round,v=list[i]
  if(op==='retry')return begin(shuffle(errors),kind)
+ if(!s)return
  if(op==='next'&&s.done){round.i++;round.step=null;window.scrollTo(0,0);return showStep()}
- if(s.done)return
- if(op==='tile'&&!s.picked.includes(+a))s.picked.push(+a)
- if(op==='undo')s.picked.pop()
- if(op==='hint')s.hint=true
- if(op==='check'||op==='pass'){
-  const answer=norm(kind==='tiles'?selection(s):s.typed)
-  if(!answer&&op==='check')return say('请先填写答案，或点「暂时不会」。')
-  s.answer=answer;s.done=true
-  s.ok=op!=='pass'&&(answer===norm(v.hit)||(!['a / an','check / cheque','practice / practise','exam / examination'].includes(v.w)&&v.w.split(' / ').some(w=>norm(w)===answer)))
-  if(!s.ok)errors.push(v)
-  const old=state(v),now=Date.now()
-  V.items[v.id]={...old,studiedAt:old.studiedAt??old.at??0,starAt:old.starAt??(old.star?old.at:0),at:now,practiceAt:now,tries:(old.tries||0)+1,hits:(old.hits||0)+Number(s.ok),miss:!s.ok}
-  persistDeck();window.scrollTo(0,0)
- }
+ if(s.done||!['choose','check','pass'].includes(op))return
+ const answer=op==='choose'?s.choices[+a]:op==='check'?s.typed.trim():''
+ if(!answer&&op!=='pass')return say('请先填写答案，或点「暂时不会」。')
+ s.answer=answer;s.done=true
+ s.ok=op!=='pass'&&(kind==='spell'?v.w.split(' / ').some(w=>norm(w)===norm(answer)):answer===s.correct)
+ if(!s.ok)errors.push(v)
+ const old=state(v),now=Date.now()
+ V.items[v.id]={...old,studiedAt:old.studiedAt??old.at??0,starAt:old.starAt??(old.star?old.at:0),at:now,practiceAt:now,tries:(old.tries||0)+1,hits:(old.hits||0)+Number(s.ok),miss:!s.ok}
+ persistDeck();window.scrollTo(0,0)
  showStep()
 }
 
@@ -564,6 +621,7 @@ function settings(){
  modal('设置与帮助',`<div class="vhelp"><h3>每天学习多少新词？</h3><div class="vrow">${[10,20,30,40,50].map(n=>vb('goal:'+n,n+'',n===V.goal?'on':'')).join('')}</div>
  <h3>词卡与复习</h3><p>共 2,761 条词汇和表达，每条配有一个新编例句。点击「查看释义」后自评。没记住的约 10 分钟后再看，有印象的明天再看，记住后按 3、7、14、30、60 天复习。每天优先复习当前分组到期词，各组共享新词目标。</p>
  <p>电脑上按空格查看释义，按 1、2、3 选择记忆程度。点击词卡上的「练一练」可以单独练这一条。</p>
+ <h3>词汇练习</h3><p>先看英文选中文，再练例句判义、近义词、选词填空和固定搭配。前五项点选作答，写作常用词拼写可选练。不同题型可练的词条数量不同，切换时请留意练习范围。答错或跳过的词会进入「练习错词」，在任一题型答对后移出。练习不改变词卡复习时间。</p>
  <h3>${offlineText}</h3><p>${lanTest?'页面载入后可以断网练习，关闭或刷新后需要重新连接。换地址前请下载进度。':location.protocol==='file:'?'本文件已含全部词卡和练习。请用浏览器打开，文件预览可能无法运行。':'首次联网打开后，等页面显示「离线已就绪」。可将网页添加到主屏幕，从新图标联网启动一次，再试断网重开。'} 英文朗读使用设备语音，离线朗读需有本地英文语音包。</p>
  <h3>备份与换设备</h3><p>进度保存在当前浏览器。换设备或清理缓存前先下载进度，再到新设备导入。也可以在「学习记录」中复制和粘贴。旧版备份只读取词汇进度。</p>
  <p>请用「结束学习」选择保存方式。直接关闭浏览器时，部分手机不会显示提醒。</p><div class="row">${btn('export','下载进度','primary')}${vb('import','导入进度','ref')}</div></div>`)
