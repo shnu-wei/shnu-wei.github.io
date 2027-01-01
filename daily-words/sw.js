@@ -1,4 +1,4 @@
-const prefix='daily-words:'+self.registration.scope+':', cache=prefix+'3f7daee7a28620'
+const prefix='daily-words:'+self.registration.scope+':', cache=prefix+'79bc4658b9f299'
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(cache)
  await c.addAll(['./index.html','./icon-192.png','./icon-512.png','./app.webmanifest'].map(u=>new Request(new URL(u,self.registration.scope),{cache:'reload'})))
