@@ -202,6 +202,52 @@ details>summary{cursor:pointer;color:var(--teal);padding:10px 0;font-weight:550;
 button:focus-visible,summary:focus-visible{outline:3px solid #bf7506;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+
+/* Select familiar words without leaving the list. */
+.picker{max-width:980px;margin-inline:auto}
+.pickHead{justify-content:flex-start;gap:10px}
+.pickHead h1{font-size:23px;margin:0 auto 0 0;line-height:1.45}
+.pickHead .link,.pickTools .link,.lastPick .link{min-height:44px;font-size:15px;padding:5px}
+.picker>p{font-size:15px;color:#48655f;margin:2px 0 8px}
+.pickTools,.lastPick{display:flex;align-items:center;gap:20px}
+.pickTools{margin-bottom:10px}
+.pickTools select{font-size:15px;min-height:42px;background:#fff;border-radius:10px;padding:7px 12px;max-width:43%}
+.pickTools button:first-of-type,.lastPick button{margin-left:auto}
+.lastPick{font-size:14px;color:#235d52;padding:0 10px;margin:2px 0 6px;background:#e0f2ea;border-radius:10px}
+.pickGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.pickGrid .pickWord{padding:12px 10px;min-height:56px;justify-content:flex-start;gap:10px;background:white;color:#173e38;border:1px solid #cadfd8;text-align:left;border-radius:12px;scroll-margin-block:80px 165px;touch-action:manipulation;transition:none}
+.pickWord i{box-sizing:border-box;border:1.5px solid #96b4ac;border-radius:6px;width:20px;height:20px;flex:none;display:grid;place-items:center;color:transparent}
+.pickWord i .vi{stroke-width:3;width:16px;height:16px}
+.pickWord[aria-pressed=true]{color:#085848;border-color:#2d8b71;background:#dbf2e8}
+.pickWord[aria-pressed=true] i{background:#096957;border-color:#096957;color:white}
+.pickWord span{min-width:0;overflow-wrap:anywhere}
+.pickWord b{font:600 19px/1.25 Georgia,'Times New Roman',serif}
+.pickWord small{display:none;margin-top:4px;font-size:14px;line-height:1.45;color:#4b635f;font-weight:400}
+.withDefs .pickWord small{display:block}
+.pickFoot{position:sticky;bottom:0;z-index:4;display:flex;gap:12px;align-items:center;justify-content:flex-end;background:white;box-shadow:0 -5px 18px #1d4b3910;border:1px solid var(--line);border-radius:15px;margin-top:12px;padding:12px 14px}
+#pickCounts{margin-right:auto;display:flex;align-items:center;gap:12px;color:#086657;font-variant-numeric:tabular-nums;line-height:1.4}
+.pickFoot button{min-height:48px;border-radius:11px;padding-inline:18px;font-size:16px;white-space:nowrap}
+@media(max-width:970px){.pickGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ .pickGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .pickHead{gap:6px}.pickHead h1{font-size:20px}
+ .picker>p{font-size:14px}
+ .pickTools,.lastPick{gap:9px}.pickTools select{padding-inline:7px}
+ .lastPick{font-size:13px}.lastPick button{white-space:nowrap;font-size:13px!important}
+ .pickGrid .pickWord{gap:8px;min-height:51px;padding:9px 8px;border-radius:10px}
+ .pickWord b{font-size:17px}.pickWord i{width:18px;height:18px}
+ .pickGrid .wideWord{grid-column:1/-1}
+ .pickFoot{bottom:calc(63px + env(safe-area-inset-bottom));border-radius:13px 13px 0 0;margin:8px -2px 0;padding:10px 9px;gap:7px}
+ #pickCounts{display:grid;gap:0;font-size:15px}#pickCounts small{font-size:12px}
+ .pickFoot button{padding-inline:11px;font-size:15px}
+}
+@media(max-width:360px){
+ .pickHead h1{font-size:18px}.pickTools,.pickHead{gap:4px}
+ .pickHead .link,.pickTools .link,.pickTools select{font-size:14px}.picker>p{font-size:13px}
+ .pickWord b{font-size:16px}.pickGrid .pickWord{padding-inline:6px;gap:6px}
+ .pickFoot button{padding-inline:8px;font-size:14px}
+}
+
 </style></head><body>
 <header><div class="wrap top"><button class="logo" data-do="cards"><svg viewBox="0 0 40 40" width="34" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#086456"/><path d="M7 10Q14 9 19 13V32Q14 28 7 29ZM21 13Q26 9 33 10V29Q26 28 21 32Z" fill="white"/><path d="M25 7H30V21L27.5 18L25 21Z" fill="#f6bb5c"/></svg><span style="display:grid;text-align:left;line-height:1.35">同等学力英语<small style="font-size:12px;font-weight:500;letter-spacing:.6px;color:#416f69">整理 by 魏威</small></span></button>
 <nav aria-label="主要功能"><button data-do="cards">背单词</button><button data-do="book">词库</button><button data-do="practice">练习</button><button data-do="history">学习记录</button></nav>
@@ -517,7 +563,8 @@ function wordAct(op,a){
  case 'pause':page('cards');break
  case 'stop':round=null;page('cards');break
  case 'resume':page('practice');break
- case 'screen':screenBatch();break
+ case 'screen':openPicker();break
+ case 'oneByOne':screenBatch();break
  case 'reveal':round.step.open=true;page('practice');break
  case 'sort':miniNext(+a,true);break
  case 'graded':miniNext(+a,false);break
@@ -1000,7 +1047,7 @@ function boot(){
     if(c.view==='practice')where='practice'
    }
   }
-  page(where)
+  page(c?.view==='quick'?'quick':where)
  }catch{round=null;current=null;flip=false;page('cards')}
 }
 function suspend(){pauseClock();savePosition()}
@@ -1060,19 +1107,15 @@ function newCards(allowed){
  const fresh=sorted.filter(v=>allowed.has(v)&&state(v).stage==null&&!familiar(v))
  return fresh.filter(v=>state(v).screenedAt<0).concat(fresh.filter(v=>!state(v).screenedAt))
 }
-function markFamiliar(v,yes){
+function markFamiliar(v,yes,write=true){
  const r=state(v),now=Math.max(Date.now(),(r.at||0)+1)
  V.items[v.id]={...r,screenedAt:yes?now:-now,at:now,studiedAt:r.studiedAt??(r.stage!=null?r.at:0)}
- persistDeck()
+ if(write)persistDeck()
  if(current===v){current=null;flip=false}
 }
 function screenBatch(){
  if(activeRound())return resumePrompt()
- const allowed=new Set(coursePool())
- const list=sorted.filter(v=>{
-  const r=state(v)
-  return allowed.has(v)&&r.stage==null&&!r.screenedAt&&!r.tries
- }).slice(0,10)
+ const list=candidates().slice(0,pick.size)
  if(!list.length){
   modal('熟词快筛','<p>本组暂无未筛选的新词。可以切换学习范围，或查看已筛出的熟词。</p>'+vb('filter:known','查看熟词','ref')+vb('groups','切换范围','link'))
   return
@@ -1089,7 +1132,7 @@ function readStep(v,screen){
  '<div class="vhead"><h2 class="vw" lang="en">'+esc(v.w)+'</h2>'+soundBtn(v)+'</div>'+
  (s.open?'<div class="vmean">'+esc(v.d)+'</div>'+sentence(v)+translation(v):screen?vb('reveal','看看释义','link'):'<p class="vhint">先回想词义</p>')+
  '</div></section><div class="vgrading">'+buttons+'</div>'+
- (screen?'<p class="footnote">熟词会跳过日常背词，三天后开始随机抽查。答错或选不会会自动转回学习。'+vb('filter:known','查看熟词','link')+'</p>':'')+'</section>'
+ (screen?'<p class="footnote">熟词会跳过日常背词，三天后开始随机抽查。答错或选不会会自动转回学习。'+vb('screen','批量筛选','link')+vb('filter:known','查看熟词','link')+'</p>':'')+'</section>'
 }
 function miniNext(yes,screen){
  if(!activeRound()||round.kinds[round.i]!== (screen?'screen':'read'))return
@@ -1105,7 +1148,7 @@ function miniNext(yes,screen){
 }
 function finishScreen(){
  app.innerHTML='<section class="trainer paper"><h2>这组筛完了</h2><p>跳过 '+round.screenCount+' 个熟词，留下 '+(round.list.length-round.screenCount)+' 个优先学。</p>'+
- vb('go','回去背词','mainact')+vb('screen','再筛一组','link')+vb('filter:known','管理熟词','link')+'</section>'
+ vb('go','回去背词','mainact')+vb('oneByOne','再筛一组','link')+vb('screen','批量筛选','link')+vb('filter:known','管理熟词','link')+'</section>'
 }
 function startWeak(){
  if(activeRound())return resumePrompt()
@@ -1114,10 +1157,145 @@ function startWeak(){
  else say('目前没有需要强化的词条。')
 }
 
+// Multi-select has a separate local draft so it never takes over an unfinished quiz.
+const pickKey=dk+'-screen-draft',batchSizes=[20,50,100]
+let batch=[],previousPick=null,definitionMode=false,pickWarning=false
+const pickable=v=>{
+ const r=state(v)
+ return r.stage==null&&!r.screenedAt&&!r.tries
+}
+function candidates(){
+ const allowed=new Set(coursePool())
+ return sorted.filter(v=>allowed.has(v)&&pickable(v))
+}
+function readPick(){
+ try{
+  const data=JSON.parse(localStorage.getItem(pickKey))
+  if(batchSizes.includes(data?.size)&&Array.isArray(data.ids)&&data.ids.length<=data.size)
+   return {size:data.size,chosen:new Set(data.ids.filter(id=>lookup.has(id))),anchor:data.anchor}
+ }catch{}
+ return {size:50,chosen:new Set()}
+}
+const pick=readPick()
+function savePick(){
+ try{localStorage.setItem(pickKey,JSON.stringify({size:pick.size,ids:[...pick.chosen],anchor:pick.anchor}))}
+ catch{if(!pickWarning){say('勾选暂时无法在本机暂存，请确认本批后再退出。');pickWarning=true}}
+}
+const pickBtn=(op,label,cls='',attrs='')=>btn('pick:'+op,label,'vb '+cls,attrs)
+function openPicker(){
+ if(activeRound()&&round.kind==='screen')round=null
+ page('quick')
+}
+function quickPage(){
+ const list=candidates()
+ batch=list.slice(0,pick.size)
+ pick.chosen=new Set(batch.filter(v=>pick.chosen.has(v.id)).map(v=>v.id))
+ const last=previousPick
+ const recent=last?'<div class="lastPick"><span>上批已存 · 熟词 '+last.n+'，留着学 '+(last.rows.length-last.n)+'</span>'+pickBtn('undo',ico('undo')+'撤回上批','link')+'</div>':''
+ const heading='<div class="pair pickHead"><h1>熟词快筛</h1>'+pickBtn('single','逐个看','link')+vb('go','稍后继续','link')+'</div>'
+ if(!batch.length){
+  app.innerHTML='<section class="picker">'+recent+'<div class="paper"><h2>当前范围已筛完</h2><p>可以换个范围继续筛，或回去学留下的词。</p>'+vb('go','回去背词','mainact')+vb('groups','切换范围','link')+vb('filter:known','管理熟词','link')+'</div></section>'
+  return
+ }
+ const sizeSelect='<select id="pickSize" aria-label="每批词数">'+batchSizes.map(n=>'<option value="'+n+'" '+(pick.size===n?'selected':'')+'>每批 '+n+' 个</option>').join('')+'</select>'
+ const grid=batch.map((v,i)=>pickBtn('word:'+i,
+  '<i aria-hidden="true">'+ico('ok')+'</i><span><b lang="en">'+esc(v.w)+'</b><small>'+esc(v.d)+'</small></span>',
+  'pickWord'+(v.w.length>16?' wideWord':''),'aria-pressed="'+pick.chosen.has(v.id)+'"')).join('')
+ app.innerHTML='<section class="picker">'+heading+recent+
+  '<p>点选认识的词，未选的留着学。再点可取消。</p>'+
+  '<div class="pickTools">'+sizeSelect+pickBtn('defs',definitionMode?'隐藏释义':'显示释义','link','aria-pressed="'+definitionMode+'"')+
+  pickBtn('all','全选本批','link')+'</div>'+
+  '<div class="pickGrid'+(definitionMode?' withDefs':'')+'">'+grid+'</div>'+
+  '<div class="pickFoot"><div id="pickCounts" aria-live="polite"></div>'+
+  pickBtn('back','保存返回','ref')+pickBtn('next',list.length>batch.length?'确认并继续':'确认本批','primary')+'</div></section>'
+ $('#pickSize').onchange=e=>{
+  const size=Number(e.target.value)
+  if(!batchSizes.includes(size))return
+  if(batch.slice(size).some(v=>pick.chosen.has(v.id))){
+   e.target.value=String(pick.size)
+   return say('后面还有已选的词。请先确认本批，或取消这些勾选。')
+  }
+  pick.size=size;pick.anchor=null;savePick();quickPage()
+ }
+ refreshPick()
+}
+function refreshPick(){
+ const n=pick.chosen.size
+ $('#pickCounts').innerHTML='<b>熟词 '+n+'</b><small>留着学 '+(batch.length-n)+'</small>'
+ $('[data-do="pick:all"]').textContent=n===batch.length?'取消全选':'全选本批'
+}
+function saveBatch(again){
+ const rows=[]
+ for(const v of batch){
+  if(!pickable(v))continue
+  const before=V.items[v.id]
+  markFamiliar(v,pick.chosen.has(v.id),false)
+  rows.push({v,before,after:state(v)})
+ }
+ previousPick={rows,n:rows.filter(e=>e.after.screenedAt>0).length}
+ undoWord=null;current=null;flip=false
+ pick.chosen.clear();pick.anchor=null;savePick()
+ if(rows.length)persistDeck()
+ page(again?'quick':'cards')
+ if(!again&&persistent)say('已保存 '+rows.length+' 个词，其中熟词 '+previousPick.n+' 个。')
+}
+function undoPick(){
+ if(!previousPick)return
+ const {rows}=previousPick
+ // Never roll back a later review, import or favourite change.
+ if(rows.some(({v,after})=>state(v)!==after)){
+  previousPick=null;quickPage()
+  return say('词条已有新记录，请到词库单独调整。')
+ }
+ const selected=rows.filter(e=>e.after.screenedAt>0).map(e=>e.v.id)
+ for(const {v,before} of rows){
+  if(before)V.items[v.id]=before
+  else delete V.items[v.id]
+ }
+ pick.size=batchSizes.find(n=>n>=rows.length)||100
+ pick.chosen=new Set(selected);pick.anchor=null;previousPick=null
+ current=null;flip=false;undoWord=null
+ persistDeck();savePick();page('quick')
+}
+function pickAction(op,a,el){
+ if(view!=='quick')return
+ if(op==='defs'){
+  definitionMode=!definitionMode
+  $('.pickGrid').classList.toggle('withDefs',definitionMode)
+  el.textContent=definitionMode?'隐藏释义':'显示释义'
+  el.setAttribute('aria-pressed',String(definitionMode))
+  return
+ }
+ if(op==='undo'){
+  if(pick.chosen.size)return modal('撤回上批？','<p>本批未确认的勾选会取消，上批将恢复到确认前的状态。</p>'+pickBtn('undoNow','撤回上批','mainact')+btn('close','继续本批','link'))
+  return undoPick()
+ }
+ if(op==='undoNow'){close();return undoPick()}
+ if(op==='single'){
+  if(pick.chosen.size)return say('请先保存本批，或取消勾选后再切换。')
+  return screenBatch()
+ }
+ if(!batch.length)return
+ if(op==='next'||op==='back')return saveBatch(op==='next')
+ if(op==='word'){
+  const v=batch[+a]
+  if(!v)return
+  const on=!pick.chosen.has(v.id)
+  if(on)pick.chosen.add(v.id);else pick.chosen.delete(v.id)
+  el.setAttribute('aria-pressed',String(on));pick.anchor=v.id
+ }else if(op==='all'){
+  const on=pick.chosen.size!==batch.length
+  pick.chosen=new Set(on?batch.map(v=>v.id):[])
+  for(const b of $$('.pickWord'))b.setAttribute('aria-pressed',String(on))
+  pick.anchor=null
+ }else return
+ refreshPick();savePick()
+}
+
 function settings(){
  modal('设置与帮助',`<div class="vhelp"><h3>备考方案</h3>${planButtons()}<h3>每天学习多少新词？</h3><div class="vrow">${[10,20,30,40,50].map(n=>vb('goal:'+n,n+'',n===V.goal?'on':'')).join('')}</div>
  <h3>短时学习与熟词</h3><p>点「学几分钟」选一组，时间仅供参考。点「稍后继续」或中途关闭，回到同一浏览器可接着做。未完成的题目和输入仅保存在本机，不随备份转移。</p>
- <p>「熟词快筛」每组最多 10 个未学词。选「留着学」会优先背，选「认识，跳过」不计入已学。熟词三天后可在智能练习中抽查，通过后间隔七天再抽查。可在词库选「已筛熟词」移回。</p>
+ <p>「熟词快筛」每批可选 20、50 或 100 个词。点选认识的词，也可全选后取消不熟的词。确认时，选中的记为熟词，未选的优先学。点「稍后继续」可在本机保留勾选，确认前不计入备份。点「逐个看」可一张张筛。熟词不计入已学。熟词三天后可在智能练习中抽查，通过后间隔七天再抽查。可在词库选「已筛熟词」移回。</p>
  <h3>词卡与复习</h3><p>共 ${D.length.toLocaleString()} 条词汇和表达，每条配有一个新编例句。点击「查看释义」后自评。没记住的约 10 分钟后再看，有印象的明天再看，记住后按 3、7、14、30、60 天复习。每天优先复习当前分组到期词，各组共享新词目标。</p>
  <p>电脑上按空格查看释义，按 1、2、3 选择记忆程度。点击词卡下方的练习按钮可以单独练这一条。</p>
  <h3>掌握要求与练习</h3><p>一级认读看懂词义，二级理解会结合上下文选词，三级运用还要能自己写出单词。词卡标明建议学到的最高水平，要求逐级包含。点词卡上的认读、理解或运用，可单练这一项。智能练习按当前方案推荐，专项练习可自由选择。</p>
@@ -1141,16 +1319,18 @@ function page(where){
  pauseClock()
  if(where!=='practice'&&!activeRound())round=null
  close();view=where
- $$('nav button').forEach(el=>{el.classList.toggle('on',el.dataset.do===view);el.setAttribute('aria-current',el.dataset.do===view?'page':'false')})
- ;({cards:learn,book:bookPage,practice,history:historyPage})[view]()
+ $$('nav button').forEach(el=>{el.classList.toggle('on',el.dataset.do===(view==='quick'?'cards':view));el.setAttribute('aria-current',el.dataset.do===(view==='quick'?'cards':view)?'page':'false')})
+ ;({cards:learn,book:bookPage,practice,history:historyPage,quick:quickPage})[view]()
  savePosition();startClock()
  window.scrollTo(0,0)
+ if(where==='quick'&&pick.anchor){const i=batch.findIndex(v=>v.id===pick.anchor);if(i>=0)$$('.pickWord')[i]?.scrollIntoView({block:'center'})}
 }
 document.addEventListener('click',e=>{
  const button=e.target.closest('button[data-do]')
  if(!button||button.disabled)return
  const [k,op,a]=button.dataset.do.split(':')
  switch(k){
+ case 'pick':return pickAction(op,a,button)
  case 'v':return wordAct(op,a)
  case 'q':return quizAct(op,a)
  case 'backup':return backupAction(op)
